@@ -22,6 +22,16 @@ export const baseColorMap = {
 };
 
 export const syntaxColorMap = {
+  bash: {
+    "(command_name) @command": baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_definition name: (word) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(variable_name) @variable": baseColorMap.terminalAnsiBrightBlue,
+    '["for" "in" "do" "done" "if" "then" "else" "fi"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(raw_string) (string_content)] @string": baseColorMap.chartsGreen,
+  },
   c: {
     "(call_expression) @call_expression": baseColorMap.terminalAnsiBrightCyan,
     "(field_identifier) @field_identifier": baseColorMap.chartsPurple,
@@ -45,6 +55,33 @@ export const syntaxColorMap = {
     "(system_lib_string) @system_lib_string": baseColorMap.terminalAnsiCyan,
     "(type_definition) @type_definition": baseColorMap.chartsYellow,
   },
+  cpp: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(field_identifier) @field": baseColorMap.chartsPurple,
+    "(function_declarator declarator: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(number_literal) @number": baseColorMap.terminalAnsiBrightMagenta,
+    "(system_lib_string) @include": baseColorMap.textLinkForeground,
+    '["struct" "const" "for" "return"] @keyword': baseColorMap.chartsOrange,
+    "[(primitive_type) (type_identifier)] @type":
+      baseColorMap.terminalAnsiBrightGreen,
+    "[(string_literal) (char_literal) (raw_string_literal)] @string":
+      baseColorMap.chartsGreen,
+  },
+  css: {
+    "(class_name) @class": baseColorMap.terminalAnsiBrightYellow,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_name) @function": baseColorMap.terminalAnsiBrightCyan,
+    "(property_name) @property": baseColorMap.terminalAnsiBrightBlue,
+    "(pseudo_class_selector (class_name) @pseudo_class)":
+      baseColorMap.terminalAnsiBrightYellow,
+    '["@media" "@supports"] @at_rule': baseColorMap.chartsOrange,
+    "[(color_value) (integer_value) (float_value)] @value":
+      baseColorMap.terminalAnsiBrightMagenta,
+    "[(plain_value) (string_value)] @text": baseColorMap.chartsGreen,
+  },
   go: {
     "(call_expression function: (identifier) @call)":
       baseColorMap.terminalAnsiBrightCyan,
@@ -64,6 +101,21 @@ export const syntaxColorMap = {
       baseColorMap.terminalAnsiBrightMagenta,
     "[(interpreted_string_literal) (raw_string_literal) (rune_literal)] @string":
       baseColorMap.chartsGreen,
+  },
+  javascript: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(call_expression function: (member_expression property: (property_identifier) @member_call))":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_declaration name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(number) @number": baseColorMap.terminalAnsiBrightMagenta,
+    "(variable_declarator name: (identifier) @variable)":
+      baseColorMap.terminalAnsiBrightBlue,
+    '["const" "let" "function" "return" "for" "if" "else"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(string) (string_fragment)] @string": baseColorMap.chartsGreen,
   },
   markdown: {
     "[(atx_heading) (setext_heading)] @heading":
@@ -120,11 +172,11 @@ export const syntaxColorMap = {
     "(macro_invocation macro: (identifier) @macro)": baseColorMap.chartsPurple,
     "(parameter pattern: (identifier) @parameter)":
       baseColorMap.terminalAnsiBrightBlue,
-    '[(mutable_specifier) "fn" "let" "pub" "use" "struct" "impl" "for" "in" "if" "else" "match" "return"] @keyword':
-      baseColorMap.chartsOrange,
     "[(integer_literal) (float_literal)] @number":
       baseColorMap.terminalAnsiBrightMagenta,
     "[(line_comment) (block_comment)] @comment": baseColorMap.terminalAnsiGreen,
+    '[(mutable_specifier) "fn" "let" "pub" "use" "struct" "impl" "for" "in" "if" "else" "match" "return"] @keyword':
+      baseColorMap.chartsOrange,
     "[(primitive_type) (type_identifier)] @type":
       baseColorMap.terminalAnsiBrightGreen,
     "[(string_literal) (raw_string_literal) (char_literal)] @string":
@@ -137,6 +189,72 @@ export const syntaxColorMap = {
       baseColorMap.terminalAnsiBrightCyan,
     "[(keyword_select) (keyword_from) (keyword_left) (keyword_join) (keyword_on) (keyword_and) (keyword_where) (keyword_group) (keyword_by) (keyword_order) (keyword_desc) (keyword_limit)] @keyword":
       baseColorMap.chartsOrange,
+  },
+  svelte: {
+    "(attribute_name) @attribute": baseColorMap.terminalAnsiBrightBlue,
+    "(each_statement) @each_block": baseColorMap.chartsOrange,
+    "(element (start_tag (tag_name) @tag))":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(expression) @expression": baseColorMap.terminalAnsiBrightMagenta,
+    "(if_statement) @if_block": baseColorMap.chartsOrange,
+    "(raw_text) @raw_text": baseColorMap.chartsGreen,
+    "(script_element) @script": baseColorMap.chartsPurple,
+    "(style_element) @style": baseColorMap.chartsPurple,
+    "(tag_name) @tag_name": baseColorMap.terminalAnsiBrightCyan,
+  },
+  svelteCss: {
+    "(class_name) @class": baseColorMap.terminalAnsiBrightYellow,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_name) @function": baseColorMap.terminalAnsiBrightCyan,
+    "(property_name) @property": baseColorMap.terminalAnsiBrightBlue,
+    "[(color_value) (integer_value) (float_value)] @value":
+      baseColorMap.terminalAnsiBrightMagenta,
+    "[(plain_value) (string_value)] @text": baseColorMap.chartsGreen,
+  },
+  svelteJavascript: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_declaration name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(number) @number": baseColorMap.terminalAnsiBrightMagenta,
+    "(variable_declarator name: (identifier) @variable)":
+      baseColorMap.terminalAnsiBrightBlue,
+    '["const" "let" "function" "return" "for" "if" "else"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(string) (string_fragment)] @string": baseColorMap.chartsGreen,
+  },
+  svelteTypescript: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_declaration name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(number) @number": baseColorMap.terminalAnsiBrightMagenta,
+    "(variable_declarator name: (identifier) @variable)":
+      baseColorMap.terminalAnsiBrightBlue,
+    '["type" "interface" "const" "let" "function" "return" "for" "if" "else"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(predefined_type) (type_identifier)] @type":
+      baseColorMap.terminalAnsiBrightGreen,
+    "[(string) (string_fragment)] @string": baseColorMap.chartsGreen,
+  },
+  typescript: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(call_expression function: (member_expression property: (property_identifier) @member_call))":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_declaration name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(number) @number": baseColorMap.terminalAnsiBrightMagenta,
+    "(variable_declarator name: (identifier) @variable)":
+      baseColorMap.terminalAnsiBrightBlue,
+    '["type" "interface" "const" "let" "function" "return" "for" "if" "else"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(predefined_type) (type_identifier)] @type":
+      baseColorMap.terminalAnsiBrightGreen,
+    "[(string) (string_fragment)] @string": baseColorMap.chartsGreen,
   },
   yaml: {
     "(block_mapping_pair key: (flow_node) @block_key)":
@@ -155,13 +273,22 @@ export const syntaxColorMap = {
 };
 
 export const grammarPathsMap = {
+  bash: "assets/bash/tree-sitter-bash.wasm",
   c: "node_modules/tree-sitter-c/tree-sitter-c.wasm",
+  cpp: "assets/cpp/tree-sitter-cpp.wasm",
+  css: "assets/css/tree-sitter-css.wasm",
   go: "assets/go/tree-sitter-go.wasm",
+  javascript: "assets/javascript/tree-sitter-javascript.wasm",
   markdown: "assets/markdown/tree-sitter-markdown.wasm",
   markdownInline: "assets/markdown/tree-sitter-markdown_inline.wasm",
   pascal: "assets/pascal/tree-sitter-pascal.wasm",
   ruby: "assets/ruby/tree-sitter-ruby.wasm",
   rust: "assets/rust/tree-sitter-rust.wasm",
   sql: "assets/sql/tree-sitter-sql.wasm",
+  svelte: "assets/svelte/tree-sitter-svelte.wasm",
+  svelteCss: "assets/css/tree-sitter-css.wasm",
+  svelteJavascript: "assets/javascript/tree-sitter-javascript.wasm",
+  svelteTypescript: "assets/typescript/tree-sitter-typescript.wasm",
+  typescript: "assets/typescript/tree-sitter-typescript.wasm",
   yaml: "assets/yaml/tree-sitter-yaml.wasm",
 };

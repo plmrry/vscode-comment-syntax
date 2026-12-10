@@ -2,15 +2,24 @@ import * as vscode from "vscode";
 import { grammarPathsMap, syntaxColorMap } from "./maps.mjs";
 
 /**
- * Registers post-processing parsers for grammars that require multiple passes.
- * @type {Record<string, (options: {
- *   addCaptures: (captures: import("web-tree-sitter").QueryCapture[], colors: Map<string, string>, offset: number) => void,
- *   context: import("vscode").ExtensionContext,
- *   document: import("vscode").TextDocument,
- *   output: import("vscode").OutputChannel,
- *   parserState: { parsers: Map<string, Promise<unknown>>, runtimePromise: Promise<unknown> | undefined },
- *   tree: import("web-tree-sitter").Tree
- * }) => Promise<void>>}
+ * Registers post-processing parsers for grammars that can contain
+ * inline content that uses a different language.
+ *
+ * Svelte files have Typescript, CSS, and HTML.
+ *
+ * Markdown files can have almost anything in a fenced code block.
+ *
+ * @typedef {object} InlineParserOptions
+ * @property {(captures: import("web-tree-sitter").QueryCapture[], colors: Map<string, string>, offset: number) => void} addCaptures
+ * @property {import("vscode").ExtensionContext} context
+ * @property {import("vscode").TextDocument} document
+ * @property {import("vscode").OutputChannel} output
+ * @property {{ parsers: Map<string, Promise<unknown>>, runtimePromise: Promise<unknown> | undefined }} parserState
+ * @property {string} source
+ * @property {number} startIndex
+ * @property {import("web-tree-sitter").Tree} tree
+ * @typedef {(options: InlineParserOptions) => Promise<void>} InlineParser
+ * @type {Record<string, InlineParser>}
  */
 const inlineParsers = {
   async markdown({
@@ -46,6 +55,62 @@ const inlineParsers = {
         );
       } finally {
         inlineTree.delete();
+      }
+    }
+  },
+  async svelte({
+    addCaptures,
+    context,
+    document,
+    output,
+    parserState,
+    source,
+    startIndex,
+  }) {
+    const inlineParsersToRun = [
+      {
+        grammar: "svelteTypescript",
+        pattern:
+          /<script\b(?=[^>]*\blang\s*=\s*["']ts["'])[^>]*>([\s\S]*?)<\/script>/gi,
+      },
+      {
+        grammar: "svelteJavascript",
+        pattern:
+          /<script\b(?![^>]*\blang\s*=\s*["']ts["'])[^>]*>([\s\S]*?)<\/script>/gi,
+      },
+      {
+        grammar: "svelteCss",
+        pattern: /<style\b[^>]*>([\s\S]*?)<\/style>/gi,
+      },
+    ];
+
+    for (const { grammar, pattern } of inlineParsersToRun) {
+      for (const match of source.matchAll(pattern)) {
+        const content = match[1];
+        const contentStart =
+          startIndex + match.index + match[0].indexOf(content);
+        const {
+          colorByCapture,
+          query,
+          tree: inlineTree,
+        } = await getParseTree(
+          grammar,
+          content,
+          undefined,
+          context,
+          output,
+          parserState,
+          contentStart,
+        );
+        try {
+          addCaptures(query.captures(inlineTree.rootNode), colorByCapture, 0);
+        } catch (error) {
+          output.appendLine(
+            `[Tree-sitter ${grammar}] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
+          );
+        } finally {
+          inlineTree.delete();
+        }
       }
     }
   },
@@ -156,6 +221,7 @@ async function decorate(editor, context, output, parserState, decorations) {
       context,
       output,
       parserState,
+      undefined,
     );
     const addCaptures = (captures, colors, offset) => {
       for (const { name, node } of captures) {
@@ -183,6 +249,8 @@ async function decorate(editor, context, output, parserState, decorations) {
           document,
           output,
           parserState,
+          source,
+          startIndex: match.index + match[0].indexOf("`") + 1,
           tree,
         });
     } catch (error) {
@@ -210,7 +278,15 @@ async function decorate(editor, context, output, parserState, decorations) {
  * @param state - Shared Tree-sitter runtime and per-grammar parser cache.
  * @returns The syntax tree, query, capture colors, and source-to-editor offset mapper.
  */
-async function getParseTree(grammar, source, match, context, output, state) {
+async function getParseTree(
+  grammar,
+  source,
+  match,
+  context,
+  output,
+  state,
+  sourceOffsetOverride,
+) {
   const { colorByCapture, parser, query } = await getParser(
     grammar,
     context,
@@ -218,14 +294,20 @@ async function getParseTree(grammar, source, match, context, output, state) {
     state,
   );
   const removedEscapes = [];
-  const input =
+  const templateEscapes =
     grammar === "markdown"
-      ? source.replace(/\\`/g, (_escape, offset) => {
-          removedEscapes.push(offset - removedEscapes.length);
-          return "`";
-        })
-      : source;
-  const sourceOffset = match.index + match[0].indexOf("`") + 1;
+      ? /\\`/g
+      : ["bash", "javascript", "svelte", "typescript"].includes(grammar)
+        ? /\\(?:[\\`]|\$\{)/g
+        : undefined;
+  const input = templateEscapes
+    ? source.replace(templateEscapes, (escape, offset) => {
+        removedEscapes.push(offset - removedEscapes.length);
+        return escape.slice(1);
+      })
+    : source;
+  const sourceOffset =
+    sourceOffsetOverride ?? match.index + match[0].indexOf("`") + 1;
   const editorOffset = (offset) => {
     let result = sourceOffset + offset;
     for (const escape of removedEscapes) {

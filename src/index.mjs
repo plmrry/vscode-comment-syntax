@@ -1,76 +1,11 @@
 import * as vscode from "vscode";
+import { grammarPathsMap, syntaxColorMap } from "./maps.mjs";
 
-const baseColorMap = {
-  chartsBlue: "charts.blue",
-  chartsGreen: "charts.green",
-  chartsOrange: "charts.orange",
-  chartsPurple: "charts.purple",
-  chartsRed: "charts.red",
-  chartsYellow: "charts.yellow",
-  terminalAnsiBlue: "terminal.ansiBlue",
-  terminalAnsiBrightBlue: "terminal.ansiBrightBlue",
-  terminalAnsiBrightCyan: "terminal.ansiBrightCyan",
-  terminalAnsiBrightGreen: "terminal.ansiBrightGreen",
-  terminalAnsiBrightMagenta: "terminal.ansiBrightMagenta",
-  terminalAnsiBrightRed: "terminal.ansiBrightRed",
-  terminalAnsiBrightYellow: "terminal.ansiBrightYellow",
-  terminalAnsiCyan: "terminal.ansiCyan",
-  terminalAnsiGreen: "terminal.ansiGreen",
-  terminalAnsiMagenta: "terminal.ansiMagenta",
-  terminalAnsiRed: "terminal.ansiRed",
-  terminalAnsiYellow: "terminal.ansiYellow",
-  textLinkActiveForeground: "textLink.activeForeground",
-  textLinkForeground: "textLink.foreground",
-};
-
-const syntaxColorMap = {
-  c: {
-    "(call_expression) @call_expression": baseColorMap.terminalAnsiBrightCyan,
-    "(field_identifier) @field_identifier": baseColorMap.chartsPurple,
-    "(for_statement) @for_statement": baseColorMap.chartsOrange,
-    "(function_definition (storage_class_specifier) @static_storage)":
-      baseColorMap.terminalAnsiBrightGreen,
-    "(function_definition declarator: (function_declarator declarator: (identifier) @function_name))":
-      baseColorMap.terminalAnsiBrightYellow,
-    "(number_literal) @number_literal": baseColorMap.terminalAnsiBrightMagenta,
-    "(parameter_declaration declarator: (identifier) @parameter_name)":
-      baseColorMap.terminalAnsiBrightBlue,
-    "(parameter_declaration declarator: (pointer_declarator declarator: (identifier) @pointer_parameter_name))":
-      baseColorMap.terminalAnsiBrightBlue,
-    "(parameter_declaration type: (type_identifier) @parameter_type)":
-      baseColorMap.terminalAnsiBrightBlue,
-    "(preproc_include) @preproc_include": baseColorMap.textLinkForeground,
-    "(primitive_type) @primitive_type": baseColorMap.terminalAnsiBrightGreen,
-    "(return_statement) @return_statement": baseColorMap.terminalAnsiBrightRed,
-    "(string_literal) @string_literal": baseColorMap.chartsGreen,
-    "(struct_specifier) @struct_specifier": baseColorMap.chartsBlue,
-    "(system_lib_string) @system_lib_string": baseColorMap.terminalAnsiCyan,
-    "(type_definition) @type_definition": baseColorMap.chartsYellow,
-  },
-  markdown: {
-    "[(atx_heading) (setext_heading)] @heading":
-      baseColorMap.terminalAnsiBrightYellow,
-    "[(block_quote_marker) (list_marker_dot) (list_marker_minus) (list_marker_parenthesis) (list_marker_plus) (list_marker_star)] @marker":
-      baseColorMap.chartsOrange,
-    "[(code_fence_content) (indented_code_block)] @code":
-      baseColorMap.chartsGreen,
-    "[(fenced_code_block_delimiter) (info_string)] @fence":
-      baseColorMap.chartsPurple,
-  },
-  markdownInline: {
-    "(code_span) @code": baseColorMap.chartsGreen,
-    "(emphasis) @emphasis": baseColorMap.chartsOrange,
-    "(link_destination) @destination": baseColorMap.terminalAnsiBrightCyan,
-    "(link_text) @link": baseColorMap.textLinkForeground,
-    "(strong_emphasis) @strong": baseColorMap.terminalAnsiBrightMagenta,
-  },
-};
-
-const grammarPaths = {
-  c: "node_modules/tree-sitter-c/tree-sitter-c.wasm",
-  markdown: "assets/markdown/tree-sitter-markdown.wasm",
-  markdownInline: "assets/markdown/tree-sitter-markdown_inline.wasm",
-};
+/**
+ * Matches tagged template literals and captures their language tag and content.
+ */
+const pattern =
+  /\/\*\s*(?<tag>[\w-]+)\s*\*\/\s*`(?<source>(?:\\[\s\S]|[^\\`])*)`/g;
 
 export function activate(context) {
   const output = vscode.window.createOutputChannel("Paul's Syntax Highlighter");
@@ -141,8 +76,6 @@ async function decorate(editor, context, output, parserState, decorations) {
   }
 
   const version = document.version;
-  const pattern =
-    /\/\*\s*(?<tag>[\w-]+)\s*\*\/\s*`(?<source>(?:\\[\s\S]|[^\\`])*)`/g;
   const rangesByColor = new Map();
   for (const color of decorations.keys()) {
     rangesByColor.set(color, []);
@@ -150,7 +83,8 @@ async function decorate(editor, context, output, parserState, decorations) {
 
   for (const match of document.getText().matchAll(pattern)) {
     const { source, tag } = match.groups;
-    if (tag === "markdownInline" || !Object.hasOwn(grammarPaths, tag)) continue;
+    if (tag === "markdownInline" || !Object.hasOwn(grammarPathsMap, tag))
+      continue;
 
     const { colorByCapture, editorOffset, query, tree } = await getParseTree(
       tag,
@@ -285,7 +219,7 @@ function getParser(grammar, context, output, state) {
       );
       const { Language, Parser, Query } = await state.runtimePromise;
       const language = await Language.load(
-        context.asAbsolutePath(grammarPaths[grammar]),
+        context.asAbsolutePath(grammarPathsMap[grammar]),
       );
       const selectors = Object.keys(syntaxColorMap[grammar]);
       const query = new Query(language, selectors.join("\n"));

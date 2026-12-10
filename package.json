@@ -34,6 +34,7 @@
     "case-anything": "latest",
     "d3": "latest",
     "geist": "latest",
+    "web-tree-sitter": "latest",
     "workflow": "latest",
     "zod": "latest"
   },
@@ -51,6 +52,7 @@
     "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
     "portless": "latest",
+    "tree-sitter-c": "latest",
     "ts-morph": "latest",
     "turbo": "2.11.14",
     "typescript": "latest"

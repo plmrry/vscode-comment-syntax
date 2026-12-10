@@ -29,6 +29,28 @@ YAML Web Sites:
   The YAML Company:   yaml.com          # We Support YAML!
 `;
 
+  const _rust = /* rust */ `
+fn main() {
+    let message = "Hello from Rust";
+    println!("{}", message);
+}
+`;
+
+  const _pascal = /* pascal */ `
+program Greeting;
+begin
+  WriteLn('Hello from Pascal');
+end.
+`;
+
+  const _ruby = /* ruby */ `
+def greet(name)
+  puts "Hello, #{name}!"
+end
+
+greet("Ruby")
+`;
+
   function _fetchData() {
     // Implementation here
     const _foo = 12;

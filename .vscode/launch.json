@@ -7,7 +7,7 @@
       "request": "launch",
       "runtimeExecutable": "${execPath}",
       "args": [
-        "${workspaceFolder}/test-directory",
+        "${workspaceFolder}/test",
         "--extensionDevelopmentPath=${workspaceFolder}"
       ]
     }

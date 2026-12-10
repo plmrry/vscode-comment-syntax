@@ -3,14 +3,6 @@
   SELECT * FROM users;
 `;
 
-  // aslkfjslafjkslfjaklsdfj
-  // aslkfjslafjkslfjaklsdfj
-  // aslkfjslafjkslfjaklsdfj
-  // aslkfjslafjkslfjaklsdfj
-  // aslkfjslafjkslfjaklsdfj
-  // aslkfjslafjkslfjaklsdfj
-  // aslkfjslafjkslfjaklsdfj
-
   const _yaml = /* yaml */ `
 YAML Specifications:
 - YAML 1.2:
@@ -27,6 +19,28 @@ YAML Web Sites:
   Program in YAML:    yamlscript.org    # Code is Data!
   YAML Test Matrix:   matrix.yaml.info  # Compare YAMLs!
   The YAML Company:   yaml.com          # We Support YAML!
+`;
+
+  const _rust = /* rust */ `
+fn main() {
+    let message = "Hello from Rust";
+    println!("{}", message);
+}
+`;
+
+  const _pascal = /* pascal */ `
+program Greeting;
+begin
+  WriteLn('Hello from Pascal');
+end.
+`;
+
+  const _ruby = /* ruby */ `
+def greet(name)
+  puts "Hello, #{name}!"
+end
+
+greet("Ruby")
 `;
 
   function _fetchData() {

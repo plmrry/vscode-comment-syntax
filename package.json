@@ -2,7 +2,7 @@
   "name": "vscode-comment-syntax",
   "displayName": "Comment Syntax",
   "version": "0.0.1",
-  "description": "An empty Visual Studio Code extension scaffold.",
+  "description": "Theme-aware highlighting for comment-tagged template literals in JavaScript and TypeScript.",
   "repository": {
     "type": "git",
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
@@ -55,16 +55,9 @@
     "turbo": "2.11.14",
     "typescript": "latest"
   },
-  "contributes": {
-    "commands": [
-      {
-        "command": "comment-syntax.enable",
-        "title": "Enable Comment Syntax"
-      }
-    ]
-  },
   "activationEvents": [
-    "onStartupFinished"
+    "onLanguage:javascript",
+    "onLanguage:typescript"
   ],
   "devEngines": {
     "cpu": {

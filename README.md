@@ -1,6 +1,9 @@
 # Comment Syntax
 
-An empty Visual Studio Code extension scaffold.
+In JavaScript and TypeScript, place `/* sql */`, `/* yaml */`, `/* rust */`,
+`/* pascal */`, or `/* ruby */` before a template literal. The extension
+automatically colors the first 50 characters inside the backticks using the
+active theme. Each tag uses a different theme color.
 
 ## Publishing
 

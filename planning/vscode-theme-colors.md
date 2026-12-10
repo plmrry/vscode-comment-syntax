@@ -31,9 +31,6 @@ A shortlist of chromatic colors ranked by descending WCAG relative sRGB luminanc
 
 Default sources: [Dark Modern theme JSON](https://github.com/microsoft/vscode/blob/main/extensions/theme-defaults/themes/dark_modern.json), [terminalColorRegistry.ts](https://github.com/microsoft/vscode/blob/main/src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts), and [chartsColors.ts](https://github.com/microsoft/vscode/blob/main/src/vs/platform/theme/common/colors/chartsColors.ts).
 
-## Color formats
-
-
 ## Contrast colors
 
 - `contrastActiveBorder`

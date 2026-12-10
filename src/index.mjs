@@ -69,17 +69,17 @@ const inlineParsers = {
   }) {
     const inlineParsersToRun = [
       {
-        grammar: "svelteTypescript",
+        grammar: "typescript",
         pattern:
           /<script\b(?=[^>]*\blang\s*=\s*["']ts["'])[^>]*>([\s\S]*?)<\/script>/gi,
       },
       {
-        grammar: "svelteJavascript",
+        grammar: "javascript",
         pattern:
           /<script\b(?![^>]*\blang\s*=\s*["']ts["'])[^>]*>([\s\S]*?)<\/script>/gi,
       },
       {
-        grammar: "svelteCss",
+        grammar: "css",
         pattern: /<style\b[^>]*>([\s\S]*?)<\/style>/gi,
       },
     ];

@@ -202,43 +202,6 @@ export const syntaxColorMap = {
     "(style_element) @style": baseColorMap.chartsPurple,
     "(tag_name) @tag_name": baseColorMap.terminalAnsiBrightCyan,
   },
-  svelteCss: {
-    "(class_name) @class": baseColorMap.terminalAnsiBrightYellow,
-    "(comment) @comment": baseColorMap.terminalAnsiGreen,
-    "(function_name) @function": baseColorMap.terminalAnsiBrightCyan,
-    "(property_name) @property": baseColorMap.terminalAnsiBrightBlue,
-    "[(color_value) (integer_value) (float_value)] @value":
-      baseColorMap.terminalAnsiBrightMagenta,
-    "[(plain_value) (string_value)] @text": baseColorMap.chartsGreen,
-  },
-  svelteJavascript: {
-    "(call_expression function: (identifier) @call)":
-      baseColorMap.terminalAnsiBrightCyan,
-    "(comment) @comment": baseColorMap.terminalAnsiGreen,
-    "(function_declaration name: (identifier) @function_name)":
-      baseColorMap.terminalAnsiBrightYellow,
-    "(number) @number": baseColorMap.terminalAnsiBrightMagenta,
-    "(variable_declarator name: (identifier) @variable)":
-      baseColorMap.terminalAnsiBrightBlue,
-    '["const" "let" "function" "return" "for" "if" "else"] @keyword':
-      baseColorMap.chartsOrange,
-    "[(string) (string_fragment)] @string": baseColorMap.chartsGreen,
-  },
-  svelteTypescript: {
-    "(call_expression function: (identifier) @call)":
-      baseColorMap.terminalAnsiBrightCyan,
-    "(comment) @comment": baseColorMap.terminalAnsiGreen,
-    "(function_declaration name: (identifier) @function_name)":
-      baseColorMap.terminalAnsiBrightYellow,
-    "(number) @number": baseColorMap.terminalAnsiBrightMagenta,
-    "(variable_declarator name: (identifier) @variable)":
-      baseColorMap.terminalAnsiBrightBlue,
-    '["type" "interface" "const" "let" "function" "return" "for" "if" "else"] @keyword':
-      baseColorMap.chartsOrange,
-    "[(predefined_type) (type_identifier)] @type":
-      baseColorMap.terminalAnsiBrightGreen,
-    "[(string) (string_fragment)] @string": baseColorMap.chartsGreen,
-  },
   typescript: {
     "(call_expression function: (identifier) @call)":
       baseColorMap.terminalAnsiBrightCyan,
@@ -286,9 +249,6 @@ export const grammarPathsMap = {
   rust: "assets/rust/tree-sitter-rust.wasm",
   sql: "assets/sql/tree-sitter-sql.wasm",
   svelte: "assets/svelte/tree-sitter-svelte.wasm",
-  svelteCss: "assets/css/tree-sitter-css.wasm",
-  svelteJavascript: "assets/javascript/tree-sitter-javascript.wasm",
-  svelteTypescript: "assets/typescript/tree-sitter-typescript.wasm",
   typescript: "assets/typescript/tree-sitter-typescript.wasm",
   yaml: "assets/yaml/tree-sitter-yaml.wasm",
 };

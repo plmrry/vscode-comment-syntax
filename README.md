@@ -1,33 +1,102 @@
 # Comment Syntax
 
-In JavaScript and TypeScript, place a language comment before a template literal
-to highlight its contents using the active theme. Supported tags are `bash`, `c`,
-`cpp`, `css`, `go`, `javascript`, `markdown`, `pascal`, `ruby`, `rust`, `sql`,
-`svelte`, `typescript`, and `yaml`. Parsers load locally on demand. Escape
-backticks and literal `${` sequences as needed in the surrounding template.
+Highlight code embedded in JavaScript and TypeScript template literals by
+putting a language tag in a comment immediately before the template:
 
-## Tree-sitter smoke test
+```js
+const query = /* sql */ `
+SELECT users.name
+FROM users
+WHERE users.active = TRUE;
+`;
+```
 
-Run **Run Extension** in VS Code and open a JavaScript or TypeScript file in the
-Extension Development Host. The **Paul's Syntax Highlighter** Output channel
-reports runtime initialization, syntax trees, and highlighting errors.
+The extension parses the tagged content locally with Tree-sitter and colors
+syntax using the active VS Code theme. Parsers load on demand. Escape backticks
+and literal `${` sequences when needed inside the host template literal.
 
-The bundled WASM grammars include their upstream MIT licenses:
+## Why this way?
 
-- Bash: [tree-sitter-bash 0.25.1](https://www.npmjs.com/package/tree-sitter-bash/v/0.25.1)
-- C++: [tree-sitter-cpp 0.23.4](https://www.npmjs.com/package/tree-sitter-cpp/v/0.23.4)
-- CSS: [tree-sitter-css 0.25.0](https://www.npmjs.com/package/tree-sitter-css/v/0.25.0)
-- Go: [tree-sitter-go 0.25.0](https://www.npmjs.com/package/tree-sitter-go/v/0.25.0)
-- JavaScript: [tree-sitter-javascript 0.25.0](https://www.npmjs.com/package/tree-sitter-javascript/v/0.25.0)
-- Markdown (block and inline): [tree-sitter-markdown v0.5.4](https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/tag/v0.5.4)
-- Pascal: built with Tree-sitter CLI 0.27.2 from [Isopod/tree-sitter-pascal](https://github.com/Isopod/tree-sitter-pascal/tree/3a274dce7346b7d5e3238ff7450e0a45c0701d78)
-- Ruby: [tree-sitter-ruby 0.23.1](https://www.npmjs.com/package/tree-sitter-ruby/v/0.23.1)
-- Rust: [tree-sitter-rust 0.24.0](https://www.npmjs.com/package/tree-sitter-rust/v/0.24.0)
-- SQL: built with Tree-sitter CLI 0.27.2 from [tree-sitter-sql 0.3.13](https://github.com/DerekStride/tree-sitter-sql/tree/v0.3.13)
-- Svelte: [@tree-sitter-grammars/tree-sitter-svelte 1.0.2](https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-svelte/v/1.0.2), an unofficial community grammar
-- TypeScript: [tree-sitter-typescript 0.23.2](https://www.npmjs.com/package/tree-sitter-typescript/v/0.23.2)
-- YAML: [tree-sitter-yaml 0.7.1](https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml/v/0.7.1)
+VS Code's newer Tree-sitter workflow does not consume TextMate grammar
+definitions. Rather than write and maintain a separate parser for every
+language, this extension uses WebAssembly builds of community-supported
+Tree-sitter parsers and their query syntax to identify code elements and apply
+editor decorations.
 
-## Publishing
+This is a do-it-yourself bridge: it lets us parse embedded snippets with
+Tree-sitter today, while keeping each parser local to the extension. Grammar
+quality and language coverage depend on the upstream projects, and embedded
+language blocks such as Svelte scripts and styles need additional parsing
+steps.
 
-Set up a Marketplace Trusted Publishing policy for the `paul-murray` publisher and match it to `plmrry/vscode-comment-syntax` and `publish.yml`. Bump the version in `package.json` and its npm lockfile before each subsequent release, then run the Publish workflow from GitHub Actions.
+### Related VS Code extensions
+
+These extensions offer related embedded-language or template-literal
+highlighting features; they are not necessarily implemented with Tree-sitter:
+
+- [ES6 String HTML](https://marketplace.visualstudio.com/items?itemName=Tobermory.es6-string-html) highlights HTML, SQL, XML, SVG, CSS, GLSL, and JavaScript/TypeScript in multiline template strings.
+- [lit-html](https://marketplace.visualstudio.com/items?itemName=bierner.lit-html) adds HTML syntax highlighting and IntelliSense inside tagged template strings.
+- [vscode-styled-components](https://marketplace.visualstudio.com/items?itemName=styled-components.vscode-styled-components) provides syntax highlighting and IntelliSense for styled-components.
+
+## Supported Languages
+
+### Supported and Beautiful
+
+- None currently. The highlighting works, but the presentation and language
+  coverage still need refinement.
+
+### Supported and Ugly
+
+- Bash — [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash)
+- C — [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c)
+- C++ — [tree-sitter-cpp](https://github.com/tree-sitter/tree-sitter-cpp)
+- CSS — [tree-sitter-css](https://github.com/tree-sitter/tree-sitter-css)
+- Go — [tree-sitter-go](https://github.com/tree-sitter/tree-sitter-go)
+- JavaScript — [tree-sitter-javascript](https://github.com/tree-sitter/tree-sitter-javascript)
+- Markdown — [tree-sitter-markdown](https://github.com/tree-sitter-grammars/tree-sitter-markdown) (block and inline grammars)
+- Pascal — [tree-sitter-pascal](https://github.com/Isopod/tree-sitter-pascal)
+- Ruby — [tree-sitter-ruby](https://github.com/tree-sitter/tree-sitter-ruby)
+- Rust — [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust)
+- SQL — [tree-sitter-sql](https://github.com/DerekStride/tree-sitter-sql)
+- Svelte — [tree-sitter-svelte](https://github.com/tree-sitter-grammars/tree-sitter-svelte) (unofficial community grammar)
+- TypeScript — [tree-sitter-typescript](https://github.com/tree-sitter/tree-sitter-typescript)
+- YAML — [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml)
+
+### Why is it Hideous?
+
+Highlight colors come from the theme color IDs provided by VS Code, rather than
+custom colors chosen for each language. The available IDs and their intended
+uses vary by theme, so some combinations may look awkward or have poor contrast.
+See the [VS Code Theme Color reference](https://code.visualstudio.com/api/references/theme-color)
+for the available theme colors.
+
+### Not Yet Supported
+
+These are examples of languages that could be added; this is not an exhaustive
+list:
+
+- C#
+- Elixir
+- Java
+- Kotlin
+- PHP
+- Python
+- Swift
+- TOML
+
+Having an upstream Tree-sitter parser does not automatically make a language
+supported here; its WASM grammar, queries, and decorations still need to be
+integrated.
+
+## Debugging
+
+Run **Run Extension** in VS Code and inspect the **Paul's Syntax Highlighter**
+Output channel. It reports parser initialization, syntax trees, and highlighting
+errors.
+
+## Grammar licenses
+
+Bundled grammar WASM files and their upstream licenses are under `assets/`.
+The Pascal and SQL WASM files were built with Tree-sitter CLI 0.27.2 from their
+upstream grammars.
+

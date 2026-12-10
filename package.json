@@ -65,6 +65,7 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact"
   ],
+  "icon": "assets/icon.png",
   "devEngines": {
     "cpu": {
       "name": "arm64",

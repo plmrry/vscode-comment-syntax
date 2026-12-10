@@ -1,9 +1,10 @@
 # Comment Syntax
 
 In JavaScript and TypeScript, place `/* c */`, `/* go */`, `/* markdown */`,
-`/* pascal */`, or `/* ruby */` before a template literal to highlight its
-contents using the active theme. Parsers load locally on demand. Escape Markdown
-backticks inside the JavaScript or TypeScript template literal.
+`/* pascal */`, `/* ruby */`, `/* rust */`, `/* sql */`, or `/* yaml */` before a
+template literal to highlight its contents using the active theme. Parsers load
+locally on demand. Escape Markdown backticks inside the JavaScript or TypeScript
+template literal.
 
 ## Tree-sitter smoke test
 
@@ -17,6 +18,9 @@ The bundled WASM grammars include their upstream MIT licenses:
 - Markdown (block and inline): [tree-sitter-markdown v0.5.4](https://github.com/tree-sitter-grammars/tree-sitter-markdown/releases/tag/v0.5.4)
 - Pascal: built with Tree-sitter CLI 0.27.2 from [Isopod/tree-sitter-pascal](https://github.com/Isopod/tree-sitter-pascal/tree/3a274dce7346b7d5e3238ff7450e0a45c0701d78)
 - Ruby: [tree-sitter-ruby 0.23.1](https://www.npmjs.com/package/tree-sitter-ruby/v/0.23.1)
+- Rust: [tree-sitter-rust 0.24.0](https://www.npmjs.com/package/tree-sitter-rust/v/0.24.0)
+- SQL: built with Tree-sitter CLI 0.27.2 from [tree-sitter-sql 0.3.13](https://github.com/DerekStride/tree-sitter-sql/tree/v0.3.13)
+- YAML: [tree-sitter-yaml 0.7.1](https://www.npmjs.com/package/@tree-sitter-grammars/tree-sitter-yaml/v/0.7.1)
 
 ## Publishing
 

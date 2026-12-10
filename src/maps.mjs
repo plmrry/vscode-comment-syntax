@@ -111,6 +111,47 @@ export const syntaxColorMap = {
       baseColorMap.chartsOrange,
     "[(integer) (float)] @number": baseColorMap.terminalAnsiBrightMagenta,
   },
+  rust: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(field_identifier) @field": baseColorMap.chartsPurple,
+    "(function_item name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(macro_invocation macro: (identifier) @macro)": baseColorMap.chartsPurple,
+    "(parameter pattern: (identifier) @parameter)":
+      baseColorMap.terminalAnsiBrightBlue,
+    '[(mutable_specifier) "fn" "let" "pub" "use" "struct" "impl" "for" "in" "if" "else" "match" "return"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(integer_literal) (float_literal)] @number":
+      baseColorMap.terminalAnsiBrightMagenta,
+    "[(line_comment) (block_comment)] @comment": baseColorMap.terminalAnsiGreen,
+    "[(primitive_type) (type_identifier)] @type":
+      baseColorMap.terminalAnsiBrightGreen,
+    "[(string_literal) (raw_string_literal) (char_literal)] @string":
+      baseColorMap.chartsGreen,
+  },
+  sql: {
+    "(field (identifier) @field)": baseColorMap.terminalAnsiBrightBlue,
+    "(literal) @literal": baseColorMap.chartsGreen,
+    "(relation (object_reference (identifier) @relation))":
+      baseColorMap.terminalAnsiBrightCyan,
+    "[(keyword_select) (keyword_from) (keyword_left) (keyword_join) (keyword_on) (keyword_and) (keyword_where) (keyword_group) (keyword_by) (keyword_order) (keyword_desc) (keyword_limit)] @keyword":
+      baseColorMap.chartsOrange,
+  },
+  yaml: {
+    "(block_mapping_pair key: (flow_node) @block_key)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(block_mapping_pair value: (flow_node (plain_scalar (string_scalar) @string)))":
+      baseColorMap.chartsGreen,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(flow_pair key: (flow_node) @flow_key)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "[(boolean_scalar) (null_scalar)] @constant": baseColorMap.chartsPurple,
+    "[(double_quote_scalar) (single_quote_scalar) (block_scalar)] @quoted":
+      baseColorMap.chartsGreen,
+    "[(integer_scalar) (float_scalar)] @number":
+      baseColorMap.terminalAnsiBrightMagenta,
+  },
 };
 
 export const grammarPathsMap = {
@@ -120,4 +161,7 @@ export const grammarPathsMap = {
   markdownInline: "assets/markdown/tree-sitter-markdown_inline.wasm",
   pascal: "assets/pascal/tree-sitter-pascal.wasm",
   ruby: "assets/ruby/tree-sitter-ruby.wasm",
+  rust: "assets/rust/tree-sitter-rust.wasm",
+  sql: "assets/sql/tree-sitter-sql.wasm",
+  yaml: "assets/yaml/tree-sitter-yaml.wasm",
 };

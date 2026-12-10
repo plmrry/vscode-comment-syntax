@@ -2,11 +2,75 @@ import * as vscode from "vscode";
 import { grammarPathsMap, syntaxColorMap } from "./maps.mjs";
 
 /**
+ * Registers post-processing parsers for grammars that require multiple passes.
+ * @type {Record<string, (options: {
+ *   addCaptures: (captures: import("web-tree-sitter").QueryCapture[], colors: Map<string, string>, offset: number) => void,
+ *   context: import("vscode").ExtensionContext,
+ *   document: import("vscode").TextDocument,
+ *   output: import("vscode").OutputChannel,
+ *   parserState: { parsers: Map<string, Promise<unknown>>, runtimePromise: Promise<unknown> | undefined },
+ *   tree: import("web-tree-sitter").Tree
+ * }) => Promise<void>>}
+ */
+const inlineParsers = {
+  async markdown({
+    addCaptures,
+    context,
+    document,
+    output,
+    parserState,
+    tree,
+  }) {
+    const inlineNodes = tree.rootNode.descendantsOfType("inline");
+    if (inlineNodes.length === 0) return;
+
+    const inline = await getParser(
+      "markdownInline",
+      context,
+      output,
+      parserState,
+    );
+    for (const node of inlineNodes) {
+      const inlineTree = inline.parser.parse(node.text);
+      if (!inlineTree)
+        throw new Error("The Markdown inline parser returned no syntax tree.");
+      try {
+        addCaptures(
+          inline.query.captures(inlineTree.rootNode),
+          inline.colorByCapture,
+          node.startIndex,
+        );
+      } catch (error) {
+        output.appendLine(
+          `[Tree-sitter markdownInline] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
+        );
+      } finally {
+        inlineTree.delete();
+      }
+    }
+  },
+};
+
+/**
  * Matches tagged template literals and captures their language tag and content.
+ * @type {RegExp}
  */
 const pattern =
   /\/\*\s*(?<tag>[\w-]+)\s*\*\/\s*`(?<source>(?:\\[\s\S]|[^\\`])*)`/g;
 
+/**
+ * Determines whether a tagged template has no standalone grammar to parse.
+ * @param tag - The grammar tag from the template literal comment.
+ * @returns Whether the match should be skipped.
+ */
+function skipMatch(tag) {
+  return tag === "markdownInline" || !Object.hasOwn(grammarPathsMap, tag);
+}
+
+/**
+ * Initializes the syntax highlighter and subscribes it to editor changes.
+ * @param context - Extension context used to register resources and listeners.
+ */
 export function activate(context) {
   const output = vscode.window.createOutputChannel("Paul's Syntax Highlighter");
   context.subscriptions.push(output);
@@ -83,8 +147,7 @@ async function decorate(editor, context, output, parserState, decorations) {
 
   for (const match of document.getText().matchAll(pattern)) {
     const { source, tag } = match.groups;
-    if (tag === "markdownInline" || !Object.hasOwn(grammarPathsMap, tag))
-      continue;
+    if (skipMatch(tag)) continue;
 
     const { colorByCapture, editorOffset, query, tree } = await getParseTree(
       tag,
@@ -113,37 +176,15 @@ async function decorate(editor, context, output, parserState, decorations) {
         `[Tree-sitter ${tag}] ${document.uri.fsPath}\n${tree.rootNode.toString()}`,
       );
       addCaptures(query.captures(tree.rootNode), colorByCapture, 0);
-      if (tag === "markdown") {
-        const inlineNodes = tree.rootNode.descendantsOfType("inline");
-        if (inlineNodes.length === 0) continue;
-
-        const inline = await getParser(
-          "markdownInline",
+      if (inlineParsers[tag])
+        await inlineParsers[tag]({
+          addCaptures,
           context,
+          document,
           output,
           parserState,
-        );
-        for (const node of inlineNodes) {
-          const inlineTree = inline.parser.parse(node.text);
-          if (!inlineTree)
-            throw new Error(
-              "The Markdown inline parser returned no syntax tree.",
-            );
-          try {
-            addCaptures(
-              inline.query.captures(inlineTree.rootNode),
-              inline.colorByCapture,
-              node.startIndex,
-            );
-          } catch (error) {
-            output.appendLine(
-              `[Tree-sitter markdownInline] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
-            );
-          } finally {
-            inlineTree.delete();
-          }
-        }
-      }
+          tree,
+        });
     } catch (error) {
       output.appendLine(
         `[Tree-sitter ${tag}] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,

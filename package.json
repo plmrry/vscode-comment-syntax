@@ -67,10 +67,6 @@
   ],
   "icon": "assets/icon.png",
   "devEngines": {
-    "cpu": {
-      "name": "arm64",
-      "onFail": "warn"
-    },
     "os": {
       "name": "darwin",
       "version": "27.x",

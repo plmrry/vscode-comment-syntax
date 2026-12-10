@@ -45,6 +45,26 @@ export const syntaxColorMap = {
     "(system_lib_string) @system_lib_string": baseColorMap.terminalAnsiCyan,
     "(type_definition) @type_definition": baseColorMap.chartsYellow,
   },
+  go: {
+    "(call_expression function: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(call_expression function: (selector_expression field: (field_identifier) @qualified_call))":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(function_declaration name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(method_declaration name: (field_identifier) @method_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(parameter_declaration name: (identifier) @parameter)":
+      baseColorMap.terminalAnsiBrightBlue,
+    "(type_identifier) @type": baseColorMap.terminalAnsiBrightGreen,
+    '["package" "import" "type" "struct" "func" "const" "var" "return" "for" "range" "if" "else" "defer"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(int_literal) (float_literal)] @number":
+      baseColorMap.terminalAnsiBrightMagenta,
+    "[(interpreted_string_literal) (raw_string_literal) (rune_literal)] @string":
+      baseColorMap.chartsGreen,
+  },
   markdown: {
     "[(atx_heading) (setext_heading)] @heading":
       baseColorMap.terminalAnsiBrightYellow,
@@ -62,10 +82,42 @@ export const syntaxColorMap = {
     "(link_text) @link": baseColorMap.textLinkForeground,
     "(strong_emphasis) @strong": baseColorMap.terminalAnsiBrightMagenta,
   },
+  pascal: {
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(declArg name: (identifier) @parameter)":
+      baseColorMap.terminalAnsiBrightBlue,
+    "(declConst name: (identifier) @constant)": baseColorMap.chartsPurple,
+    "(declProc name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(exprCall entity: (identifier) @call)":
+      baseColorMap.terminalAnsiBrightCyan,
+    "(literalNumber) @number": baseColorMap.terminalAnsiBrightMagenta,
+    "(literalString) @string": baseColorMap.chartsGreen,
+    "(moduleName) @module": baseColorMap.textLinkForeground,
+    "(typeref) @type": baseColorMap.terminalAnsiBrightGreen,
+    "[(kProgram) (kUses) (kConst) (kVar) (kType) (kArray) (kOf) (kFunction) (kProcedure) (kBegin) (kEnd) (kEndDot) (kFor) (kTo) (kDownto) (kDo) (kIf) (kThen) (kElse)] @keyword":
+      baseColorMap.chartsOrange,
+  },
+  ruby: {
+    "(call method: (identifier) @call)": baseColorMap.terminalAnsiBrightCyan,
+    "(comment) @comment": baseColorMap.terminalAnsiGreen,
+    "(constant) @constant": baseColorMap.chartsPurple,
+    "(method_parameters (identifier) @parameter)":
+      baseColorMap.terminalAnsiBrightBlue,
+    "(method name: (identifier) @method_name)":
+      baseColorMap.terminalAnsiBrightYellow,
+    "(string_content) @string": baseColorMap.chartsGreen,
+    '["def" "class" "module" "end" "do" "if" "else" "elsif" "unless" "return" "yield"] @keyword':
+      baseColorMap.chartsOrange,
+    "[(integer) (float)] @number": baseColorMap.terminalAnsiBrightMagenta,
+  },
 };
 
 export const grammarPathsMap = {
   c: "node_modules/tree-sitter-c/tree-sitter-c.wasm",
+  go: "assets/go/tree-sitter-go.wasm",
   markdown: "assets/markdown/tree-sitter-markdown.wasm",
   markdownInline: "assets/markdown/tree-sitter-markdown_inline.wasm",
+  pascal: "assets/pascal/tree-sitter-pascal.wasm",
+  ruby: "assets/ruby/tree-sitter-ruby.wasm",
 };

@@ -4,6 +4,7 @@
     "allowJs": true,
     "checkJs": true,
     "isolatedModules": true,
+    "strictNullChecks": true,
     "lib": ["esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",

@@ -10,6 +10,7 @@
   "publisher": "paul-murray",
   "files": [
     "README.md",
+    "assets/markdown/",
     "src/index.mjs"
   ],
   "type": "module",

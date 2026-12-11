@@ -55,9 +55,7 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "npm run .oxfmt && npm run .oxlint",
-    "postinstall": "node scripts/copy-assets.mjs",
-    "typecheck": "tsc --project tsconfig.json",
-    "vscode:prepublish": "node scripts/copy-assets.mjs"
+    "typecheck": "tsc --project tsconfig.json"
   },
   "dependencies": {
     "@vercel/config": "^0.15.3",

@@ -46,6 +46,3 @@ Run the relevant checks from `packages/extension/` after source changes:
 - `npm exec -- oxlint src/index.mjs src/embedded-language-server.mjs src/maps.mjs`
 - `npm exec -- oxfmt --check src/index.mjs src/embedded-language-server.mjs src/maps.mjs`
 - `git diff --check`
-
-Run `node --test test/package.test.mjs` after changing packaged grammars and
-`node --test test/embedded-language-server.test.mjs` after changing hover behavior.

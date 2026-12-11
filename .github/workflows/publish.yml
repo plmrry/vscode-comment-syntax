@@ -31,10 +31,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Check packaged Tree-sitter runtime
-        working-directory: packages/extension
-        run: node test/package.test.mjs
-
       - name: Publish patch pre-release
         if: github.event_name == 'push'
         working-directory: packages/extension

@@ -1,4 +1,4 @@
-name: Publish Extension as {{ inputs.pre_release || 'stable' }} release with a {{ inputs.version_bump || 'major' }} version bump.
+name: Publish
 
 on:
   push:
@@ -57,18 +57,5 @@ jobs:
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
-        env:
-          PRE_RELEASE: ${{ inputs.pre_release }}
-          VERSION_BUMP: ${{ inputs.version_bump }}
         shell: bash
-        run: |
-          case "$VERSION_BUMP" in
-            major|patch) ;;
-            *) echo "::error::Version bump must be major or patch."; exit 1 ;;
-          esac
-
-          if [[ "$PRE_RELEASE" == true ]]; then
-            npx @vscode/vsce publish "$VERSION_BUMP" --pre-release --oidc --skip-duplicate
-          else
-            npx @vscode/vsce publish "$VERSION_BUMP" --oidc --skip-duplicate
-          fi
+        run: npx @vscode/vsce publish ${{ inputs.version_bump }} ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate

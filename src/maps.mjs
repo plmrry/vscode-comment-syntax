@@ -237,7 +237,7 @@ export const syntaxColorMap = {
 
 export const grammarPathsMap = {
   bash: "assets/bash/tree-sitter-bash.wasm",
-  c: "node_modules/tree-sitter-c/tree-sitter-c.wasm",
+  c: "assets/c/tree-sitter-c.wasm",
   cpp: "assets/cpp/tree-sitter-cpp.wasm",
   css: "assets/css/tree-sitter-css.wasm",
   go: "assets/go/tree-sitter-go.wasm",

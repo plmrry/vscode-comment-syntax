@@ -121,3 +121,16 @@ integrated.
 Bundled grammar WASM files and their upstream licenses are under `assets/`.
 The Pascal and SQL WASM files were built with Tree-sitter CLI 0.27.2 from their
 upstream grammars.
+
+## Packaging
+
+VS Code packaging and publishing run `npm run vscode:prepublish` automatically.
+This copies the installed `web-tree-sitter` JavaScript runtime, WASM, type
+declarations, and license into `assets/web-tree-sitter/`, and the `tree-sitter-c`
+WASM and license into `assets/c/`. Other grammars remain bundled in `assets/`;
+the script checks that every mapped grammar exists before packaging.
+
+Runtime imports and grammar loading use these local assets, not `node_modules`.
+Run the prepublish command manually after installing or updating dependencies
+when developing locally, then run `node test/package.mjs` to check packaged
+assets and load every grammar with the copied runtime.

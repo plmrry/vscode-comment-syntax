@@ -30,7 +30,6 @@
     "CHANGELOG.md",
     "icon.png",
     "LICENSE.md",
-    "node_modules/web-tree-sitter/**",
     "package.json",
     "README.md",
     "src/**/*.mjs"
@@ -41,7 +40,8 @@
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "npm run .oxfmt && npm run .oxlint",
-    "typecheck": "tsc --project tsconfig.json"
+    "typecheck": "tsc --project tsconfig.json",
+    "vscode:prepublish": "node scripts/copy-assets.mjs"
   },
   "dependencies": {
     "ai": "latest",

@@ -333,13 +333,14 @@ async function getParseTree(
 function getParser(grammar, context, output, state) {
   if (!state.parsers.has(grammar)) {
     const parserPromise = (async () => {
-      state.runtimePromise ??= import("web-tree-sitter").then(
-        async (runtime) => {
-          await runtime.Parser.init();
-          output.appendLine("[Tree-sitter] WASM runtime initialized.");
-          return runtime;
-        },
-      );
+      state.runtimePromise ??=
+        import("../assets/web-tree-sitter/web-tree-sitter.js").then(
+          async (runtime) => {
+            await runtime.Parser.init();
+            output.appendLine("[Tree-sitter] WASM runtime initialized.");
+            return runtime;
+          },
+        );
       const { Language, Parser, Query } = await state.runtimePromise;
       const language = await Language.load(
         context.asAbsolutePath(grammarPathsMap[grammar]),

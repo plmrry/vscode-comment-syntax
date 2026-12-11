@@ -1,6 +1,11 @@
-# Comment Syntax
+# VSCode Comment-Based Syntax Highlighting
 
-The VS Code extension lives in [`packages/extension/`](./packages/extension/).
-See its [README](./packages/extension/README.md) for usage and development.
+...that works with Tree-Sitter.
 
-Install the npm workspace dependencies from the repository root with `npm ci`.
+## The extension
+
+[/packages/extension](./packages/extension)
+
+## The Website
+
+[/packages/vscode-comment-syntax-website](./packages/vscode-comment-syntax-website)

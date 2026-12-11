@@ -7,7 +7,6 @@
     "esModuleInterop": true,
     "incremental": true,
     "isolatedModules": true,
-    "jsx": "react-jsx",
     "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -23,7 +22,6 @@
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": false
   },
-  "exclude": ["packages/extension/assets/vscode-jsonrpc"],
   "include": [
     "*.ts",
     "*.mts",
@@ -34,6 +32,8 @@
     "**/*.mjs",
     "**/*.mts",
     "**/*.jsx",
-    "**/*.tsx"
+    "**/*.tsx",
+    "./**/*.d.ts",
+    "./*.d.ts"
   ]
 }

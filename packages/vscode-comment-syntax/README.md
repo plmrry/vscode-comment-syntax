@@ -1,16 +1,32 @@
-# Comment Syntax
+# VSCode Comment-Based Syntax Highlighting
 
 Highlight embedded code in JavaScript, JSX, TypeScript, and TSX template literals and inspect its
 syntax on hover. Put a language comment immediately before the opening backtick,
 on the same line:
 
+Make this:
+
 ```js
-const query = /* sql */ `
-SELECT users.name
-FROM users
-WHERE users.active = TRUE;
+const css = /* css */ `
+:root {
+  .foo {
+    color: goldenrod;
+  }
+}
 `;
 ```
+
+Look like this:
+
+```css
+:root {
+  .foo {
+    color: goldenrod;
+  }
+}
+```
+
+HEAVILY inspired by [vscode-comment-tagged-templates](https://github.com/mjbvz/vscode-comment-tagged-templates) by [Matt Bierner](https://github.com/mjbvz) — the problem is Tree-Sitter, which VSCode is quietly introducing, and which breaks most TextMate-based syntax highlighting.
 
 Try the examples in [`test/fixtures/`](./test/fixtures/) in the Extension
 Development Host. Supported file extensions include `.js`, `.jsx`, `.mjs`,
@@ -69,36 +85,8 @@ Bundled grammar WASM files and their upstream licenses are under `assets/`.
 The SQL WASM file was built with Tree-sitter CLI 0.27.2 from its upstream
 grammar.
 
-## Packaging
-
-Install dependencies from the repository root with `npm ci`. Run the following
-commands from `packages/extension/`. Installation and VS Code packaging copy
-the installed `web-tree-sitter` and `vscode-jsonrpc` runtimes into `assets/`
-and verify that every mapped grammar exists. Their licenses are also included.
-Package with `npx @vscode/vsce package --no-dependencies` to avoid including
-hoisted workspace dependencies. Archive files are not included in the extension
-package.
-
-Preview images and videos are available as package subpaths, for example
-`vscode-comment-syntax/preview-assets/after.png`.
-
-Runtime imports and grammar loading use these local assets, not `node_modules`.
-Run `npm run vscode:prepublish` manually if installation scripts were skipped.
-Run `node --test test/*.test.mjs` to check hover routing, packaged files, and
-grammar compatibility.
-
-## Publishing
-
-Each push to `main` increments the patch version and publishes a Marketplace
-pre-release. For a manual release, open **Actions → Publish → Run workflow** and
-select `main`. Choose **major** or **patch** for **Version bump**, and check
-**Publish as a pre-release** if desired. The defaults are a major bump and a
-stable release. Both paths check packaged assets before publishing and skip
-duplicate versions. The workflow updates the extension workspace version and
-root lockfile, then commits and tags the release.
-
 ## Credits and history
 
-Inspired by [vscode-comment-tagged-templates](https://github.com/mjbvz/vscode-comment-tagged-templates).
-Earlier color, semantic token, and completion experiments live in
-[`.archive/`](./.archive/). See the [changelog](./CHANGELOG.md) for release history.
+Inspired by [vscode-comment-tagged-templates](https://github.com/mjbvz/vscode-comment-tagged-templates) by [Matt Bierner](https://github.com/mjbvz).
+
+See the [changelog](/CHANGELOG.md) for release history.

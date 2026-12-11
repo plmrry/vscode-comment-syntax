@@ -64,14 +64,7 @@
     "web-tree-sitter": "^0.27.2"
   },
   "devDependencies": {
-    "@types/emscripten": "^1.41.6",
     "@types/node": "26",
-    "@types/vscode": "^1.150.0",
-    "@vscode/vsce": "4.1.2-5",
-    "eslint-plugin-perfectionist": "latest",
-    "oxfmt": "latest",
-    "oxlint": "latest",
-    "oxlint-tsgolint": "latest",
     "typescript": "latest"
   },
   "contributes": {

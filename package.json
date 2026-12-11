@@ -8,6 +8,7 @@
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
   },
   "workspaces": [
+    "apps/*",
     "packages/*"
   ],
   "type": "module",
@@ -16,6 +17,14 @@
     ".oxlint": "oxlint --fix --fix-dangerously",
     "format": "npm run .oxfmt && npm run .oxlint",
     "typecheck": "tsc --project tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26",
+    "eslint-plugin-perfectionist": "latest",
+    "oxfmt": "latest",
+    "oxlint": "latest",
+    "oxlint-tsgolint": "latest",
+    "typescript": "latest"
   },
   "devEngines": {
     "os": {

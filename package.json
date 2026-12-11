@@ -47,30 +47,19 @@
     "vscode:prepublish": "node scripts/copy-assets.mjs"
   },
   "dependencies": {
-    "ai": "latest",
-    "d3": "latest",
     "vscode-jsonrpc": "latest",
     "web-tree-sitter": "^0.27.2"
   },
   "devDependencies": {
-    "@types/d3": "latest",
     "@types/emscripten": "^1.41.6",
     "@types/node": "26",
-    "@types/react": "19",
-    "@types/react-dom": "19",
     "@types/vscode": "^1.150.0",
     "@vscode/vsce": "4.1.2-5",
-    "emscripten": "^0.0.2-beta",
-    "eslint-plugin-better-tailwindcss": "latest",
     "eslint-plugin-perfectionist": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",
-    "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
-    "ts-morph": "latest",
-    "turbo": "2.11.14",
-    "typescript": "latest",
-    "vsce": "^2.15.0"
+    "typescript": "latest"
   },
   "contributes": {
     "grammars": [

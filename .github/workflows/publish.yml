@@ -27,6 +27,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check packaged Tree-sitter runtime
+        run: node test/package.mjs
+
       - name: Increment patch version
         run: npm version patch
 

@@ -30,6 +30,7 @@
     "CHANGELOG.md",
     "icon.png",
     "LICENSE.md",
+    "node_modules/web-tree-sitter/**",
     "package.json",
     "README.md",
     "src/**/*.mjs"

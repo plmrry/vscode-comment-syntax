@@ -47,25 +47,26 @@ jobs:
         run: npm ci
 
       - name: Check packaged Tree-sitter runtime
-        working-directory: packages/vscode-comment-syntax
+        working-directory: packages/extension
         run: node test/package.test.mjs
 
       - name: Publish patch pre-release
         if: github.event_name == 'push'
-        working-directory: packages/vscode-comment-syntax
+        working-directory: packages/extension
         run: npm exec -- vsce publish --no-dependencies --pre-release --oidc --skip-duplicate
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
-        working-directory: packages/vscode-comment-syntax
+        working-directory: packages/extension
         shell: bash
         run: npm exec -- vsce publish --no-dependencies ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
 
       - name: Commit and push version
+        working-directory: github.workspace
         run: |
-          version=$(node -p "require('./packages/vscode-comment-syntax/package.json').version")
+          version=$(node -p "require('./packages/extension/package.json').version")
           npm install --package-lock-only --ignore-scripts
-          git add packages/vscode-comment-syntax/package.json package-lock.json
+          git add packages/extension/package.json package-lock.json
           git commit -m "$version"
           git tag "v$version"
           git push origin HEAD:main --follow-tags

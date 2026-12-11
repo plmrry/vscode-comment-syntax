@@ -10,6 +10,22 @@ const files = await vsce.listFiles({
   packageManager: vsce.PackageManager.None,
 });
 
+for (const name of [
+  "after-square.png",
+  "after.mov",
+  "after.png",
+  "before-square.png",
+  "before.mov",
+  "before.png",
+]) {
+  const file = `preview-assets/${name}`;
+  assert.ok(files.includes(file), `Missing packaged asset: ${file}`);
+  assert.equal(
+    import.meta.resolve(`vscode-comment-syntax/${file}`),
+    new URL(`../${file}`, import.meta.url).href,
+  );
+}
+
 for (const file of [
   "assets/licenses/vscode-jsonrpc/LICENSE",
   "assets/vscode-jsonrpc/package.json",

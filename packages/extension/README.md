@@ -79,6 +79,9 @@ Package with `npx @vscode/vsce package --no-dependencies` to avoid including
 hoisted workspace dependencies. Archive files are not included in the extension
 package.
 
+Preview images and videos are available as package subpaths, for example
+`vscode-comment-syntax/preview-assets/after.png`.
+
 Runtime imports and grammar loading use these local assets, not `node_modules`.
 Run `npm run vscode:prepublish` manually if installation scripts were skipped.
 Run `node --test test/*.test.mjs` to check hover routing, packaged files, and

@@ -36,6 +36,7 @@
     "icon.png",
     "LICENSE.md",
     "package.json",
+    "preview-assets/*",
     "README.md",
     "src/**/*.mjs",
     "syntaxes/*.json"
@@ -44,6 +45,11 @@
   "main": "src/index.mjs",
   "imports": {
     "#/*": "./src/*"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./preview-assets/*": "./preview-assets/*",
+    "./*": "./*"
   },
   "scripts": {
     ".oxfmt": "oxfmt --write",

@@ -12,10 +12,11 @@ WHERE users.active = TRUE;
 
 ## Preview
 
-| Before                                                                                        | After                                                                                      |
-| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| No Syntax Highlighting                                                                        | Hideous but Functional                                                                     |
-| [![Before: No Syntax Highlighting](./preview-assets/before.png)](./preview-assets/before.mp4) | [![After: Hideous but Functional](./preview-assets/after.png)](./preview-assets/after.mp4) |
+|                                            Before                                             |                                           After                                            |
+| :-------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: |
+|                                    No Syntax Highlighting                                     |                                   Hideous but Functional                                   |
+| [![Before: No Syntax Highlighting](./preview-assets/before.png)](./preview-assets/before.png) | [![After: Hideous but Functional](./preview-assets/after.png)](./preview-assets/after.png) |
+|                      [See the Before Video](./preview-assets/before.mp4)                      |                     [See the After Video](./preview-assets/after.mp4)                      |
 
 ## About
 

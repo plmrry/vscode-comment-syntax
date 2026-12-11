@@ -1,4 +1,5 @@
 name: Publish
+run-name: Publish ${{ inputs.version_bump || 'patch' }}${{ inputs.pre_release && ' pre-release' || '' }}
 
 on:
   push:

@@ -49,4 +49,4 @@ jobs:
           git add packages/vscode-comment-syntax/package.json package-lock.json
           git commit -m "$version"
           git tag "v$version"
-          git push origin HEAD:main --follow-tags
+          git push origin HEAD:main --follow-tags || echo "::warning::Failed to push published version commit and tag"

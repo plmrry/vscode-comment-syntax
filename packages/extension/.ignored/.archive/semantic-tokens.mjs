@@ -26,6 +26,23 @@ test(
     const output = [];
     let provideVirtualContent;
     globalThis.testVscode = {
+      commands: {
+        async executeCommand(command, uri, position) {
+          assert.equal(command, "vscode.executeCompletionItemProvider");
+          const content = provideVirtualContent(uri);
+          assert.equal(
+            content.split("\n")[position.line].slice(position.character),
+            "summarize(&values);",
+          );
+          assert.doesNotMatch(content, /const numbers|console\.log/);
+          const items = await completionProviders
+            .get("rust")
+            .provideCompletionItems({ getText: () => content }, position, {
+              isCancellationRequested: false,
+            });
+          return { items };
+        },
+      },
       CompletionItem: class {
         constructor(label, kind) {
           this.label = label;
@@ -33,6 +50,16 @@ test(
         }
       },
       CompletionItemKind: { Function: 2 },
+      languages: {
+        registerCompletionItemProvider({ language }, provider) {
+          completionProviders.set(language, provider);
+          return disposable;
+        },
+        registerDocumentSemanticTokensProvider(selector, provider, legend) {
+          providers.push({ legend, provider, selector });
+          return disposable;
+        },
+      },
       Range: class {
         constructor(start, end) {
           this.start = start;
@@ -66,33 +93,6 @@ test(
       },
       Uri: {
         from: ({ scheme, path }) => ({ toString: () => `${scheme}:${path}` }),
-      },
-      commands: {
-        async executeCommand(command, uri, position) {
-          assert.equal(command, "vscode.executeCompletionItemProvider");
-          const content = provideVirtualContent(uri);
-          assert.equal(
-            content.split("\n")[position.line].slice(position.character),
-            "summarize(&values);",
-          );
-          assert.doesNotMatch(content, /const numbers|console\.log/);
-          const items = await completionProviders
-            .get("rust")
-            .provideCompletionItems({ getText: () => content }, position, {
-              isCancellationRequested: false,
-            });
-          return { items };
-        },
-      },
-      languages: {
-        registerCompletionItemProvider({ language }, provider) {
-          completionProviders.set(language, provider);
-          return disposable;
-        },
-        registerDocumentSemanticTokensProvider(selector, provider, legend) {
-          providers.push({ legend, provider, selector });
-          return disposable;
-        },
       },
       window: {
         createOutputChannel: () => ({
@@ -220,7 +220,7 @@ test(
       assert.ok(rustTokens.some(({ type }) => type === "macro"));
       assert.ok(rustTokens.some(({ type }) => type === "keyword"));
 
-      rustDocument.offsetAt = ({ line, character }) =>
+      rustDocument.offsetAt = ({ character, line }) =>
         rustSource.split("\n").slice(0, line).join("\n").length +
         (line > 0 ? 1 : 0) +
         character;
@@ -241,7 +241,7 @@ test(
       assert.equal(
         await rustCompletion.provideCompletionItems(
           rustDocument,
-          { line: 0, character: 6 },
+          { character: 6, line: 0 },
           cancellation,
         ),
         undefined,

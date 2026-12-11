@@ -7,9 +7,9 @@ export default defineConfig({
     node: true,
   },
   ignorePatterns: [
-    "/.archive/**",
-    "/assets/vscode-jsonrpc/**",
-    "/packages/vscode-comment-syntax/**",
+    "**/.archive/**",
+    "**/assets/vscode-jsonrpc/**",
+    "**/packages/extension/assets/**",
   ],
   jsPlugins: [
     "eslint-plugin-better-tailwindcss",
@@ -65,11 +65,11 @@ export default defineConfig({
   },
   settings: {
     "better-tailwindcss": {
-      entryPoint: "./apps/vscode-comment-syntax-website/src/app/globals.css",
+      entryPoint: "./apps/website/src/app/globals.css",
       rootFontSize: 16,
     },
     tailwindcss: {
-      entryPoint: "./apps/vscode-comment-syntax-website/src/app/globals.css",
+      entryPoint: "./apps/website/src/app/globals.css",
     },
   },
 });

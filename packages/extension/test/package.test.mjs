@@ -21,7 +21,7 @@ for (const name of [
   const file = `preview-assets/${name}`;
   assert.ok(files.includes(file), `Missing packaged asset: ${file}`);
   assert.equal(
-    import.meta.resolve(`vscode-comment-syntax/${file}`),
+    import.meta.resolve(`extension/${file}`),
     new URL(`../${file}`, import.meta.url).href,
   );
 }

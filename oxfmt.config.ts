@@ -4,8 +4,8 @@ export default defineConfig({
   ignorePatterns: [
     "**/.archive/**",
     "**/assets/vscode-jsonrpc/**",
-    "/.archive/**",
-    "/packages/vscode-comment-syntax/**",
+    "**/.archive/**",
+    "**/packages/extension/assets/**",
   ],
   overrides: [
     {
@@ -32,7 +32,7 @@ export default defineConfig({
     sortScripts: true,
   },
   sortTailwindcss: {
-    stylesheet: "./apps/vscode-comment-syntax-website/src/app/globals.css",
+    stylesheet: "./apps/website/src/app/globals.css",
   },
   tabWidth: 2,
   trailingComma: "none",

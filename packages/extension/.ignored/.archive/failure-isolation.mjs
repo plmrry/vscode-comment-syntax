@@ -38,6 +38,10 @@ test(
     };
     const disposable = { dispose() {} };
     globalThis.testVscode = {
+      languages: {
+        registerCompletionItemProvider: () => disposable,
+        registerDocumentSemanticTokensProvider: () => disposable,
+      },
       Range: class {
         constructor(start, end) {
           this.start = start;
@@ -64,10 +68,6 @@ test(
         onDidChangeActiveTextEditor: () => disposable,
         onDidChangeVisibleTextEditors: () => disposable,
         visibleTextEditors: [editor],
-      },
-      languages: {
-        registerCompletionItemProvider: () => disposable,
-        registerDocumentSemanticTokensProvider: () => disposable,
       },
       workspace: {
         onDidChangeTextDocument: () => disposable,

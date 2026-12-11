@@ -23,12 +23,7 @@
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": false
   },
-  "exclude": [
-    ".archive",
-    "**/node_modules",
-    "**/.next",
-    "packages/vscode-comment-syntax"
-  ],
+  "exclude": ["**/.archive/**", "**/node_modules/**", "**/.next/**"],
   "include": [
     "*.ts",
     "*.mts",

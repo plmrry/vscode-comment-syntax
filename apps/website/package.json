@@ -1,5 +1,5 @@
 {
-  "name": "vscode-comment-syntax-website",
+  "name": "website",
   "version": "1.0.0",
   "private": true,
   "author": "paul-murray",
@@ -21,17 +21,21 @@
     "typecheck": "next typegen && tsc --project tsconfig.json"
   },
   "dependencies": {
+    "@base-ui/react": "^1.9.0",
+    "@types/d3": "^7.4.3",
     "@vercel/analytics": "latest",
-    "@vercel/blob": "latest",
-    "@vercel/config": "latest",
+    "@vercel/blob": "^2.4.0",
+    "@vercel/config": "^0.15.3",
     "@vercel/connect": "latest",
     "@vercel/functions": "latest",
     "@vercel/oidc": "latest",
-    "@vercel/sandbox": "latest",
+    "@vercel/sandbox": "^3.6.1",
     "@vercel/speed-insights": "latest",
+    "d3": "latest",
     "next": "canary",
     "react": "19",
-    "react-dom": "19"
+    "react-dom": "19",
+    "workflow": "latest"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "latest",
@@ -42,7 +46,7 @@
     "postcss": "latest",
     "tailwindcss": "latest",
     "typescript": "latest",
-    "vercel": "latest"
+    "vercel": "^65.2.0"
   },
   "devEngines": {
     "os": {

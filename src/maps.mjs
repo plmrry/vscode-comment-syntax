@@ -106,6 +106,7 @@ export const syntaxColorMap = {
     "[(plain_value) (string_value)] @text": baseColorMap.chartsGreen,
   },
   go: {
+    '"type" @type_keyword': baseColorMap.editorErrorForeground,
     "(call_expression function: (identifier) @call)":
       baseColorMap.terminalAnsiBrightMagenta,
     "(call_expression function: (selector_expression field: (field_identifier) @qualified_call))":
@@ -113,12 +114,12 @@ export const syntaxColorMap = {
     "(function_declaration name: (identifier) @function_name)":
       baseColorMap.terminalAnsiBrightMagenta,
     "(method_declaration name: (field_identifier) @method_name)":
-      baseColorMap.terminalAnsiBrightRed,
+      baseColorMap.chartsOrange,
     "(parameter_declaration name: (identifier) @parameter)":
       baseColorMap.chartsOrange,
     "(type_identifier) @type": baseColorMap.terminalAnsiGreen,
-    '["package" "import" "type" "struct" "func" "const" "var" "return" "for" "range" "if" "else" "defer"] @keyword':
-      baseColorMap.terminalAnsiBrightRed,
+    '["package" "import" "struct" "func" "const" "var" "return" "for" "range" "if" "else" "defer"] @keyword':
+      baseColorMap.editorErrorForeground,
     "[(int_literal) (float_literal)] @number":
       baseColorMap.terminalAnsiBrightWhite,
     "[(interpreted_string_literal) (raw_string_literal) (rune_literal)] @string":
@@ -254,6 +255,39 @@ export const syntaxColorMap = {
       baseColorMap.chartsGreen,
     "[(integer_scalar) (float_scalar)] @number":
       baseColorMap.terminalAnsiBrightMagenta,
+  },
+};
+
+// from
+// 	keyword.type.go
+// source.go
+
+// to
+// storage.type.function.js
+// meta.function.js
+// source.js
+
+/**
+ * Maps Tree-sitter capture names to semantic token classifications.
+ *
+ * Each language property contains capture-name keys, such as `method_name`,
+ * which correspond to captures in that language's Tree-sitter queries. Each
+ * value's `type` is the semantic token type emitted for the capture, and
+ * `modifiers` are semantic token modifiers that further describe it, such as
+ * `declaration` for a declared function or method.
+ */
+export const semanticTokenMap = {
+  go: {
+    call: { modifiers: [], type: "function" },
+    function_name: { modifiers: ["declaration"], type: "function" },
+    keyword: { modifiers: [], type: "keyword" },
+    method_name: { modifiers: ["declaration"], type: "method" },
+    number: { modifiers: [], type: "number" },
+    parameter: { modifiers: [], type: "parameter" },
+    qualified_call: { modifiers: [], type: "function" },
+    string: { modifiers: [], type: "string" },
+    type: { modifiers: [], type: "type" },
+    type_keyword: { modifiers: [], type: "keyword" },
   },
 };
 

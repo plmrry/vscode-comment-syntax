@@ -8,7 +8,6 @@ const query = /* sql */ `
 SELECT users.name
 FROM users
 WHERE users.active = TRUE;
-`;
 ```
 
 The extension parses the tagged content locally with Tree-sitter and colors

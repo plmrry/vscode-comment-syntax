@@ -40,6 +40,20 @@ Basically: Do It Yourself. This extension loads a number of community-supported
 Tree-sitter AST parsers (see [`/assets`](./assets) for the WebAssembly builds).
 It loads these as-needed, parses inline syntax trees, and applies theme coloring.
 
+## Experimental Go semantic tokens
+
+Enable `commentSyntax.goSemanticTokens` to map captures in Go-tagged JavaScript
+templates to semantic token types. Go's `type` keyword uses a custom token
+whose TextMate fallback is JavaScript's `const` scope (`storage.type.js`).
+Themes may style it differently when semantic rules or surrounding scopes
+apply. Enable semantic highlighting in VS Code. Go decorations are disabled
+in this mode.
+
+VS Code selects a semantic token provider for the entire document. This
+experimental provider may replace JavaScript's semantic highlighting, even in
+files without Go snippets, or another provider may be selected instead. The
+document's language mode remains JavaScript.
+
 ## About Those Theme Colors
 
 There's a problem: Unfortunately, VSCode doesn't let you grab any old Theme color.

@@ -8,7 +8,8 @@
       "runtimeExecutable": "${execPath}",
       "args": [
         "${workspaceFolder}/test",
-        "--extensionDevelopmentPath=${workspaceFolder}"
+        "--extensionDevelopmentPath=${workspaceFolder}",
+        "--disable-extensions"
       ]
     }
   ]

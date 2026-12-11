@@ -42,11 +42,5 @@ jobs:
         shell: bash
         run: npx @vscode/vsce publish --oidc --skip-duplicate --no-dependencies
 
-      - name: Commit and push version
-        run: |
-          version=$(node -p "require('./packages/vscode-comment-syntax/package.json').version")
-          npm install --package-lock-only --ignore-scripts
-          git add packages/vscode-comment-syntax/package.json package-lock.json
-          git commit -m "$version"
-          git tag "v$version"
-          git push origin HEAD:main --follow-tags || echo "::warning::Failed to push published version commit and tag"
+      - name: Push
+        run: git push origin HEAD:main --follow-tags || echo "::warning::Failed to push published version commit and tag"

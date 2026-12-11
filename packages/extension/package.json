@@ -61,7 +61,6 @@
   },
   "dependencies": {
     "@vercel/config": "^0.15.3",
-    "vscode": "^0.9.9",
     "vscode-jsonrpc": "latest",
     "web-tree-sitter": "^0.27.2",
     "workflow": "^5.10.1"
@@ -70,7 +69,8 @@
     "@types/emscripten": "^1.41.6",
     "@types/node": "26",
     "@vscode/vsce": "^3.9.1",
-    "typescript": "latest"
+    "typescript": "latest",
+    "vscode": "^0.9.9"
   },
   "contributes": {
     "grammars": [

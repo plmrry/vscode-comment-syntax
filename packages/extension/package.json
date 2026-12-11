@@ -29,8 +29,6 @@
     "assets/*/LICENSE",
     "assets/*/*.wasm",
     "assets/licenses/vscode-jsonrpc/LICENSE",
-    "assets/vscode-jsonrpc/lib/**/*.js",
-    "assets/vscode-jsonrpc/package.json",
     "assets/web-tree-sitter/web-tree-sitter.js",
     "CHANGELOG.md",
     "icon.png",
@@ -65,7 +63,8 @@
   },
   "devDependencies": {
     "@types/emscripten": "^1.41.6",
-    "@types/node": "26",
+    "@types/node": "^26.6.12",
+    "@types/vscode": "^1.150.0",
     "typescript": "latest"
   },
   "contributes": {

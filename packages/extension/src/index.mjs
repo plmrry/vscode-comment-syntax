@@ -1,11 +1,13 @@
+/// <reference types="vscode" />
+
 import childProcess from "node:child_process";
-import * as vscode from "vscode";
 import {
   createMessageConnection,
   StreamMessageReader,
   StreamMessageWriter,
 } from "../assets/vscode-jsonrpc/lib/node/main.js";
 import { hostGrammarMap } from "./maps.mjs";
+import vscode from "vscode";
 
 export function activate(context) {
   const serverPath = context.asAbsolutePath("src/embedded-language-server.mjs");
@@ -13,7 +15,7 @@ export function activate(context) {
     env: { ...process.env, ELECTRON_RUN_AS_NODE: "1" },
     stdio: ["pipe", "pipe", "pipe"],
   });
-  const output = vscode.window.createOutputChannel("Embedded Languages");
+  const output = globalThis.window.createOutputChannel("Embedded Languages");
   const connection = createMessageConnection(
     new StreamMessageReader(server.stdout),
     new StreamMessageWriter(server.stdin),

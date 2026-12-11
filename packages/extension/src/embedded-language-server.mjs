@@ -3,7 +3,7 @@ import {
   createMessageConnection,
   StreamMessageReader,
   StreamMessageWriter,
-} from "../assets/vscode-jsonrpc/lib/node/main.js";
+} from "vscode-jsonrpc/node";
 import { grammarPathsMap, hostGrammarMap } from "./maps.mjs";
 
 const embeddedTag = /^\/\*\s*([a-z]+)\s*\*\/$/;

@@ -6,7 +6,6 @@
     "lib": ["esnext"],
     "types": ["node", "emscripten", "vscode"]
   },
-  "exclude": ["packages/extension/assets/vscode-jsonrpc"],
   "include": [
     "*.ts",
     "*.mts",

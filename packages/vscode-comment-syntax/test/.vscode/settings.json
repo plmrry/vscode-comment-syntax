@@ -1,4 +1,6 @@
 {
-  "editor.experimental.preferTreeSitter.typescript": true,
-  "js/ts.experimental.useTsgo": true
+  "editor.experimental.preferTreeSitter.typescript": false,
+  "js/ts.experimental.useTsgo": false,
+  "commentSyntax.experimentalInlineSemanticTokens": true,
+  "editor.semanticHighlighting.enabled": false
 }

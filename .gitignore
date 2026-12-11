@@ -4,7 +4,6 @@ node_modules/
 *.vsix
 /.archive/*
 !/.archive/.gitkeep
-/packages/extension/assets/vscode-jsonrpc/
 /.ignored
 .next/
 next-env.d.ts

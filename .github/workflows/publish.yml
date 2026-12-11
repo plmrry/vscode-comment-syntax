@@ -28,19 +28,25 @@ jobs:
       - name: Set up Git user
         uses: fregante/setup-git-user@v2
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Publish patch pre-release
-        if: github.event_name == 'push'
-        working-directory: packages/vscode-comment-syntax
-        run: npx @vscode/vsce publish minor --pre-release --oidc --skip-duplicate --no-dependencies
-
-      - name: Publish selected release
-        if: github.event_name == 'workflow_dispatch'
+      - name: Package and publish extension
         working-directory: packages/vscode-comment-syntax
         shell: bash
-        run: npx @vscode/vsce publish major --oidc --skip-duplicate --no-dependencies
+        run: |
+          release_flags=()
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
+            npm version minor
+            release_flags=(--pre-release)
+          else
+            npm version major
+          fi
+
+          staging="$(mktemp -d "$RUNNER_TEMP/comment-syntax.XXXXXX")"
+          archive="$(npm pack --quiet --pack-destination "$staging")"
+          tar -xzf "$staging/$archive" -C "$staging"
+          cd "$staging/package"
+          npm install --omit=dev --ignore-scripts
+          npx @vscode/vsce package "${release_flags[@]}" --out "$staging/comment-syntax.vsix"
+          npx @vscode/vsce publish --packagePath "$staging/comment-syntax.vsix" --oidc --skip-duplicate
 
       - name: Push
         run: git push origin HEAD:main --follow-tags || echo "::warning::Failed to push published version commit and tag"

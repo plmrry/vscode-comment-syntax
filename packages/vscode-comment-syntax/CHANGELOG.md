@@ -6,12 +6,17 @@ All notable changes to this project will be documented here.
 
 ### Highlighting
 
+- Added embedded highlighting for `.ts`, `.mts`, and `.cts` with VS Code's
+  Tree-sitter tokenizer enabled. The extension uses the same template
+  boundaries as hover and applies TextMate theme styles inside those ranges.
 - Replaced custom color decorations with theme-aware TextMate highlighting for
   13 embedded languages in JavaScript, JSX, TypeScript, and TSX, including
   `.mjs`, `.cjs`, `.mts`, and `.cts` files.
 - Added embedded language IDs for editor token inspection while preserving
-  host-language interpolation and the document's language mode. The required
-  Svelte for VS Code extension supplies Svelte's TextMate grammar.
+  host-language interpolation and the document's language mode.
+- Bundled the Svelte TextMate grammar so Svelte templates highlight without
+  installing Svelte for VS Code. Svelte hover uses the bundled Tree-sitter
+  parser.
 
 ### Syntax hover
 
@@ -29,6 +34,9 @@ All notable changes to this project will be documented here.
 
 ### Publishing
 
+- Package from a standalone staging directory so the VSIX can include the npm
+  `vscode-jsonrpc` dependency without relying on monorepo hoisting or a vendored
+  copy.
 - Limited Marketplace publishing to `main` and queued runs so they cannot
   publish concurrently. Pushes still publish patch pre-releases. Manual runs
   let you choose a major or patch bump and a stable release or pre-release.

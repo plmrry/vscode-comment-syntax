@@ -92,6 +92,18 @@ function getParser(grammar) {
   return embeddedParsers.get(grammar);
 }
 
+async function parseEmbeddedBlocks(document) {
+  const parser = await getParser(hostGrammarMap[document.languageId]);
+  const tree = parser.parse(document.text);
+  if (!tree)
+    throw new Error(`${document.languageId} parser returned no syntax tree.`);
+  try {
+    return getEmbeddedBlocks(tree, document.text);
+  } finally {
+    tree.delete();
+  }
+}
+
 function offsetAt(text, position) {
   let offset = 0;
   let line = 0;
@@ -211,6 +223,11 @@ connection.onNotification(
 connection.onNotification("textDocument/didClose", ({ textDocument }) => {
   documents.delete(textDocument.uri);
 });
+connection.onRequest("commentSyntax/embeddedBlocks", ({ uri, version }) => {
+  const document = documents.get(uri);
+  if (document?.version !== version) return null;
+  return parseEmbeddedBlocks({ ...document });
+});
 connection.onRequest(
   "textDocument/hover",
   async ({ position, textDocument }) => {
@@ -218,30 +235,23 @@ connection.onRequest(
     if (!document || !Object.hasOwn(hostGrammarMap, document.languageId))
       return null;
 
-    const sourceParser = await getParser(hostGrammarMap[document.languageId]);
-    const hostTree = sourceParser.parse(document.text);
-    if (!hostTree)
-      throw new Error(`${document.languageId} parser returned no syntax tree.`);
-    try {
-      const offset = offsetAt(document.text, position);
-      const block = getEmbeddedBlocks(hostTree, document.text).find(
-        ({ end, start, substitutions }) =>
-          start <= offset &&
-          offset < end &&
-          !substitutions.some(
-            (hole) => hole.start <= offset && offset < hole.end,
-          ),
-      );
-      if (!block) return null;
-      return await getHoverText(
-        await getParser(block.language),
-        block,
-        offset,
-        document.text,
-      );
-    } finally {
-      hostTree.delete();
-    }
+    const snapshot = { ...document };
+    const offset = offsetAt(snapshot.text, position);
+    const block = (await parseEmbeddedBlocks(snapshot)).find(
+      ({ end, start, substitutions }) =>
+        start <= offset &&
+        offset < end &&
+        !substitutions.some(
+          (hole) => hole.start <= offset && offset < hole.end,
+        ),
+    );
+    if (!block) return null;
+    return await getHoverText(
+      await getParser(block.language),
+      block,
+      offset,
+      snapshot.text,
+    );
   },
 );
 connection.onRequest("shutdown", () => null);

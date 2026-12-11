@@ -8,7 +8,6 @@ export default defineConfig({
   },
   ignorePatterns: [
     "**/.archive/**",
-    "**/assets/vscode-jsonrpc/**",
     "**/packages/extension/assets/**",
   ],
   jsPlugins: [

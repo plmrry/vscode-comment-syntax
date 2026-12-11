@@ -28,11 +28,15 @@
     "AGENTS.md",
     "assets/*/LICENSE",
     "assets/*/*.wasm",
-    "assets/licenses/vscode-jsonrpc/LICENSE",
+    "assets/svelte-textmate/svelte.tmLanguage.json",
     "assets/web-tree-sitter/web-tree-sitter.js",
     "CHANGELOG.md",
     "icon.png",
     "LICENSE.md",
+    "node_modules/jsonc-parser/**",
+    "node_modules/vscode-jsonrpc/**",
+    "node_modules/vscode-oniguruma/**",
+    "node_modules/vscode-textmate/**",
     "package.json",
     "preview-assets/*",
     "README.md",
@@ -57,7 +61,10 @@
   },
   "dependencies": {
     "@vercel/config": "^0.15.3",
+    "jsonc-parser": "latest",
     "vscode-jsonrpc": "latest",
+    "vscode-oniguruma": "latest",
+    "vscode-textmate": "latest",
     "web-tree-sitter": "^0.27.2",
     "workflow": "^5.10.1"
   },
@@ -68,7 +75,40 @@
     "typescript": "latest"
   },
   "contributes": {
+    "configuration": {
+      "title": "Comment Syntax",
+      "properties": {
+        "commentSyntax.experimentalInlineSemanticTokens": {
+          "type": "boolean",
+          "default": false,
+          "scope": "window",
+          "description": "Experimentally combine native JavaScript/TypeScript host tokens with semantic tokens from JavaScript and TypeScript template snippets in file editors."
+        },
+        "commentSyntax.syntaxHover": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Show a floating syntax preview when hovering over code inside a comment-tagged template."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "commentSyntax.openSnippetPreview",
+        "title": "Open Snippet Preview",
+        "category": "Comment Syntax"
+      }
+    ],
+    "languages": [
+      {
+        "id": "svelte"
+      }
+    ],
     "grammars": [
+      {
+        "scopeName": "source.svelte.comment-syntax",
+        "path": "./assets/svelte-textmate/svelte.tmLanguage.json"
+      },
       {
         "scopeName": "comment-syntax.templates.injection",
         "path": "./syntaxes/templates.tmLanguage.json",
@@ -126,9 +166,6 @@
     "onLanguage:javascriptreact",
     "onLanguage:typescript",
     "onLanguage:typescriptreact"
-  ],
-  "extensionDependencies": [
-    "svelte.svelte-vscode"
   ],
   "extensionKind": [
     "ui"

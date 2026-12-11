@@ -7,8 +7,8 @@
       "request": "launch",
       "runtimeExecutable": "${execPath}",
       "args": [
-        "${workspaceFolder}/packages/extension/test",
-        "--extensionDevelopmentPath=${workspaceFolder}/packages/extension",
+        "${workspaceFolder}/packages/vscode-comment-syntax/test",
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/vscode-comment-syntax",
         "--disable-extensions"
       ]
     }

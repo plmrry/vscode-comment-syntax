@@ -91,7 +91,7 @@
       "begin": "(/\\*\\s*svelte\\s*\\*/)\\s*(`)",
       "end": "`",
       "contentName": "meta.embedded.block.svelte",
-      "patterns": [{ "include": "source.svelte" }]
+      "patterns": [{ "include": "source.svelte.comment-syntax" }]
     },
     {
       "name": "meta.comment-syntax.template",

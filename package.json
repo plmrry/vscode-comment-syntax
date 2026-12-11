@@ -72,7 +72,7 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact"
   ],
-  "icon": "assets/icon.png",
+  "icon": "icon.png",
   "devEngines": {
     "os": {
       "name": "darwin",

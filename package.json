@@ -1,7 +1,7 @@
 {
   "name": "vscode-comment-syntax",
   "displayName": "Comment-Based Syntax Highlighter",
-  "version": "3.0.2",
+  "version": "5.0.0",
   "description": "Embedded-language highlighting and syntax hover for tagged templates in JavaScript, JSX, TypeScript, and TSX.",
   "categories": [
     "Formatters",

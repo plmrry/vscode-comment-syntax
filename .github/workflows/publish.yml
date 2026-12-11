@@ -33,21 +33,20 @@ jobs:
 
       - name: Publish patch pre-release
         if: github.event_name == 'push'
-        working-directory: packages/extension
+        working-directory: packages/vscode-comment-syntax
         run: npx @vscode/vsce publish --pre-release --oidc --skip-duplicate --no-dependencies
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
-        working-directory: packages/extension
+        working-directory: packages/vscode-comment-syntax
         shell: bash
         run: npx @vscode/vsce publish --oidc --skip-duplicate --no-dependencies
 
       - name: Commit and push version
-        working-directory: github.workspace
         run: |
-          version=$(node -p "require('./packages/extension/package.json').version")
+          version=$(node -p "require('./packages/vscode-comment-syntax/package.json').version")
           npm install --package-lock-only --ignore-scripts
-          git add packages/extension/package.json package-lock.json
+          git add packages/vscode-comment-syntax/package.json package-lock.json
           git commit -m "$version"
           git tag "v$version"
           git push origin HEAD:main --follow-tags

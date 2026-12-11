@@ -8,6 +8,10 @@ on:
 
 jobs:
   publish:
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: marketplace-publish
+      queue: max
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -15,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -30,11 +36,10 @@ jobs:
       - name: Check packaged Tree-sitter runtime
         run: node test/package.mjs
 
-      - name: Increment patch version
-        run: npm version patch
+      - name: Publish patch pre-release
+        if: github.event_name == 'push'
+        run: npx @vscode/vsce publish patch --pre-release --oidc --skip-duplicate
 
-      - name: Publish prerelease
-        run: npx @vscode/vsce publish --pre-release --oidc
-
-      - name: Push version commit and tag
-        run: git push origin HEAD:main --follow-tags
+      - name: Publish major stable release
+        if: github.event_name == 'workflow_dispatch'
+        run: npx @vscode/vsce publish major --oidc --skip-duplicate

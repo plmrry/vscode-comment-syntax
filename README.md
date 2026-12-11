@@ -135,3 +135,10 @@ Runtime imports and grammar loading use these local assets, not `node_modules`.
 Run the prepublish command manually after installing or updating dependencies
 when developing locally, then run `node test/package.mjs` to check packaged
 assets and load every grammar with the copied runtime.
+
+## Publishing
+
+Each push to `main` increments the patch version and publishes a Marketplace
+pre-release. To increment the minor version and publish a stable release, open
+**Actions → Publish → Run workflow** and select `main`. Each run builds the head
+of `main` at checkout and pushes the version commit and tag after publishing.

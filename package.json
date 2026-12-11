@@ -1,7 +1,7 @@
 {
   "name": "vscode-comment-syntax",
   "displayName": "Comment-Based Syntax Highlighter",
-  "version": "2.1.7",
+  "version": "3.0.0",
   "description": "Theme-aware highlighting for comment-tagged template literals in JavaScript and TypeScript that works with the new Tree-Sitter parsing system.",
   "categories": [
     "Formatters",
@@ -73,7 +73,21 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact"
   ],
+  "extensionKind": [
+    "ui"
+  ],
   "icon": "icon.png",
+  "badges": [
+    {
+      "description": "GitHub Publish",
+      "href": "https://github.com/plmrry/vscode-comment-syntax/actions/workflows/publish.yml",
+      "url": "https://github.com/plmrry/vscode-comment-syntax/actions/workflows/publish.yml/badge.svg"
+    }
+  ],
+  "galleryBanner": {
+    "color": "#262626",
+    "theme": "dark"
+  },
   "devEngines": {
     "os": {
       "name": "darwin",

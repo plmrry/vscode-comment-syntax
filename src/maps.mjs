@@ -1,24 +1,47 @@
 export const baseColorMap = {
   chartsBlue: "charts.blue",
+  chartsForeground: "charts.foreground",
   chartsGreen: "charts.green",
+  chartsLines: "charts.lines",
   chartsOrange: "charts.orange",
   chartsPurple: "charts.purple",
   chartsRed: "charts.red",
   chartsYellow: "charts.yellow",
+  errorForeground: "errorForeground",
+  focusBorder: "focusBorder",
+  foreground: "foreground",
+  inputValidationErrorForeground: "inputValidation.errorForeground",
+  inputValidationInfoForeground: "inputValidation.infoForeground",
+  inputValidationWarningForeground: "inputValidation.warningForeground",
+  listDeemphasizedForeground: "list.deemphasizedForeground",
+  listErrorForeground: "list.errorForeground",
+  listHighlightForeground: "list.highlightForeground",
+  listWarningForeground: "list.warningForeground",
+  notificationCenterErrorForeground: "notificationCenterError.foreground",
+  notificationCenterInfoForeground: "notificationCenterInfo.foreground",
+  notificationCenterWarningForeground: "notificationCenterWarning.foreground",
+  statusBarDebuggingForeground: "statusBar.debuggingForeground",
+  statusBarErrorForeground: "statusBarItem.errorForeground",
+  statusBarWarningForeground: "statusBarItem.warningForeground",
+  terminalAnsiBlack: "terminal.ansiBlack",
   terminalAnsiBlue: "terminal.ansiBlue",
+  terminalAnsiBrightBlack: "terminal.ansiBrightBlack",
   terminalAnsiBrightBlue: "terminal.ansiBrightBlue",
   terminalAnsiBrightCyan: "terminal.ansiBrightCyan",
   terminalAnsiBrightGreen: "terminal.ansiBrightGreen",
   terminalAnsiBrightMagenta: "terminal.ansiBrightMagenta",
   terminalAnsiBrightRed: "terminal.ansiBrightRed",
+  terminalAnsiBrightWhite: "terminal.ansiBrightWhite",
   terminalAnsiBrightYellow: "terminal.ansiBrightYellow",
   terminalAnsiCyan: "terminal.ansiCyan",
   terminalAnsiGreen: "terminal.ansiGreen",
   terminalAnsiMagenta: "terminal.ansiMagenta",
   terminalAnsiRed: "terminal.ansiRed",
+  terminalAnsiWhite: "terminal.ansiWhite",
   terminalAnsiYellow: "terminal.ansiYellow",
   textLinkActiveForeground: "textLink.activeForeground",
   textLinkForeground: "textLink.foreground",
+  textPreformatForeground: "textPreformat.foreground",
 };
 
 export const syntaxColorMap = {
@@ -44,7 +67,7 @@ export const syntaxColorMap = {
     "(parameter_declaration declarator: (identifier) @parameter_name)":
       baseColorMap.terminalAnsiBrightBlue,
     "(parameter_declaration declarator: (pointer_declarator declarator: (identifier) @pointer_parameter_name))":
-      baseColorMap.terminalAnsiBrightBlue,
+      baseColorMap.terminalAnsiBrightRed,
     "(parameter_declaration type: (type_identifier) @parameter_type)":
       baseColorMap.terminalAnsiBrightBlue,
     "(preproc_include) @preproc_include": baseColorMap.textLinkForeground,
@@ -84,23 +107,22 @@ export const syntaxColorMap = {
   },
   go: {
     "(call_expression function: (identifier) @call)":
-      baseColorMap.terminalAnsiBrightCyan,
-    "(call_expression function: (selector_expression field: (field_identifier) @qualified_call))":
-      baseColorMap.terminalAnsiBrightCyan,
-    "(comment) @comment": baseColorMap.terminalAnsiGreen,
-    "(function_declaration name: (identifier) @function_name)":
-      baseColorMap.terminalAnsiBrightYellow,
-    "(method_declaration name: (field_identifier) @method_name)":
-      baseColorMap.terminalAnsiBrightYellow,
-    "(parameter_declaration name: (identifier) @parameter)":
-      baseColorMap.terminalAnsiBrightBlue,
-    "(type_identifier) @type": baseColorMap.terminalAnsiBrightGreen,
-    '["package" "import" "type" "struct" "func" "const" "var" "return" "for" "range" "if" "else" "defer"] @keyword':
-      baseColorMap.chartsOrange,
-    "[(int_literal) (float_literal)] @number":
       baseColorMap.terminalAnsiBrightMagenta,
+    "(call_expression function: (selector_expression field: (field_identifier) @qualified_call))":
+      baseColorMap.terminalAnsiBrightMagenta,
+    "(function_declaration name: (identifier) @function_name)":
+      baseColorMap.terminalAnsiBrightMagenta,
+    "(method_declaration name: (field_identifier) @method_name)":
+      baseColorMap.terminalAnsiBrightRed,
+    "(parameter_declaration name: (identifier) @parameter)":
+      baseColorMap.chartsOrange,
+    "(type_identifier) @type": baseColorMap.terminalAnsiGreen,
+    '["package" "import" "type" "struct" "func" "const" "var" "return" "for" "range" "if" "else" "defer"] @keyword':
+      baseColorMap.terminalAnsiBrightRed,
+    "[(int_literal) (float_literal)] @number":
+      baseColorMap.terminalAnsiBrightWhite,
     "[(interpreted_string_literal) (raw_string_literal) (rune_literal)] @string":
-      baseColorMap.chartsGreen,
+      baseColorMap.terminalAnsiBrightCyan,
   },
   javascript: {
     "(call_expression function: (identifier) @call)":

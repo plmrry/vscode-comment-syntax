@@ -74,9 +74,11 @@ routing, packaged files, and grammar compatibility.
 ## Publishing
 
 Each push to `main` increments the patch version and publishes a Marketplace
-pre-release. To increment the major version and publish a stable release, open
-**Actions → Publish → Run workflow** and select `main`. Both paths check packaged
-assets before publishing and skip duplicate versions.
+pre-release. For a manual release, open **Actions → Publish → Run workflow** and
+select `main`. Choose **major** or **patch** for **Version bump**, and check
+**Publish as a pre-release** if desired. The defaults are a major bump and a
+stable release. Both paths check packaged assets before publishing and skip
+duplicate versions.
 
 ## Credits and history
 

@@ -5,6 +5,19 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      pre_release:
+        description: Publish as a pre-release
+        type: boolean
+        default: false
+      version_bump:
+        description: Version bump
+        type: choice
+        required: true
+        default: major
+        options:
+          - major
+          - patch
 
 jobs:
   publish:
@@ -40,6 +53,20 @@ jobs:
         if: github.event_name == 'push'
         run: npx @vscode/vsce publish patch --pre-release --oidc --skip-duplicate
 
-      - name: Publish major stable release
+      - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
-        run: npx @vscode/vsce publish major --oidc --skip-duplicate
+        env:
+          PRE_RELEASE: ${{ inputs.pre_release }}
+          VERSION_BUMP: ${{ inputs.version_bump }}
+        shell: bash
+        run: |
+          case "$VERSION_BUMP" in
+            major|patch) ;;
+            *) echo "::error::Version bump must be major or patch."; exit 1 ;;
+          esac
+
+          if [[ "$PRE_RELEASE" == true ]]; then
+            npx @vscode/vsce publish "$VERSION_BUMP" --pre-release --oidc --skip-duplicate
+          else
+            npx @vscode/vsce publish "$VERSION_BUMP" --oidc --skip-duplicate
+          fi

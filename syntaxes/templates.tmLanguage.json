@@ -1,0 +1,118 @@
+{
+  "scopeName": "comment-syntax.templates.injection",
+  "injectionSelector": "L:(source.js | source.js.jsx) - (comment | string | meta.comment-syntax.template)",
+  "patterns": [
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*bash\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.bash",
+      "patterns": [{ "include": "source.shell" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*c\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.c",
+      "patterns": [{ "include": "source.c" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*rust\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "beginCaptures": {
+        "1": { "name": "comment.block.js" },
+        "2": { "name": "punctuation.definition.string.template.begin.js" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.template.end.js" }
+      },
+      "contentName": "meta.embedded.block.rust",
+      "patterns": [{ "include": "source.rust" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*cpp\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "beginCaptures": {
+        "1": { "name": "comment.block.js" },
+        "2": { "name": "punctuation.definition.string.template.begin.js" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.string.template.end.js" }
+      },
+      "contentName": "meta.embedded.block.cpp",
+      "patterns": [{ "include": "source.cpp" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*css\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.css",
+      "patterns": [{ "include": "source.css" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*go\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.go",
+      "patterns": [{ "include": "source.go" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*javascript\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.javascript",
+      "patterns": [{ "include": "source.js#expression" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*markdown\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.markdown",
+      "patterns": [{ "include": "text.html.markdown" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*pascal\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.pascal",
+      "patterns": [{ "include": "source.pascal" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*ruby\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.ruby",
+      "patterns": [{ "include": "source.ruby" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*sql\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.sql",
+      "patterns": [{ "include": "source.sql" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*svelte\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.svelte",
+      "patterns": [{ "include": "source.svelte" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*typescript\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.typescript",
+      "patterns": [{ "include": "source.ts" }]
+    },
+    {
+      "name": "meta.comment-syntax.template",
+      "begin": "(/\\*\\s*yaml\\s*\\*/)\\s*(`)",
+      "end": "`",
+      "contentName": "meta.embedded.block.yaml",
+      "patterns": [{ "include": "source.yaml" }]
+    }
+  ]
+}

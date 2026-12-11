@@ -1,5 +1,34 @@
 # Comment Syntax
 
+## Current prototype
+
+The extension supports comment-tagged template literals in JavaScript and JSX.
+Open [`test/simple.js`](./test/simple.js) in the Extension
+Development Host to try it. VS Code applies the active theme without custom
+color decorations.
+
+When VS Code uses TextMate tokenization, the extension injects the built-in
+language grammars into these templates. Pascal and Svelte highlighting require
+an installed TextMate grammar with the `source.pascal` or `source.svelte`
+scope respectively. In **Inspect Editor Tokens and
+Scopes**, the embedded code reports `rust` or `cpp`, while `${…}` expressions
+report `javascript` and the file keeps its original language mode. The injection
+supports JavaScript and JavaScript React, with the tag and opening backtick on
+the same line. If VS Code uses its Tree-sitter tokenizer instead, embedded
+highlighting from this extension is unavailable.
+
+Hover over a symbol in a tagged template to see its Tree-sitter syntax node
+and containing declaration. A single extension-owned LSP server parses the
+JavaScript host document, routes the hover to the selected Tree-sitter
+parser, and maps the result back to the original document. It needs no Docker
+or installed language servers. This is syntax-based hover only; it does not
+provide type checking, completions, diagnostics, or project-aware analysis.
+
+The previous implementation is preserved in
+[`.archive/index.mjs`](./.archive/index.mjs) and
+[`.archive/maps.mjs`](./.archive/maps.mjs). Its custom colors, semantic
+tokens, and completion experiments are not active.
+
 > [!NOTE]
 > This is _heavity_ inspired by [vscode-comment-tagged-templates](https://github.com/mjbvz/vscode-comment-tagged-templates)
 > by [Matt Binler](https://github.com/mattbinler) — the only difference is it
@@ -7,7 +36,7 @@
 
 ## What is it?
 
-Highlight code embedded in JavaScript and TypeScript template literals by
+Highlight code embedded in JavaScript and JSX template literals by
 putting a language tag in a comment immediately before the template:
 
 ```js
@@ -16,14 +45,6 @@ SELECT users.name
 FROM users
 WHERE users.active = TRUE;
 ```
-
-## Preview
-
-|                                            Before                                             |                                           After                                            |
-| :-------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: |
-|                                    No Syntax Highlighting                                     |                                   Hideous but Functional                                   |
-| [![Before: No Syntax Highlighting](./preview-assets/before.png)](./preview-assets/before.png) | [![After: Hideous but Functional](./preview-assets/after.png)](./preview-assets/after.png) |
-|                      [See the Before Video](./preview-assets/before.mp4)                      |                     [See the After Video](./preview-assets/after.mp4)                      |
 
 ## About
 
@@ -34,25 +55,34 @@ the VSCode team has started quietly rolling out [Tree-Sitter-based syntax highli
 but **it totally breaks any TextMate-based syntax highlighting**, including
 `vscode-comment-tagged-templates` and similar extensions that rely on TextMate grammars.
 
-## The No-Tree-Sitter Alternative
+## Previous highlighting experiments
 
-Basically: Do It Yourself. This extension loads a number of community-supported
-Tree-sitter AST parsers (see [`/assets`](./assets) for the WebAssembly builds).
-It loads these as-needed, parses inline syntax trees, and applies theme coloring.
+Earlier versions used Tree-sitter for coloring. The sections below on Go
+semantic tokens, Rust completions, and custom theme colors describe that
+archived implementation, not current features.
 
 ## Experimental Go semantic tokens
 
-Enable `commentSyntax.goSemanticTokens` to map captures in Go-tagged JavaScript
-templates to semantic token types. Go's `type` keyword uses a custom token
-whose TextMate fallback is JavaScript's `const` scope (`storage.type.js`).
-Themes may style it differently when semantic rules or surrounding scopes
-apply. Enable semantic highlighting in VS Code. Go decorations are disabled
-in this mode.
+Go-tagged JavaScript templates are mapped to semantic token types
+automatically. Go's `type` keyword uses a custom token whose TextMate fallback
+is JavaScript's `const` scope (`storage.type.js`). Themes may style it
+differently when semantic rules or surrounding scopes apply. Enable semantic
+highlighting in VS Code. Go decorations are disabled for JavaScript documents
+to avoid overlapping semantic tokens.
 
 VS Code selects a semantic token provider for the entire document. This
 experimental provider may replace JavaScript's semantic highlighting, even in
 files without Go snippets, or another provider may be selected instead. The
 document's language mode remains JavaScript.
+
+## Experimental Rust completions
+
+In a JavaScript `/* rust */` template, run **Trigger Suggest** inside the Rust
+body (try [`test/simple.js`](./test/simple.js)). The extension forwards the
+request to an in-memory Rust document and suggests functions declared in that
+snippet. This does not require TextMate or Rust Analyzer. Rust Analyzer only
+accepts file-backed Rust documents, so this does not provide crate-aware
+completions, diagnostics, or Rust editor behavior in the JavaScript file.
 
 ## About Those Theme Colors
 
@@ -83,12 +113,9 @@ highlighting features; they are not necessarily implemented with Tree-sitter:
 
 ## Supported Languages
 
-### Supported and Beautiful
-
-- None currently. The highlighting works, but the presentation and language
-  coverage still need refinement.
-
-### Supported and Ugly
+Use the language name in lowercase as the tag, except C++ uses `cpp`. All of
+these tags support syntax hover. Markdown's inline grammar is loaded as needed
+within `markdown` blocks; it is not a separate tag.
 
 - Bash — [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash)
 - C — [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c)
@@ -105,14 +132,6 @@ highlighting features; they are not necessarily implemented with Tree-sitter:
 - TypeScript — [tree-sitter-typescript](https://github.com/tree-sitter/tree-sitter-typescript)
 - YAML — [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml)
 
-### Why is it Hideous?
-
-Highlight colors come from the theme color IDs provided by VS Code, rather than
-custom colors chosen for each language. The available IDs and their intended
-uses vary by theme, so some combinations may look awkward or have poor contrast.
-See the [VS Code Theme Color reference](https://code.visualstudio.com/api/references/theme-color)
-for the available theme colors.
-
 ### Not Yet Supported
 
 These are examples of languages that could be added; this is not an exhaustive
@@ -127,9 +146,8 @@ list:
 - Swift
 - TOML
 
-Having an upstream Tree-sitter parser does not automatically make a language
-supported here; its WASM grammar, queries, and decorations still need to be
-integrated.
+New languages need a bundled Tree-sitter grammar for hover and a TextMate
+grammar mapping for highlighting.
 
 ## Grammar licenses
 
@@ -141,13 +159,13 @@ upstream grammars.
 
 VS Code packaging and publishing run `npm run vscode:prepublish` automatically.
 This copies the installed `web-tree-sitter` JavaScript runtime, WASM, type
-declarations, and license into `assets/web-tree-sitter/`, and the `tree-sitter-c`
-WASM and license into `assets/c/`. Other grammars remain bundled in `assets/`;
+declarations, and license into `assets/web-tree-sitter/`. Grammars remain
+bundled in `assets/`;
 the script checks that every mapped grammar exists before packaging.
 
 Runtime imports and grammar loading use these local assets, not `node_modules`.
 Run the prepublish command manually after installing or updating dependencies
-when developing locally, then run `node test/package.mjs` to check packaged
+when developing locally, then run `node test/package.test.mjs` to check packaged
 assets and load every grammar with the copied runtime.
 
 ## Publishing

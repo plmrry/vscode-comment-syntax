@@ -34,7 +34,7 @@ jobs:
         run: npm ci
 
       - name: Check packaged Tree-sitter runtime
-        run: node test/package.mjs
+        run: node test/package.test.mjs
 
       - name: Publish patch pre-release
         if: github.event_name == 'push'

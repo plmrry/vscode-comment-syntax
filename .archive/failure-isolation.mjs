@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import module from "node:module";
 import path from "node:path";
 import test from "node:test";
+import timers from "node:timers/promises";
 import url from "node:url";
 import { syntaxColorMap } from "../src/maps.mjs";
 
@@ -20,11 +21,10 @@ test(
     const requestedPaths = [];
     const count = new Set(Object.values(syntaxColorMap).flatMap(Object.values))
       .size;
-    const finished = Promise.withResolvers();
     let applied = 0;
     const document = {
       getText: () => source,
-      languageId: "typescript",
+      languageId: "javascript",
       positionAt: (offset) => offset,
       uri: { fsPath: "/test/failure-isolation.ts" },
       version: 1,
@@ -33,7 +33,7 @@ test(
       document,
       setDecorations: (_decoration, nextRanges) => {
         ranges.push(...nextRanges);
-        if (++applied === count) finished.resolve();
+        applied++;
       },
     };
     const disposable = { dispose() {} };
@@ -42,6 +42,12 @@ test(
         constructor(start, end) {
           this.start = start;
           this.end = end;
+        }
+      },
+      SemanticTokensLegend: class {
+        constructor(tokenTypes, tokenModifiers = []) {
+          this.tokenTypes = tokenTypes;
+          this.tokenModifiers = tokenModifiers;
         }
       },
       ThemeColor: class {
@@ -59,14 +65,21 @@ test(
         onDidChangeVisibleTextEditors: () => disposable,
         visibleTextEditors: [editor],
       },
-      workspace: { onDidChangeTextDocument: () => disposable },
+      languages: {
+        registerCompletionItemProvider: () => disposable,
+        registerDocumentSemanticTokensProvider: () => disposable,
+      },
+      workspace: {
+        onDidChangeTextDocument: () => disposable,
+        registerTextDocumentContentProvider: () => disposable,
+      },
     };
     const hooks = module.registerHooks({
       resolve(specifier, context, nextResolve) {
         if (specifier === "vscode") {
           return {
             shortCircuit: true,
-            url: "data:text/javascript,export const { Range, ThemeColor, window, workspace } = globalThis.testVscode;",
+            url: "data:text/javascript,export const { Range, SemanticTokensLegend, ThemeColor, languages, window, workspace } = globalThis.testVscode;",
           };
         }
         return nextResolve(specifier, context);
@@ -86,7 +99,7 @@ test(
         },
         subscriptions,
       });
-      await finished.promise;
+      while (applied < count) await timers.setTimeout(10);
       const highlighted = ranges.map((range) =>
         source.slice(range.start, range.end),
       );

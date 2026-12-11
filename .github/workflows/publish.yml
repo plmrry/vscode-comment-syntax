@@ -34,13 +34,13 @@ jobs:
       - name: Publish patch pre-release
         if: github.event_name == 'push'
         working-directory: packages/vscode-comment-syntax
-        run: npx @vscode/vsce publish --pre-release --oidc --skip-duplicate --no-dependencies
+        run: npx @vscode/vsce publish minor --pre-release --oidc --skip-duplicate --no-dependencies
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
         working-directory: packages/vscode-comment-syntax
         shell: bash
-        run: npx @vscode/vsce publish --oidc --skip-duplicate --no-dependencies
+        run: npx @vscode/vsce publish major --oidc --skip-duplicate --no-dependencies
 
       - name: Push
         run: git push origin HEAD:main --follow-tags || echo "::warning::Failed to push published version commit and tag"

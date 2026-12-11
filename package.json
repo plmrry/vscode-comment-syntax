@@ -1,18 +1,38 @@
 {
   "name": "vscode-comment-syntax",
-  "displayName": "Comment Syntax",
-  "version": "0.0.1",
-  "description": "Theme-aware highlighting for comment-tagged template literals in JavaScript and TypeScript.",
+  "displayName": "Comment-Based Syntax Highlighter",
+  "version": "0.0.1+2026.12.10",
+  "description": "Theme-aware highlighting for comment-tagged template literals in JavaScript and TypeScript that works with the new Tree-Sitter parsing system.",
+  "categories": [
+    "Formatters",
+    "Other",
+    "Programming Languages",
+    "Visualization"
+  ],
+  "keywords": [
+    "comment-based",
+    "javascript",
+    "syntax-highlighting",
+    "tree-sitter",
+    "typescript",
+    "vscode"
+  ],
+  "license": "CC0-1.0",
+  "author": "paul-murray",
   "repository": {
     "type": "git",
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
   },
   "publisher": "paul-murray",
   "files": [
+    "AGENTS.md",
     "README.md",
-    "assets/",
-    "src/index.mjs",
-    "src/maps.mjs"
+    "assets/**/*",
+    "CHANGELOG.md",
+    "LICENSE.md",
+    "icon.png",
+    "package.json",
+    "src/**/*.mjs"
   ],
   "type": "module",
   "main": "src/index.mjs",
@@ -23,29 +43,16 @@
     "typecheck": "tsc --project tsconfig.json"
   },
   "dependencies": {
-    "@comark/react": "latest",
-    "@vercel/analytics": "latest",
-    "@vercel/blob": "latest",
-    "@vercel/config": "latest",
-    "@vercel/connect": "latest",
-    "@vercel/functions": "latest",
-    "@vercel/oidc": "latest",
-    "@vercel/sandbox": "latest",
-    "@vercel/speed-insights": "latest",
     "ai": "latest",
-    "case-anything": "latest",
     "d3": "latest",
-    "geist": "latest",
-    "web-tree-sitter": "latest",
-    "workflow": "latest",
-    "zod": "latest"
+    "web-tree-sitter": "latest"
   },
   "devDependencies": {
     "@types/d3": "latest",
     "@types/node": "26",
     "@types/react": "19",
     "@types/react-dom": "19",
-    "@types/vscode": "latest",
+    "@types/vscode": "^1.150.0",
     "@vscode/vsce": "4.1.2-5",
     "eslint-plugin-better-tailwindcss": "latest",
     "eslint-plugin-perfectionist": "latest",
@@ -53,11 +60,11 @@
     "oxlint": "latest",
     "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
-    "portless": "latest",
     "tree-sitter-c": "latest",
     "ts-morph": "latest",
     "turbo": "2.11.14",
-    "typescript": "latest"
+    "typescript": "latest",
+    "vsce": "^2.15.0"
   },
   "activationEvents": [
     "onLanguage:javascript",
@@ -85,7 +92,12 @@
   },
   "engines": {
     "node": "26.x",
-    "vscode": "^1.146.0"
+    "npm": "11.x",
+    "vscode": "^1.150.0"
   },
-  "packageManager": "npm@11.20.0"
+  "packageManager": "npm@11.20.0",
+  "pricing": "Free",
+  "vsce": {
+    "githubBranch": "main"
+  }
 }

@@ -29,8 +29,8 @@ All notable changes to this project will be documented here.
 ### Publishing
 
 - Limited Marketplace publishing to `main` and queued runs so they cannot
-  publish concurrently. Pushes publish patch pre-releases; manually dispatched
-  runs publish stable major releases.
+  publish concurrently. Pushes still publish patch pre-releases. Manual runs
+  let you choose a major or patch bump and a stable release or pre-release.
 - Enabled `--skip-duplicate` for both publish paths and removed the workflow's
   explicit version-commit and tag push.
 

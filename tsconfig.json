@@ -5,18 +5,26 @@
     "checkJs": true,
     "isolatedModules": true,
     "strictNullChecks": true,
-    "lib": ["esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
     "paths": {
       "#/*": ["./src/*"]
     },
-    "skipLibCheck": true,
+    "skipLibCheck": false,
     "strict": false,
     "target": "esnext",
     "types": ["node"],
     "verbatimModuleSyntax": false
   },
-  "include": ["src/**/*.js", "src/**/*.mjs"]
+  "include": [
+    "./**/*.cjs",
+    "./**/*.cts",
+    "./**/*.js",
+    "./**/*.jsx",
+    "./**/*.mjs",
+    "./**/*.mts",
+    "./**/*.ts",
+    "./**/*.tsx"
+  ]
 }

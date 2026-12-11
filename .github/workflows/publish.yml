@@ -27,11 +27,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Increment minor version
-        run: npm version minor
+      - name: Increment patch version
+        run: npm version patch
 
       - name: Publish prerelease
-        run: npx @vscode/vsce publish --oidc
+        run: npx @vscode/vsce publish --pre-release --oidc
 
       - name: Push version commit and tag
         run: git push origin HEAD:main --follow-tags

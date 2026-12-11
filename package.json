@@ -18,12 +18,36 @@
     "format": "npm run .oxfmt && npm run .oxlint",
     "typecheck": "tsc --project tsconfig.json"
   },
+  "dependencies": {
+    "@comark/react": "latest",
+    "@vercel/analytics": "latest",
+    "@vercel/blob": "latest",
+    "@vercel/connect": "latest",
+    "@vercel/functions": "latest",
+    "@vercel/oidc": "latest",
+    "@vercel/sandbox": "latest",
+    "@vercel/speed-insights": "latest",
+    "ai": "latest",
+    "case-anything": "latest",
+    "d3": "latest",
+    "geist": "latest",
+    "workflow": "latest",
+    "zod": "latest"
+  },
   "devDependencies": {
+    "@types/d3": "latest",
     "@types/node": "26",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "eslint-plugin-better-tailwindcss": "latest",
     "eslint-plugin-perfectionist": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",
+    "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
+    "portless": "latest",
+    "ts-morph": "latest",
+    "turbo": "2.11.14",
     "typescript": "latest"
   },
   "devEngines": {
@@ -44,8 +68,7 @@
     }
   },
   "engines": {
-    "node": "26.x",
-    "npm": "11.x"
+    "node": "26.x"
   },
-  "packageManager": "npm@11.20.0"
+  "packageManager": "npm@11.21.3"
 }

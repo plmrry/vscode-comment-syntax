@@ -43,33 +43,31 @@ jobs:
       - name: Set up Git user
         uses: fregante/setup-git-user@v2
 
+      - name: Set up npm
+        uses: npm/action-setup@v6
+
       - name: Install dependencies
-        run: npm ci
+        run: npm install --frozen-lockfile
 
       - name: Check packaged Tree-sitter runtime
-        working-directory: packages/extension
+        working-directory: packages/vscode-comment-syntax
         run: node test/package.test.mjs
-
-      - name: Bump extension version
-        env:
-          VERSION_BUMP: ${{ inputs.version_bump || 'patch' }}
-        run: npm version "$VERSION_BUMP" --workspace=vscode-comment-syntax --no-git-tag-version
 
       - name: Publish patch pre-release
         if: github.event_name == 'push'
-        working-directory: packages/extension
-        run: npx @vscode/vsce publish --no-dependencies --pre-release --oidc --skip-duplicate
+        working-directory: packages/vscode-comment-syntax
+        run: npm exec vsce publish --no-dependencies --pre-release --oidc --skip-duplicate
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
-        working-directory: packages/extension
+        working-directory: packages/vscode-comment-syntax
         shell: bash
-        run: npx @vscode/vsce publish --no-dependencies ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
+        run: npm exec vsce publish --no-dependencies ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
 
       - name: Commit and push version
         run: |
-          version=$(node -p "require('./packages/extension/package.json').version")
-          git add packages/extension/package.json package-lock.json
+          version=$(node -p "require('./packages/vscode-comment-syntax/package.json').version")
+          git add packages/vscode-comment-syntax/package.json
           git commit -m "$version"
           git tag "v$version"
           git push origin HEAD:main --follow-tags

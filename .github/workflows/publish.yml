@@ -9,7 +9,11 @@ on:
       pre_release:
         description: Publish as a pre-release
         type: boolean
+        required: true
         default: false
+        options:
+          - true
+          - false
       version_bump:
         description: Version bump
         type: choice
@@ -17,10 +21,12 @@ on:
         default: major
         options:
           - major
+          - minor
           - patch
 
 jobs:
   publish:
+    name: Publish Extension as {{ inputs.pre_release || 'stable' }} release with a {{ inputs.version_bump || 'major' }} version bump.
     if: github.ref == 'refs/heads/main'
     concurrency:
       group: marketplace-publish

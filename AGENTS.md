@@ -3,7 +3,7 @@
 ## Project overview
 
 This VS Code extension highlights comment-tagged template literals in
-JavaScript and JSX using TextMate. One local language server uses bundled
+JavaScript, JSX, TypeScript, and TSX using TextMate. One local language server uses bundled
 Tree-sitter WebAssembly grammars to provide syntax hover for all 14 tags.
 
 - `src/index.mjs` activates the extension and connects to the language server.
@@ -14,14 +14,14 @@ Tree-sitter WebAssembly grammars to provide syntax hover for all 14 tags.
   scopes to VS Code language IDs.
 - `assets/<language>/` contains bundled grammar WASM files and their upstream
   licenses.
-- `test/javascript.js`, `test/javascript.jsx`, and `test/simple.js` provide
-  tagged-language examples for manual verification. Historical fixtures live
+- `test/fixtures/` contains examples for all supported host extensions.
+  Historical fixtures live
   in `.archive/test/`.
 - `README.md` documents supported tags and current limitations.
 
 ## Working instructions
 
-- Keep parser loading lazy: load the JavaScript parser on demand for hover,
+- Keep parser loading lazy: load the host parser on demand for hover,
   and load embedded parsers only for matching blocks.
 - Keep supported tags consistent between the language server and TextMate
   injections. Do not add custom color mappings.
@@ -30,7 +30,7 @@ Tree-sitter WebAssembly grammars to provide syntax hover for all 14 tags.
   `assets/<language>/`, add it to `grammarPathsMap`, and ensure package files
   include the asset.
 - Preserve host document offsets when mapping embedded hover results. Keep
-  `${…}` interpolations in JavaScript and outside embedded hover.
+  `${…}` interpolations in the host language and outside embedded hover.
 - Log language server failures to the **Embedded Languages** output
   channel. Dispose parser trees and other Tree-sitter resources in `finally`
   blocks.

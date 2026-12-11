@@ -1,6 +1,6 @@
 {
   "scopeName": "comment-syntax.templates.injection",
-  "injectionSelector": "L:(source.js | source.js.jsx) - (comment | string | meta.comment-syntax.template)",
+  "injectionSelector": "L:(source.js | source.js.jsx | source.ts | source.tsx) - (comment | string | meta.comment-syntax.template)",
   "patterns": [
     {
       "name": "meta.comment-syntax.template",

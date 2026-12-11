@@ -1,0 +1,19 @@
+{
+  "scopeName": "comment-syntax.substitutions.tsx.injection",
+  "injectionSelector": "L:meta.comment-syntax.template - meta.embedded.expression.typescriptreact",
+  "patterns": [
+    { "include": "source.tsx#string-character-escape" },
+    {
+      "name": "meta.embedded.expression.typescriptreact",
+      "begin": "\\$\\{",
+      "end": "\\}",
+      "beginCaptures": {
+        "0": { "name": "punctuation.definition.template-expression.begin.tsx" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.definition.template-expression.end.tsx" }
+      },
+      "patterns": [{ "include": "source.tsx#expression" }]
+    }
+  ]
+}

@@ -14,6 +14,8 @@ for (const file of [
   "assets/web-tree-sitter/web-tree-sitter.wasm",
   "syntaxes/substitutions.tmLanguage.json",
   "syntaxes/templates.tmLanguage.json",
+  "syntaxes/tsx-substitutions.tmLanguage.json",
+  "syntaxes/typescript-substitutions.tmLanguage.json",
   ...Object.values(grammarPathsMap),
   ...new Set(
     Object.values(grammarPathsMap).map(

@@ -1,6 +1,6 @@
 # Comment Syntax
 
-Highlight embedded code in JavaScript and JSX template literals and inspect its
+Highlight embedded code in JavaScript, JSX, TypeScript, and TSX template literals and inspect its
 syntax on hover. Put a language comment immediately before the opening backtick,
 on the same line:
 
@@ -12,20 +12,21 @@ WHERE users.active = TRUE;
 `;
 ```
 
-Try the examples in [`test/simple.js`](./test/simple.js) in the Extension
-Development Host.
+Try the examples in [`test/fixtures/`](./test/fixtures/) in the Extension
+Development Host. Supported file extensions include `.js`, `.jsx`, `.mjs`,
+`.cjs`, `.ts`, `.tsx`, `.mts`, and `.cts`.
 
 ## How it works
 
 - **Highlighting:** TextMate injections use VS Code's language grammars and your
   active theme, without custom color decorations or a semantic token provider.
   **Inspect Editor Tokens and Scopes** can show the embedded language, while
-  `${…}` expressions remain JavaScript and the document keeps its original
+  `${…}` expressions use the host grammar and the document keeps its original
   language mode. The injections do not apply when VS Code uses its Tree-sitter
   tokenizer.
 - **Hover:** One local language server uses bundled Tree-sitter WebAssembly
   grammars to find the block under the cursor and show its syntax node and
-  nearby code. It leaves surrounding JavaScript and interpolations to VS Code.
+  nearby code. It leaves surrounding host code and interpolations to VS Code.
   No Docker or external language server is required. Hover is syntax-based;
   it does not provide type checking, completions, or diagnostics.
 
@@ -35,8 +36,7 @@ Use the language name in lowercase as the tag, except C++ uses `cpp`. All 14
 tags support syntax hover. Pascal and Svelte highlighting require installed
 TextMate grammars with the `source.pascal` and `source.svelte` scopes,
 respectively. Markdown's inline grammar is loaded as needed within `markdown`
-blocks; it is not a separate tag. TypeScript is supported as an embedded
-language, not as a host file type.
+blocks; it is not a separate tag.
 
 - Bash — [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash)
 - C — [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c)

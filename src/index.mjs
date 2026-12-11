@@ -5,6 +5,7 @@ import {
   StreamMessageReader,
   StreamMessageWriter,
 } from "vscode-jsonrpc/node";
+import { hostGrammarMap } from "./maps.mjs";
 
 export function activate(context) {
   const serverPath = context.asAbsolutePath("src/embedded-language-server.mjs");
@@ -44,8 +45,7 @@ export function activate(context) {
   void initialized.then(() => connection.sendNotification("initialized", {}));
 
   function didOpen(document) {
-    if (!["javascript", "javascriptreact"].includes(document.languageId))
-      return;
+    if (!Object.hasOwn(hostGrammarMap, document.languageId)) return;
     documents.set(document.uri.toString(), document);
     void initialized.then(() =>
       connection.sendNotification("textDocument/didOpen", {
@@ -86,7 +86,7 @@ export function activate(context) {
       );
     }),
     vscode.languages.registerHoverProvider(
-      [{ language: "javascript" }, { language: "javascriptreact" }],
+      Object.keys(hostGrammarMap).map((language) => ({ language })),
       {
         async provideHover(document, position, token) {
           if (!documents.has(document.uri.toString())) return;

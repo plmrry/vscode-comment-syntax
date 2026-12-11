@@ -4,7 +4,7 @@ import {
   StreamMessageReader,
   StreamMessageWriter,
 } from "vscode-jsonrpc/node";
-import { grammarPathsMap } from "./maps.mjs";
+import { grammarPathsMap, hostGrammarMap } from "./maps.mjs";
 
 const embeddedTag = /^\/\*\s*([a-z]+)\s*\*\/$/;
 const documents = new Map();
@@ -28,6 +28,7 @@ function getEmbeddedBlocks(tree, source) {
     const tag = previousComment && embeddedTag.exec(previousComment.text);
     if (
       !tag ||
+      tag[1] === "tsx" ||
       !Object.hasOwn(grammarPathsMap, tag[1]) ||
       source.slice(previousComment.endIndex, node.startIndex).trim() ||
       node.lastChild?.type !== "`" ||
@@ -214,16 +215,13 @@ connection.onRequest(
   "textDocument/hover",
   async ({ position, textDocument }) => {
     const document = documents.get(textDocument.uri);
-    if (
-      !document ||
-      !["javascript", "javascriptreact"].includes(document.languageId)
-    )
+    if (!document || !Object.hasOwn(hostGrammarMap, document.languageId))
       return null;
 
-    const sourceParser = await getParser("javascript");
+    const sourceParser = await getParser(hostGrammarMap[document.languageId]);
     const hostTree = sourceParser.parse(document.text);
     if (!hostTree)
-      throw new Error("JavaScript parser returned no syntax tree.");
+      throw new Error(`${document.languageId} parser returned no syntax tree.`);
     try {
       const offset = offsetAt(document.text, position);
       const block = getEmbeddedBlocks(hostTree, document.text).find(

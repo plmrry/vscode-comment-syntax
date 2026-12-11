@@ -12,6 +12,14 @@ export const grammarPathsMap = {
   rust: "assets/rust/tree-sitter-rust.wasm",
   sql: "assets/sql/tree-sitter-sql.wasm",
   svelte: "assets/svelte/tree-sitter-svelte.wasm",
+  tsx: "assets/typescript/tree-sitter-tsx.wasm",
   typescript: "assets/typescript/tree-sitter-typescript.wasm",
   yaml: "assets/yaml/tree-sitter-yaml.wasm",
+};
+
+export const hostGrammarMap = {
+  javascript: "javascript",
+  javascriptreact: "javascript",
+  typescript: "typescript",
+  typescriptreact: "tsx",
 };

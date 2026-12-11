@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import childProcess from "node:child_process";
+import fs from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import url from "node:url";
@@ -115,6 +116,38 @@ void test(
         }),
         null,
       );
+
+      const fixtureLanguageIds = {
+        ".cjs": "javascript",
+        ".cts": "typescript",
+        ".js": "javascript",
+        ".jsx": "javascriptreact",
+        ".mjs": "javascript",
+        ".mts": "typescript",
+        ".ts": "typescript",
+        ".tsx": "typescriptreact",
+      };
+      const fixtures = new URL("./fixtures/", import.meta.url);
+      for (const file of await fs.readdir(fixtures, { withFileTypes: true })) {
+        if (!file.isFile()) continue;
+        const languageId = fixtureLanguageIds[path.extname(file.name)];
+        assert.ok(languageId, file.name);
+        const fixture = new URL(file.name, fixtures);
+        const text = await fs.readFile(fixture, "utf8");
+        const uri = fixture.href;
+        const offset = text.indexOf("fn ") + 3;
+        assert.ok(offset > 2, file.name);
+        const position = positionAt(text, offset);
+        await connection.sendNotification("textDocument/didOpen", {
+          textDocument: { languageId, text, uri, version: 1 },
+        });
+        const hover = await connection.sendRequest("textDocument/hover", {
+          position,
+          textDocument: { uri },
+        });
+        assert.match(hover?.contents.value ?? "", /rust syntax/, file.name);
+        assert.equal(hover.range.start.line, position.line, file.name);
+      }
 
       await connection.sendRequest("shutdown");
       await connection.sendNotification("exit");

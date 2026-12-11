@@ -1,4 +1,4 @@
-name: Publish
+name: Publish Extension as {{ inputs.pre_release || 'stable' }} release with a {{ inputs.version_bump || 'major' }} version bump.
 
 on:
   push:
@@ -11,9 +11,6 @@ on:
         type: boolean
         required: true
         default: false
-        options:
-          - true
-          - false
       version_bump:
         description: Version bump
         type: choice
@@ -26,7 +23,6 @@ on:
 
 jobs:
   publish:
-    name: Publish Extension as {{ inputs.pre_release || 'stable' }} release with a {{ inputs.version_bump || 'major' }} version bump.
     if: github.ref == 'refs/heads/main'
     concurrency:
       group: marketplace-publish

@@ -12,11 +12,7 @@ const cSource = new URL(
 const cDestination = new URL(`../${grammarPathsMap.c}`, import.meta.url);
 
 await fs.mkdir(runtimeDestination, { recursive: true });
-for (const file of [
-  "LICENSE",
-  "web-tree-sitter.js",
-  "web-tree-sitter.wasm",
-]) {
+for (const file of ["LICENSE", "web-tree-sitter.js", "web-tree-sitter.wasm"]) {
   await fs.copyFile(
     new URL(file, runtimeSource),
     new URL(file, runtimeDestination),

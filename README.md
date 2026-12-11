@@ -10,17 +10,41 @@ FROM users
 WHERE users.active = TRUE;
 ```
 
-The extension parses the tagged content locally with Tree-sitter and colors
-syntax using the active VS Code theme. Parsers load on demand. Escape backticks
-and literal `${` sequences when needed inside the host template literal.
+## Preview
 
-## Why this way?
+### Before: No Syntax Highlighting
 
-VS Code's newer Tree-sitter workflow does not consume TextMate grammar
-definitions. Rather than write and maintain a separate parser for every
-language, this extension uses WebAssembly builds of community-supported
-Tree-sitter parsers and their query syntax to identify code elements and apply
-editor decorations.
+<video src="./assets/before.mp4" loop muted autoplay inline width="720"></video>
+
+### After: Hideous but Functional
+
+<video src="./assets/after.mp4" loop muted autoplay inline width="720"></video>
+
+## About
+
+This was 100% inspired by [Matt Binler](https://github.com/mattbinler)'s plugin [vscode-comment-tagged-templates](https://github.com/mjbvz/vscode-comment-tagged-templates). It's a great plugin — but
+the VSCode team has started quietly rolling out [Tree-Sitter-based syntax highlighting](https://code.visualstudio.com/updates/v1_99/#_tree-sitter-based-syntax-highlighting-preview).
+
+[Tree-Sitter](https://tree-sitter.github.io/tree-sitter/) is wonderfully fast,
+but **it totally breaks any TextMate-based syntax highlighting**, including
+`vscode-comment-tagged-templates` and similar extensions that rely on TextMate grammars.
+
+## The No-Tree-Sitter Alternative
+
+Basically: Do It Yourself. This extension loads a number of community-supported
+Tree-sitter AST parsers (see [`/assets`](./assets) for the WebAssembly builds).
+It loads these as-needed, parses inline syntax trees, and applies theme coloring.
+
+## About Those Theme Colors
+
+There's a problem: Unfortunately, VSCode doesn't let you grab any old Theme color.
+There's a [restrictive list](https://code.visualstudio.com/api/references/theme-color) of
+theme variables you can choose, without having to hard code color values and
+ruin somone's theme.
+
+That's why, currently, the syntax highlighting looks terrible. It's a work in progress.
+
+## Caveats
 
 This is a do-it-yourself bridge: it lets us parse embedded snippets with
 Tree-sitter today, while keeping each parser local to the extension. Grammar
@@ -98,4 +122,3 @@ errors.
 Bundled grammar WASM files and their upstream licenses are under `assets/`.
 The Pascal and SQL WASM files were built with Tree-sitter CLI 0.27.2 from their
 upstream grammars.
-

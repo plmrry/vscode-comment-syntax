@@ -68,9 +68,7 @@
   "devDependencies": {
     "@types/emscripten": "^1.41.6",
     "@types/node": "26",
-    "@vscode/vsce": "^3.9.2",
-    "typescript": "latest",
-    "vscode": "^0.9.9"
+    "typescript": "latest"
   },
   "contributes": {
     "grammars": [
@@ -159,12 +157,12 @@
     "packageManager": {
       "name": "npm",
       "version": "11.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     },
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     }
   },
   "engines": {

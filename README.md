@@ -32,11 +32,10 @@ Development Host. Supported file extensions include `.js`, `.jsx`, `.mjs`,
 
 ## Supported Languages
 
-Use the language name in lowercase as the tag, except C++ uses `cpp`. All 14
-tags support syntax hover. Pascal and Svelte highlighting require installed
-TextMate grammars with the `source.pascal` and `source.svelte` scopes,
-respectively. Markdown's inline grammar is loaded as needed within `markdown`
-blocks; it is not a separate tag.
+Use the language name in lowercase as the tag, except C++ uses `cpp`. All 13
+tags support syntax hover. Svelte highlighting requires an installed TextMate
+grammar with the `source.svelte` scope. Markdown's inline grammar is loaded as
+needed within `markdown` blocks; it is not a separate tag.
 
 - Bash — [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash)
 - C — [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c)
@@ -48,13 +47,12 @@ blocks; it is not a separate tag.
 - Ruby — [tree-sitter-ruby](https://github.com/tree-sitter/tree-sitter-ruby)
 - Rust — [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust)
 - SQL — [tree-sitter-sql](https://github.com/DerekStride/tree-sitter-sql)
+- Svelte
 - TypeScript — [tree-sitter-typescript](https://github.com/tree-sitter/tree-sitter-typescript)
 - YAML — [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml)
 
 ## Unsupported Languages (Coming Soon)
 
-- Pascal
-- Svelte
 - Python
 - Elm
 - Kotlin
@@ -67,8 +65,8 @@ blocks; it is not a separate tag.
 ## Grammar licenses
 
 Bundled grammar WASM files and their upstream licenses are under `assets/`.
-The Pascal and SQL WASM files were built with Tree-sitter CLI 0.27.2 from their
-upstream grammars.
+The SQL WASM file was built with Tree-sitter CLI 0.27.2 from its upstream
+grammar.
 
 ## Packaging
 

@@ -63,29 +63,6 @@ fn main() {
 }
 `;
 
-  const _pascal = /* pascal */ `
-program Greeting;
-
-const
-  GuestCount = 3;
-  Guests: array[1..GuestCount] of string = ('Ada', 'Grace', 'Niklaus');
-
-var
-  Index: Integer;
-
-function GreetingFor(const Name: string): string;
-begin
-  GreetingFor := 'Hello, ' + Name + '! Welcome to Pascal.';
-end;
-
-begin
-  for Index := 1 to GuestCount do
-    WriteLn(Index, '. ', GreetingFor(Guests[Index]));
-
-  WriteLn('Guests greeted: ', GuestCount);
-end.
-`;
-
   const _ruby = /* ruby */ `
 def greeting(name, language: "Ruby")
   "Hello, #{name}! Welcome to #{language}."

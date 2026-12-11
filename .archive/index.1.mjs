@@ -41,7 +41,6 @@ export function activate(context) {
   }
 
   const colors = {
-    pascal: "editorWarning.foreground",
     ruby: "editorInfo.foreground",
     rust: "editorError.foreground",
     sql: "textLink.foreground",
@@ -67,7 +66,7 @@ export function activate(context) {
 
     const rangesByTag = new Map();
     const pattern =
-      /\/\*\s*(sql|yaml|rust|pascal|ruby)\s*\*\/\s*`((?:\\[\s\S]|[^\\`])*)`/g;
+      /\/\*\s*(sql|yaml|rust|ruby)\s*\*\/\s*`((?:\\[\s\S]|[^\\`])*)`/g;
 
     for (const match of document.getText().matchAll(pattern)) {
       const [, tag, body] = match;

@@ -7,15 +7,15 @@ All notable changes to this project will be documented here.
 ### Highlighting
 
 - Replaced custom color decorations with theme-aware TextMate highlighting for
-  14 embedded languages in JavaScript, JSX, TypeScript, and TSX, including
+  13 embedded languages in JavaScript, JSX, TypeScript, and TSX, including
   `.mjs`, `.cjs`, `.mts`, and `.cts` files.
 - Added embedded language IDs for editor token inspection while preserving
-  host-language interpolation and the document's language mode. Pascal and
-  Svelte highlighting require compatible TextMate grammars.
+  host-language interpolation and the document's language mode. Svelte
+  highlighting requires a compatible TextMate grammar.
 
 ### Syntax hover
 
-- Added one local Tree-sitter language server for syntax hover across all 14
+- Added one local Tree-sitter language server for syntax hover across all 13
   tags, without Docker or external language servers.
 - Added Markdown inline parsing to syntax hover.
 - Bundled the TSX parser to detect embedded blocks in typed JSX.
@@ -119,6 +119,6 @@ Release dates below are the UTC dates of the tagged commits.
   language comment, such as `/* sql */`, in JavaScript, JSX, TypeScript, and
   TSX. The extension loads grammars on demand and applies VS Code decorations
   using theme colors.
-- Shipped grammars for Bash, C, C++, CSS, Go, JavaScript, Markdown, Pascal, Ruby,
+- Shipped grammars for Bash, C, C++, CSS, Go, JavaScript, Markdown, Ruby,
   Rust, SQL, Svelte, TypeScript, and YAML. Added a second parsing pass for
   Markdown inline content and for JavaScript, TypeScript, and CSS inside Svelte.

@@ -22,7 +22,6 @@ void test(
       go: ["package sample", "sample"],
       javascript: ["const sample = 1;", "sample"],
       markdown: ["**sample**", "sample"],
-      pascal: ["program Sample; begin end.", "Sample"],
       ruby: ["puts 'sample'", "sample"],
       sql: ["SELECT sample FROM records;", "sample"],
       svelte: ["<p>sample</p>", "sample"],

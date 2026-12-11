@@ -80,7 +80,6 @@
           "meta.embedded.block.go": "go",
           "meta.embedded.block.javascript": "javascript",
           "meta.embedded.block.markdown": "markdown",
-          "meta.embedded.block.pascal": "pascal",
           "meta.embedded.block.ruby": "ruby",
           "meta.embedded.block.rust": "rust",
           "meta.embedded.block.sql": "sql",

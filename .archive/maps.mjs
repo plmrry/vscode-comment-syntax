@@ -157,22 +157,6 @@ export const syntaxColorMap = {
     "(link_text) @link": baseColorMap.textLinkForeground,
     "(strong_emphasis) @strong": baseColorMap.terminalAnsiBrightMagenta,
   },
-  pascal: {
-    "(comment) @comment": baseColorMap.terminalAnsiGreen,
-    "(declArg name: (identifier) @parameter)":
-      baseColorMap.terminalAnsiBrightBlue,
-    "(declConst name: (identifier) @constant)": baseColorMap.chartsPurple,
-    "(declProc name: (identifier) @function_name)":
-      baseColorMap.terminalAnsiBrightYellow,
-    "(exprCall entity: (identifier) @call)":
-      baseColorMap.terminalAnsiBrightCyan,
-    "(literalNumber) @number": baseColorMap.terminalAnsiBrightMagenta,
-    "(literalString) @string": baseColorMap.chartsGreen,
-    "(moduleName) @module": baseColorMap.textLinkForeground,
-    "(typeref) @type": baseColorMap.terminalAnsiBrightGreen,
-    "[(kProgram) (kUses) (kConst) (kVar) (kType) (kArray) (kOf) (kFunction) (kProcedure) (kBegin) (kEnd) (kEndDot) (kFor) (kTo) (kDownto) (kDo) (kIf) (kThen) (kElse)] @keyword":
-      baseColorMap.chartsOrange,
-  },
   ruby: {
     "(call method: (identifier) @call)": baseColorMap.terminalAnsiBrightCyan,
     "(comment) @comment": baseColorMap.terminalAnsiGreen,
@@ -312,7 +296,6 @@ export const grammarPathsMap = {
   javascript: "assets/javascript/tree-sitter-javascript.wasm",
   markdown: "assets/markdown/tree-sitter-markdown.wasm",
   markdownInline: "assets/markdown/tree-sitter-markdown_inline.wasm",
-  pascal: "assets/pascal/tree-sitter-pascal.wasm",
   ruby: "assets/ruby/tree-sitter-ruby.wasm",
   rust: "assets/rust/tree-sitter-rust.wasm",
   sql: "assets/sql/tree-sitter-sql.wasm",

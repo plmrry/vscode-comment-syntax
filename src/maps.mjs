@@ -7,7 +7,6 @@ export const grammarPathsMap = {
   javascript: "assets/javascript/tree-sitter-javascript.wasm",
   markdown: "assets/markdown/tree-sitter-markdown.wasm",
   markdownInline: "assets/markdown/tree-sitter-markdown_inline.wasm",
-  pascal: "assets/pascal/tree-sitter-pascal.wasm",
   ruby: "assets/ruby/tree-sitter-ruby.wasm",
   rust: "assets/rust/tree-sitter-rust.wasm",
   sql: "assets/sql/tree-sitter-sql.wasm",

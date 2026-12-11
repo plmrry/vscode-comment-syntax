@@ -74,13 +74,6 @@
     },
     {
       "name": "meta.comment-syntax.template",
-      "begin": "(/\\*\\s*pascal\\s*\\*/)\\s*(`)",
-      "end": "`",
-      "contentName": "meta.embedded.block.pascal",
-      "patterns": [{ "include": "source.pascal" }]
-    },
-    {
-      "name": "meta.comment-syntax.template",
       "begin": "(/\\*\\s*ruby\\s*\\*/)\\s*(`)",
       "end": "`",
       "contentName": "meta.embedded.block.ruby",

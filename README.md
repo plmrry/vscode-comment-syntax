@@ -12,13 +12,10 @@ WHERE users.active = TRUE;
 
 ## Preview
 
-### Before: No Syntax Highlighting
-
-<video src="./assets/before.mp4" loop muted autoplay inline width="720"></video>
-
-### After: Hideous but Functional
-
-<video src="./assets/after.mp4" loop muted autoplay inline width="720"></video>
+| Before                                                                                        | After                                                                                      |
+| --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| No Syntax Highlighting                                                                        | Hideous but Functional                                                                     |
+| [![Before: No Syntax Highlighting](./preview-assets/before.png)](./preview-assets/before.mp4) | [![After: Hideous but Functional](./preview-assets/after.png)](./preview-assets/after.mp4) |
 
 ## About
 
@@ -110,12 +107,6 @@ list:
 Having an upstream Tree-sitter parser does not automatically make a language
 supported here; its WASM grammar, queries, and decorations still need to be
 integrated.
-
-## Debugging
-
-Run **Run Extension** in VS Code and inspect the **Paul's Syntax Highlighter**
-Output channel. It reports parser initialization, syntax trees, and highlighting
-errors.
 
 ## Grammar licenses
 

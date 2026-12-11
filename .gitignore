@@ -2,6 +2,10 @@
 node_modules/
 .turbo/
 *.vsix
-/.archive
+/.archive/*
+!/.archive/.gitkeep
 /packages/extension/assets/vscode-jsonrpc/
+/packages/vscode-comment-syntax/assets/vscode-jsonrpc/
 /.ignored
+.next/
+next-env.d.ts

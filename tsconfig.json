@@ -7,6 +7,7 @@
     "esModuleInterop": true,
     "incremental": true,
     "isolatedModules": true,
+    "jsx": "react-jsx",
     "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -18,10 +19,16 @@
     "strictNullChecks": true,
     "target": "ESNext",
     "tsBuildInfoFile": "node_modules/.tsbuildinfo",
-    "types": ["node", "emscripten"],
+    "types": ["node"],
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": false
   },
+  "exclude": [
+    ".archive",
+    "**/node_modules",
+    "**/.next",
+    "packages/vscode-comment-syntax"
+  ],
   "include": [
     "*.ts",
     "*.mts",

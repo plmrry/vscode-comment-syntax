@@ -6,14 +6,23 @@ export default defineConfig({
     es2026: true,
     node: true,
   },
-  ignorePatterns: ["/.archive/**", "/assets/vscode-jsonrpc/**"],
-  jsPlugins: ["eslint-plugin-perfectionist"],
+  ignorePatterns: [
+    "/.archive/**",
+    "/assets/vscode-jsonrpc/**",
+    "/packages/vscode-comment-syntax/**",
+  ],
+  jsPlugins: [
+    "eslint-plugin-better-tailwindcss",
+    "eslint-plugin-perfectionist",
+    "oxlint-tailwindcss",
+  ],
   options: {
     typeAware: true,
     typeCheck: true,
   },
   plugins: ["oxc", "typescript", "unicorn", "import"],
   rules: {
+    "better-tailwindcss/enforce-canonical-classes": "warn",
     "import/consistent-type-specifier-style": ["warn", "prefer-top-level"],
     "no-restricted-imports": [
       "warn",
@@ -49,5 +58,18 @@ export default defineConfig({
     "perfectionist/sort-switch-case": "warn",
     "perfectionist/sort-union-types": "warn",
     "perfectionist/sort-variable-declarations": "warn",
+    "tailwindcss/enforce-canonical": "warn",
+    "tailwindcss/enforce-logical": "warn",
+    "tailwindcss/prefer-scale-token": "warn",
+    "tailwindcss/prefer-theme-tokens": "warn",
+  },
+  settings: {
+    "better-tailwindcss": {
+      entryPoint: "./apps/vscode-comment-syntax-website/src/app/globals.css",
+      rootFontSize: 16,
+    },
+    tailwindcss: {
+      entryPoint: "./apps/vscode-comment-syntax-website/src/app/globals.css",
+    },
   },
 });

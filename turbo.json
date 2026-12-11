@@ -1,8 +1,20 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "tasks": {
+    "//#format": {
+      "cache": false
+    },
+    "build": {},
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
     "format": {
       "cache": false
+    },
+    "start": {
+      "cache": false,
+      "persistent": true
     },
     "typecheck": {}
   }

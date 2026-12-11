@@ -1,7 +1,12 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-  ignorePatterns: ["**/.archive/**", "**/assets/vscode-jsonrpc/**"],
+  ignorePatterns: [
+    "**/.archive/**",
+    "**/assets/vscode-jsonrpc/**",
+    "/.archive/**",
+    "/packages/vscode-comment-syntax/**",
+  ],
   overrides: [
     {
       excludes: ["**/*.json", "**/*.jsonc"],
@@ -25,6 +30,9 @@ export default defineConfig({
   },
   sortPackageJson: {
     sortScripts: true,
+  },
+  sortTailwindcss: {
+    stylesheet: "./apps/vscode-comment-syntax-website/src/app/globals.css",
   },
   tabWidth: 2,
   trailingComma: "none",

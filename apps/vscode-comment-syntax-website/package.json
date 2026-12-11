@@ -1,16 +1,38 @@
 {
   "name": "vscode-comment-syntax-website",
   "version": "1.0.0",
+  "private": true,
   "author": "paul-murray",
   "repository": {
     "type": "git",
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
   },
   "type": "module",
-  "scripts": {},
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    ".oxfmt": "oxfmt --write",
+    ".oxlint": "oxlint --fix --fix-dangerously",
+    "build": "next build",
+    "dev": "vercel env run -- portless run next dev",
+    "format": "npm run .oxfmt && npm run .oxlint",
+    "start": "next start",
+    "typecheck": "next typegen && tsc --project tsconfig.json"
+  },
+  "dependencies": {
+    "@vercel/config": "latest",
+    "next": "canary",
+    "react": "19",
+    "react-dom": "19"
+  },
   "devDependencies": {
+    "@tailwindcss/postcss": "latest",
     "@types/node": "26",
-    "@vercel/config": "^0.15.3",
+    "@types/react": "19",
+    "@types/react-dom": "19",
+    "postcss": "latest",
+    "tailwindcss": "latest",
     "typescript": "latest"
   },
   "devEngines": {
@@ -31,8 +53,7 @@
     }
   },
   "engines": {
-    "node": "26.x",
-    "npm": "11.x"
+    "node": "26.x"
   },
-  "packageManager": "npm@11.20.0"
+  "packageManager": "npm@11.21.3"
 }

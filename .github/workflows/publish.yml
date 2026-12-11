@@ -43,11 +43,8 @@ jobs:
       - name: Set up Git user
         uses: fregante/setup-git-user@v2
 
-      - name: Set up npm
-        uses: npm/action-setup@v6
-
       - name: Install dependencies
-        run: npm install --frozen-lockfile
+        run: npm ci
 
       - name: Check packaged Tree-sitter runtime
         working-directory: packages/vscode-comment-syntax
@@ -56,18 +53,19 @@ jobs:
       - name: Publish patch pre-release
         if: github.event_name == 'push'
         working-directory: packages/vscode-comment-syntax
-        run: npm exec vsce publish --no-dependencies --pre-release --oidc --skip-duplicate
+        run: npm exec -- vsce publish --no-dependencies --pre-release --oidc --skip-duplicate
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
         working-directory: packages/vscode-comment-syntax
         shell: bash
-        run: npm exec vsce publish --no-dependencies ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
+        run: npm exec -- vsce publish --no-dependencies ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
 
       - name: Commit and push version
         run: |
           version=$(node -p "require('./packages/vscode-comment-syntax/package.json').version")
-          git add packages/vscode-comment-syntax/package.json
+          npm install --package-lock-only --ignore-scripts
+          git add packages/vscode-comment-syntax/package.json package-lock.json
           git commit -m "$version"
           git tag "v$version"
           git push origin HEAD:main --follow-tags

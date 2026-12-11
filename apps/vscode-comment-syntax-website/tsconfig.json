@@ -1,12 +1,37 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
-  "extends": "../../tsconfig.json",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
+    "allowJs": true,
+    "checkJs": true,
+    "esModuleInterop": true,
+    "incremental": true,
+    "isolatedModules": true,
     "jsx": "react-jsx",
     "lib": ["dom", "dom.iterable", "esnext"],
-    "types": ["node"]
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    "noErrorTruncation": true,
+    "paths": {
+      "#/*": ["./src/*"]
+    },
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "strict": false,
+    "strictNullChecks": true,
+    "target": "ESNext",
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo",
+    "types": ["node"],
+    "useUnknownInCatchVariables": true
   },
-  "exclude": ["packages/extension/assets/vscode-jsonrpc"],
+  "exclude": ["node_modules", ".next/cache"],
+  "extends": "../../tsconfig.json",
   "include": [
     "*.ts",
     "*.mts",
@@ -19,6 +44,9 @@
     "**/*.jsx",
     "**/*.tsx",
     "./**/*.d.ts",
-    "./*.d.ts"
+    "./*.d.ts",
+    "next-env.d.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
   ]
 }

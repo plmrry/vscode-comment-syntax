@@ -34,13 +34,13 @@ jobs:
       - name: Publish patch pre-release
         if: github.event_name == 'push'
         working-directory: packages/extension
-        run: npx @vscode/vsce publish --pre-release --oidc --skip-duplicate
+        run: npx @vscode/vsce publish --pre-release --oidc --skip-duplicate --no-dependencies
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
         working-directory: packages/extension
         shell: bash
-        run: npx @vscode/vsce publish --oidc --skip-duplicate
+        run: npx @vscode/vsce publish --oidc --skip-duplicate --no-dependencies
 
       - name: Commit and push version
         working-directory: github.workspace

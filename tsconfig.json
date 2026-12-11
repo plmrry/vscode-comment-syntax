@@ -1,32 +1,39 @@
 {
   "$schema": "https://json.schemastore.org/tsconfig",
   "compilerOptions": {
+    "allowImportingTsExtensions": true,
     "allowJs": true,
     "checkJs": true,
+    "esModuleInterop": true,
+    "incremental": true,
     "isolatedModules": true,
-    "strictNullChecks": true,
+    "jsx": "react-jsx",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "module": "esnext",
     "moduleResolution": "bundler",
     "noEmit": true,
-    "paths": {
-      "#/*": ["./src/*"]
-    },
-    "skipLibCheck": false,
+    "noErrorTruncation": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
     "strict": false,
-    "target": "esnext",
+    "strictNullChecks": true,
+    "target": "ESNext",
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo",
     "types": ["node", "emscripten"],
+    "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": false
   },
+  "exclude": ["packages/extension/assets/vscode-jsonrpc"],
   "include": [
-    "./**/*.cjs",
-    "./**/*.cts",
-    "./**/*.js",
-    "./**/*.jsx",
-    "./**/*.mjs",
-    "./**/*.mts",
-    "./**/*.ts",
-    "./**/*.tsx",
-    "./**/*.d.ts",
-    "./*.d.ts"
+    "*.ts",
+    "*.mts",
+    "**/*.js",
+    "**/*.ts",
+    "**/*.cjs",
+    "**/*.cts",
+    "**/*.mjs",
+    "**/*.mts",
+    "**/*.jsx",
+    "**/*.tsx"
   ]
 }

@@ -47,16 +47,29 @@ jobs:
         run: npm ci
 
       - name: Check packaged Tree-sitter runtime
+        working-directory: packages/extension
         run: node test/package.test.mjs
+
+      - name: Bump extension version
+        env:
+          VERSION_BUMP: ${{ inputs.version_bump || 'patch' }}
+        run: npm version "$VERSION_BUMP" --workspace=vscode-comment-syntax --no-git-tag-version
 
       - name: Publish patch pre-release
         if: github.event_name == 'push'
-        run: npx @vscode/vsce publish patch --pre-release --oidc --skip-duplicate
+        working-directory: packages/extension
+        run: npx @vscode/vsce publish --no-dependencies --pre-release --oidc --skip-duplicate
 
       - name: Publish selected release
         if: github.event_name == 'workflow_dispatch'
+        working-directory: packages/extension
         shell: bash
-        run: npx @vscode/vsce publish ${{ inputs.version_bump }} ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
+        run: npx @vscode/vsce publish --no-dependencies ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
 
-      - name: Push version commit and tag
-        run: git push origin HEAD:main --follow-tags
+      - name: Commit and push version
+        run: |
+          version=$(node -p "require('./packages/extension/package.json').version")
+          git add packages/extension/package.json package-lock.json
+          git commit -m "$version"
+          git tag "v$version"
+          git push origin HEAD:main --follow-tags

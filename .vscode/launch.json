@@ -7,8 +7,8 @@
       "request": "launch",
       "runtimeExecutable": "${execPath}",
       "args": [
-        "${workspaceFolder}/test",
-        "--extensionDevelopmentPath=${workspaceFolder}",
+        "${workspaceFolder}/packages/extension/test",
+        "--extensionDevelopmentPath=${workspaceFolder}/packages/extension",
         "--disable-extensions"
       ]
     }

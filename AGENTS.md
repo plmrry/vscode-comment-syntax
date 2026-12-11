@@ -2,36 +2,36 @@
 
 ## Project overview
 
-This repository contains a Visual Studio Code extension that highlights tagged
-template literals in JavaScript and TypeScript. The extension parses embedded
-languages with local Tree-sitter WebAssembly grammars and applies VS Code
-decorations using theme color IDs.
+This VS Code extension highlights comment-tagged template literals in
+JavaScript, JSX, TypeScript, and TSX using TextMate. One local language server uses bundled
+Tree-sitter WebAssembly grammars to provide syntax hover for all 14 tags.
 
-- `src/index.mjs` contains extension activation, document scanning, parsing,
-  inline-language handling, and decoration logic.
-- `src/maps.mjs` maps language tags to Tree-sitter queries, theme colors, and
-  grammar WASM paths.
+- `src/index.mjs` activates the extension and connects to the language server.
+- `src/embedded-language-server.mjs` detects tagged templates and serves hover.
+- `src/maps.mjs` lists Tree-sitter grammar paths, including Markdown's inline
+  parser, which is not a standalone tag.
+- `syntaxes/` contains the TextMate injections; `package.json` maps embedded
+  scopes to VS Code language IDs.
 - `assets/<language>/` contains bundled grammar WASM files and their upstream
   licenses.
-- `test/javascript.js` and `test/typescript.ts` provide tagged-language
-  examples. Other extensions are byte-for-byte copies used to test VS Code
-  language IDs.
+- `test/fixtures/` contains examples for all supported host extensions.
+  Historical fixtures live
+  in `.archive/test/`.
 - `README.md` documents supported tags and current limitations.
 
 ## Working instructions
 
-- Keep parser loading lazy: load `web-tree-sitter` and a grammar only when a
-  matching tagged template is found.
-- Use the exact tag names and grammar keys in `src/maps.mjs`. Add query
-  selectors and theme-color mappings there; use `baseColorMap` aliases.
+- Keep parser loading lazy: load the host parser on demand for hover,
+  and load embedded parsers only for matching blocks.
+- Keep supported tags consistent between the language server and TextMate
+  injections. Do not add custom color mappings.
 - When adding a grammar, verify that its WASM ABI is compatible with the
   installed `web-tree-sitter`, include its upstream license under
   `assets/<language>/`, add it to `grammarPathsMap`, and ensure package files
   include the asset.
-- For embedded languages, reuse the existing grammar maps and parsers where
-  possible. Put multi-pass parsing in `inlineParsers` and preserve correct
-  source offsets when translating captures to editor ranges.
-- Log parser and query failures to the **Paul's Syntax Highlighter** output
+- Preserve host document offsets when mapping embedded hover results. Keep
+  `${…}` interpolations in the host language and outside embedded hover.
+- Log language server failures to the **Embedded Languages** output
   channel. Dispose parser trees and other Tree-sitter resources in `finally`
   blocks.
 - Preserve the existing fixtures and user changes. Do not execute fixture
@@ -43,10 +43,9 @@ decorations using theme color IDs.
 Run the relevant checks after source changes:
 
 - `npm run typecheck`
-- `npm exec -- oxlint src/index.mjs src/maps.mjs`
-- `npm exec -- oxfmt --check src/index.mjs src/maps.mjs`
+- `npm exec -- oxlint src/index.mjs src/embedded-language-server.mjs src/maps.mjs`
+- `npm exec -- oxfmt --check src/index.mjs src/embedded-language-server.mjs src/maps.mjs`
 - `git diff --check`
 
-When adding or changing Tree-sitter queries, compile every query with its
-grammar and parse the matching fixture. Check representative captures and
-confirm ranges map to the original document text.
+Run `node --test test/package.test.mjs` after changing packaged grammars and
+`node --test test/embedded-language-server.test.mjs` after changing hover behavior.

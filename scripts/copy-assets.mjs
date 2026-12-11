@@ -6,10 +6,6 @@ const runtimeDestination = new URL(
   "../assets/web-tree-sitter/",
   import.meta.url,
 );
-const cSource = new URL(
-  import.meta.resolve("tree-sitter-c/tree-sitter-c.wasm"),
-);
-const cDestination = new URL(`../${grammarPathsMap.c}`, import.meta.url);
 
 await fs.mkdir(runtimeDestination, { recursive: true });
 for (const file of ["LICENSE", "web-tree-sitter.js", "web-tree-sitter.wasm"]) {
@@ -23,15 +19,8 @@ await fs.writeFile(
   'export * from "web-tree-sitter";\n',
 );
 
-await fs.mkdir(new URL("./", cDestination), { recursive: true });
-await fs.copyFile(cSource, cDestination);
-await fs.copyFile(
-  new URL("LICENSE", cSource),
-  new URL("LICENSE", cDestination),
-);
-
 for (const file of Object.values(grammarPathsMap)) {
   await fs.access(new URL(`../${file}`, import.meta.url));
 }
 
-console.log("Copied Tree-sitter runtime and C grammar into assets.");
+console.log("Copied Tree-sitter runtime and verified active grammars.");

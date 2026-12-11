@@ -4,16 +4,24 @@ import os from "node:os";
 import path from "node:path";
 import url from "node:url";
 import vsce from "@vscode/vsce";
-import { grammarPathsMap, syntaxColorMap } from "../src/maps.mjs";
+import { grammarPathsMap } from "../src/maps.mjs";
 
 const files = await vsce.listFiles();
 
 for (const file of [
-  "assets/c/LICENSE",
   "assets/web-tree-sitter/LICENSE",
   "assets/web-tree-sitter/web-tree-sitter.js",
   "assets/web-tree-sitter/web-tree-sitter.wasm",
+  "syntaxes/substitutions.tmLanguage.json",
+  "syntaxes/templates.tmLanguage.json",
+  "syntaxes/tsx-substitutions.tmLanguage.json",
+  "syntaxes/typescript-substitutions.tmLanguage.json",
   ...Object.values(grammarPathsMap),
+  ...new Set(
+    Object.values(grammarPathsMap).map(
+      (file) => `${path.posix.dirname(file)}/LICENSE`,
+    ),
+  ),
 ]) {
   assert.ok(files.includes(file), `Missing packaged asset: ${file}`);
 }
@@ -25,7 +33,7 @@ try {
     directory,
     { recursive: true },
   );
-  const { Language, Parser, Query } = await import(
+  const { Language, Parser } = await import(
     url.pathToFileURL(path.join(directory, "web-tree-sitter.js")).href
   );
   await Parser.init();
@@ -36,17 +44,9 @@ try {
     const parser = new Parser();
     try {
       parser.setLanguage(language);
-      const query = new Query(
-        language,
-        Object.keys(syntaxColorMap[grammar]).join("\n"),
-      );
-      try {
-        const tree = parser.parse("");
-        assert.ok(tree, `${grammar} returned no syntax tree`);
-        tree.delete();
-      } finally {
-        query.delete();
-      }
+      const tree = parser.parse("");
+      assert.ok(tree, `${grammar} returned no syntax tree`);
+      tree.delete();
     } finally {
       parser.delete();
     }

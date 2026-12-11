@@ -2,7 +2,7 @@
   "name": "vscode-comment-syntax",
   "displayName": "Comment-Based Syntax Highlighter",
   "version": "3.0.0",
-  "description": "Theme-aware highlighting for comment-tagged template literals in JavaScript and TypeScript that works with the new Tree-Sitter parsing system.",
+  "description": "Embedded-language highlighting and syntax hover for tagged templates in JavaScript, JSX, TypeScript, and TSX.",
   "categories": [
     "Formatters",
     "Other",
@@ -26,13 +26,16 @@
   "publisher": "paul-murray",
   "files": [
     "AGENTS.md",
-    "assets/**/*",
+    "assets/*/LICENSE",
+    "assets/*/*.wasm",
+    "assets/web-tree-sitter/web-tree-sitter.js",
     "CHANGELOG.md",
     "icon.png",
     "LICENSE.md",
     "package.json",
     "README.md",
-    "src/**/*.mjs"
+    "src/**/*.mjs",
+    "syntaxes/*.json"
   ],
   "type": "module",
   "main": "src/index.mjs",
@@ -46,6 +49,7 @@
   "dependencies": {
     "ai": "latest",
     "d3": "latest",
+    "vscode-jsonrpc": "latest",
     "web-tree-sitter": "latest"
   },
   "devDependencies": {
@@ -61,11 +65,65 @@
     "oxlint": "latest",
     "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
-    "tree-sitter-c": "latest",
     "ts-morph": "latest",
     "turbo": "2.11.14",
     "typescript": "latest",
     "vsce": "^2.15.0"
+  },
+  "contributes": {
+    "grammars": [
+      {
+        "scopeName": "comment-syntax.templates.injection",
+        "path": "./syntaxes/templates.tmLanguage.json",
+        "injectTo": [
+          "source.js",
+          "source.js.jsx",
+          "source.ts",
+          "source.tsx"
+        ],
+        "embeddedLanguages": {
+          "meta.embedded.block.bash": "shellscript",
+          "meta.embedded.block.c": "c",
+          "meta.embedded.block.cpp": "cpp",
+          "meta.embedded.block.css": "css",
+          "meta.embedded.block.go": "go",
+          "meta.embedded.block.javascript": "javascript",
+          "meta.embedded.block.markdown": "markdown",
+          "meta.embedded.block.pascal": "pascal",
+          "meta.embedded.block.ruby": "ruby",
+          "meta.embedded.block.rust": "rust",
+          "meta.embedded.block.sql": "sql",
+          "meta.embedded.block.svelte": "svelte",
+          "meta.embedded.block.typescript": "typescript",
+          "meta.embedded.block.yaml": "yaml",
+          "meta.embedded.expression.javascript": "javascript",
+          "meta.embedded.expression.typescript": "typescript",
+          "meta.embedded.expression.typescriptreact": "typescriptreact"
+        }
+      },
+      {
+        "scopeName": "comment-syntax.substitutions.injection",
+        "path": "./syntaxes/substitutions.tmLanguage.json",
+        "injectTo": [
+          "source.js",
+          "source.js.jsx"
+        ]
+      },
+      {
+        "scopeName": "comment-syntax.substitutions.ts.injection",
+        "path": "./syntaxes/typescript-substitutions.tmLanguage.json",
+        "injectTo": [
+          "source.ts"
+        ]
+      },
+      {
+        "scopeName": "comment-syntax.substitutions.tsx.injection",
+        "path": "./syntaxes/tsx-substitutions.tmLanguage.json",
+        "injectTo": [
+          "source.tsx"
+        ]
+      }
+    ]
   },
   "activationEvents": [
     "onLanguage:javascript",

@@ -4,17 +4,27 @@ All notable changes to this project will be documented here.
 
 ## [Unreleased]
 
-The extension manifest is set to `3.0.0`. These changes follow the `v2.1.7`
-tag; Git history does not contain a `v3.0.0` tag.
-
 ### Highlighting
 
-- Expanded the available VS Code theme color mappings. Go calls and function
-  names now use magenta; method names and keywords use red, parameters use
-  orange, types use green, numbers use white, and strings use cyan.
-- Removed the custom Go comment decoration. Changed C pointer parameter names
-  from bright blue to bright red.
-- Added a Go fixture covering functions, methods, structs, and calls.
+- Replaced custom color decorations with theme-aware TextMate highlighting for
+  14 embedded languages in JavaScript, JSX, TypeScript, and TSX, including
+  `.mjs`, `.cjs`, `.mts`, and `.cts` files.
+- Added embedded language IDs for editor token inspection while preserving
+  host-language interpolation and the document's language mode. Pascal and
+  Svelte highlighting require compatible TextMate grammars.
+
+### Syntax hover
+
+- Added one local Tree-sitter language server for syntax hover across all 14
+  tags, without Docker or external language servers.
+- Added Markdown inline parsing to syntax hover.
+- Bundled the TSX parser to detect embedded blocks in typed JSX.
+
+### Maintenance
+
+- Archived superseded experiments, fixtures, and preview assets.
+- Standardized runnable test filenames on `.test.mjs` and updated CI.
+  Packaging checks cover the TextMate injections, bundled grammars, and licenses.
 
 ### Publishing
 

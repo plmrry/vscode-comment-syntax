@@ -45,13 +45,24 @@ blocks; it is not a separate tag.
 - Go — [tree-sitter-go](https://github.com/tree-sitter/tree-sitter-go)
 - JavaScript — [tree-sitter-javascript](https://github.com/tree-sitter/tree-sitter-javascript)
 - Markdown — [tree-sitter-markdown](https://github.com/tree-sitter-grammars/tree-sitter-markdown) (block and inline grammars)
-- Pascal — [tree-sitter-pascal](https://github.com/Isopod/tree-sitter-pascal)
 - Ruby — [tree-sitter-ruby](https://github.com/tree-sitter/tree-sitter-ruby)
 - Rust — [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust)
 - SQL — [tree-sitter-sql](https://github.com/DerekStride/tree-sitter-sql)
-- Svelte — [tree-sitter-svelte](https://github.com/tree-sitter-grammars/tree-sitter-svelte) (unofficial community grammar)
 - TypeScript — [tree-sitter-typescript](https://github.com/tree-sitter/tree-sitter-typescript)
 - YAML — [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml)
+
+## Unsupported Languages (Coming Soon)
+
+- Pascal
+- Svelte
+- Python
+- Elm
+- Kotlin
+- Java
+- Closure
+- Haskell
+- Machine Code
+- Binary
 
 ## Grammar licenses
 

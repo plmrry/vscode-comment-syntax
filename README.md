@@ -1,5 +1,12 @@
 # Comment Syntax
 
+> [!NOTE]
+> This is *heavity* inspired by [vscode-comment-tagged-templates](https://github.com/mjbvz/vscode-comment-tagged-templates)
+> by [Matt Binler](https://github.com/mattbinler) — the only difference is it
+> works with Tree-sitter-based syntax highlighting in VSCode.
+
+## What is it?
+
 Highlight code embedded in JavaScript and TypeScript template literals by
 putting a language tag in a comment immediately before the template:
 

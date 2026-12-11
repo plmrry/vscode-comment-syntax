@@ -1,5 +1,5 @@
 name: Publish
-run-name: Publish ${{ inputs.version_bump || 'patch' }}${{ inputs.pre_release && ' pre-release' || '' }}
+run-name: Publish dat Thang
 
 on:
   push:

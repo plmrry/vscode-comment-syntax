@@ -33,9 +33,10 @@ Development Host. Supported file extensions include `.js`, `.jsx`, `.mjs`,
 ## Supported Languages
 
 Use the language name in lowercase as the tag, except C++ uses `cpp`. All 13
-tags support syntax hover. Svelte highlighting requires an installed TextMate
-grammar with the `source.svelte` scope. Markdown's inline grammar is loaded as
-needed within `markdown` blocks; it is not a separate tag.
+tags support syntax hover. Svelte highlighting uses the `source.svelte` grammar
+from the required [Svelte for VS Code](https://marketplace.visualstudio.com/items?itemName=svelte.svelte-vscode)
+extension, which VS Code installs as a dependency. Markdown's inline grammar is
+loaded as needed within `markdown` blocks; it is not a separate tag.
 
 - Bash — [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash)
 - C — [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c)

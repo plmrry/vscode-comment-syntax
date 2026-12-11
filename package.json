@@ -121,6 +121,9 @@
     "onLanguage:typescript",
     "onLanguage:typescriptreact"
   ],
+  "extensionDependencies": [
+    "svelte.svelte-vscode"
+  ],
   "extensionKind": [
     "ui"
   ],

@@ -10,8 +10,8 @@ All notable changes to this project will be documented here.
   13 embedded languages in JavaScript, JSX, TypeScript, and TSX, including
   `.mjs`, `.cjs`, `.mts`, and `.cts` files.
 - Added embedded language IDs for editor token inspection while preserving
-  host-language interpolation and the document's language mode. Svelte
-  highlighting requires a compatible TextMate grammar.
+  host-language interpolation and the document's language mode. The required
+  Svelte for VS Code extension supplies Svelte's TextMate grammar.
 
 ### Syntax hover
 

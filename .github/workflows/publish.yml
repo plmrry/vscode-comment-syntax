@@ -23,7 +23,6 @@ on:
 
 jobs:
   publish:
-    if: github.ref == 'refs/heads/main'
     concurrency:
       group: marketplace-publish
       queue: max
@@ -34,8 +33,6 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
-        with:
-          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -59,3 +56,6 @@ jobs:
         if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: npx @vscode/vsce publish ${{ inputs.version_bump }} ${{ inputs.pre_release && '--pre-release' || '' }} --oidc --skip-duplicate
+
+      - name: Push version commit and tag
+        run: git push origin HEAD:main --follow-tags

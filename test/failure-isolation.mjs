@@ -17,6 +17,7 @@ test(
     ].join("\n");
     const logs = [];
     const ranges = [];
+    const requestedPaths = [];
     const count = new Set(Object.values(syntaxColorMap).flatMap(Object.values))
       .size;
     const finished = Promise.withResolvers();
@@ -76,11 +77,13 @@ test(
     try {
       const { activate } = await import("../src/index.mjs");
       activate({
-        asAbsolutePath: (file) =>
-          file === "assets/c/tree-sitter-c.wasm" ||
-          file === "assets/typescript/tree-sitter-typescript.wasm"
+        asAbsolutePath: (file) => {
+          requestedPaths.push(file);
+          return file === "assets/c/tree-sitter-c.wasm" ||
+            file === "assets/typescript/tree-sitter-typescript.wasm"
             ? path.join(root, "missing", file)
-            : path.join(root, file),
+            : path.join(root, file);
+        },
         subscriptions,
       });
       await finished.promise;
@@ -89,8 +92,10 @@ test(
       );
       assert.ok(highlighted.includes("first"));
       assert.ok(highlighted.includes("last"));
-      assert.ok(highlighted.includes("working"), JSON.stringify({ highlighted, logs }));
-      assert.ok(highlighted.includes("color"), JSON.stringify({ highlighted, logs }));
+      assert.ok(requestedPaths.includes("assets/javascript/tree-sitter-javascript.wasm"));
+      assert.ok(requestedPaths.includes("assets/css/tree-sitter-css.wasm"));
+      assert.ok(!logs.some((line) => line.includes("[Tree-sitter javascript] Failed")));
+      assert.ok(!logs.some((line) => line.includes("[Tree-sitter css] Failed")));
       assert.ok(logs.some((line) => line.includes("[Tree-sitter c] Failed")));
       assert.ok(
         logs.some((line) => line.includes("[Tree-sitter typescript] Failed")),

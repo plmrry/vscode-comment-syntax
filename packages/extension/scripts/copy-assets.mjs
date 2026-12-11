@@ -1,17 +1,27 @@
 import fs from "node:fs/promises";
 import { grammarPathsMap } from "../src/maps.mjs";
 
-const jsonrpcSource = new URL("../../", import.meta.resolve("vscode-jsonrpc/node"));
-const jsonrpcDestination = new URL("../assets/vscode-jsonrpc/", import.meta.url);
+const jsonrpcSource = new URL(
+  "../../",
+  import.meta.resolve("vscode-jsonrpc/node"),
+);
+const jsonrpcDestination = new URL(
+  "../assets/vscode-jsonrpc/",
+  import.meta.url,
+);
 await fs.mkdir(jsonrpcDestination, { recursive: true });
 await fs.writeFile(
   new URL("package.json", jsonrpcDestination),
   '{"type":"commonjs"}\n',
 );
-await fs.cp(new URL("lib/", jsonrpcSource), new URL("lib/", jsonrpcDestination), {
-  filter: (source) => !source.endsWith(".d.ts"),
-  recursive: true,
-});
+await fs.cp(
+  new URL("lib/", jsonrpcSource),
+  new URL("lib/", jsonrpcDestination),
+  {
+    filter: (source) => !source.endsWith(".d.ts"),
+    recursive: true,
+  },
+);
 await fs.writeFile(
   new URL("lib/node/main.d.ts", jsonrpcDestination),
   'export * from "vscode-jsonrpc/node";\n',

@@ -1,7 +1,7 @@
 import { defineConfig } from "oxfmt";
 
 export default defineConfig({
-  ignorePatterns: ["/.archive/**"],
+  ignorePatterns: ["/.archive/**", "/assets/vscode-jsonrpc/**"],
   overrides: [
     {
       excludes: ["**/*.json", "**/*.jsonc"],

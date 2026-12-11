@@ -6,7 +6,7 @@ export default defineConfig({
     es2026: true,
     node: true,
   },
-  ignorePatterns: ["/.archive/**"],
+  ignorePatterns: ["/.archive/**", "/assets/vscode-jsonrpc/**"],
   jsPlugins: ["eslint-plugin-perfectionist"],
   options: {
     typeAware: true,

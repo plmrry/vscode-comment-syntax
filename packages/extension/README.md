@@ -75,14 +75,14 @@ Install dependencies from the repository root with `npm ci`. Run the following
 commands from `packages/extension/`. Installation and VS Code packaging copy
 the installed `web-tree-sitter` and `vscode-jsonrpc` runtimes into `assets/`
 and verify that every mapped grammar exists. Their licenses are also included.
-Package with
-`npx @vscode/vsce package --no-dependencies` to avoid including hoisted
-workspace dependencies. Archive files are not included in the extension package.
+Package with `npx @vscode/vsce package --no-dependencies` to avoid including
+hoisted workspace dependencies. Archive files are not included in the extension
+package.
 
 Runtime imports and grammar loading use these local assets, not `node_modules`.
-Run the prepublish command manually after installing or updating dependencies
-when developing locally. Run `node --test test/*.test.mjs` to check hover
-routing, packaged files, and grammar compatibility.
+Run `npm run vscode:prepublish` manually if installation scripts were skipped.
+Run `node --test test/*.test.mjs` to check hover routing, packaged files, and
+grammar compatibility.
 
 ## Publishing
 

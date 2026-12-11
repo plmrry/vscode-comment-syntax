@@ -6,7 +6,9 @@ import url from "node:url";
 import vsce from "@vscode/vsce";
 import { grammarPathsMap } from "../src/maps.mjs";
 
-const files = await vsce.listFiles({ packageManager: vsce.PackageManager.None });
+const files = await vsce.listFiles({
+  packageManager: vsce.PackageManager.None,
+});
 
 for (const file of [
   "assets/licenses/vscode-jsonrpc/LICENSE",

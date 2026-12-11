@@ -26,12 +26,12 @@
   "publisher": "paul-murray",
   "files": [
     "AGENTS.md",
-    "README.md",
     "assets/**/*",
     "CHANGELOG.md",
-    "LICENSE.md",
     "icon.png",
+    "LICENSE.md",
     "package.json",
+    "README.md",
     "src/**/*.mjs"
   ],
   "type": "module",

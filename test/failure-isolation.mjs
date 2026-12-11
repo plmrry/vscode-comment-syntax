@@ -92,10 +92,18 @@ test(
       );
       assert.ok(highlighted.includes("first"));
       assert.ok(highlighted.includes("last"));
-      assert.ok(requestedPaths.includes("assets/javascript/tree-sitter-javascript.wasm"));
+      assert.ok(
+        requestedPaths.includes(
+          "assets/javascript/tree-sitter-javascript.wasm",
+        ),
+      );
       assert.ok(requestedPaths.includes("assets/css/tree-sitter-css.wasm"));
-      assert.ok(!logs.some((line) => line.includes("[Tree-sitter javascript] Failed")));
-      assert.ok(!logs.some((line) => line.includes("[Tree-sitter css] Failed")));
+      assert.ok(
+        !logs.some((line) => line.includes("[Tree-sitter javascript] Failed")),
+      );
+      assert.ok(
+        !logs.some((line) => line.includes("[Tree-sitter css] Failed")),
+      );
       assert.ok(logs.some((line) => line.includes("[Tree-sitter c] Failed")));
       assert.ok(
         logs.some((line) => line.includes("[Tree-sitter typescript] Failed")),

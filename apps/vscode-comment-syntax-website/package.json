@@ -21,7 +21,14 @@
     "typecheck": "next typegen && tsc --project tsconfig.json"
   },
   "dependencies": {
+    "@vercel/analytics": "latest",
+    "@vercel/blob": "latest",
     "@vercel/config": "latest",
+    "@vercel/connect": "latest",
+    "@vercel/functions": "latest",
+    "@vercel/oidc": "latest",
+    "@vercel/sandbox": "latest",
+    "@vercel/speed-insights": "latest",
     "next": "canary",
     "react": "19",
     "react-dom": "19"
@@ -31,9 +38,11 @@
     "@types/node": "26",
     "@types/react": "19",
     "@types/react-dom": "19",
+    "portless": "latest",
     "postcss": "latest",
     "tailwindcss": "latest",
-    "typescript": "latest"
+    "typescript": "latest",
+    "vercel": "latest"
   },
   "devEngines": {
     "os": {

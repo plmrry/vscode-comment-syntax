@@ -40,21 +40,25 @@ const inlineParsers = {
       parserState,
     );
     for (const node of inlineNodes) {
-      const inlineTree = inline.parser.parse(node.text);
-      if (!inlineTree)
-        throw new Error("The Markdown inline parser returned no syntax tree.");
       try {
-        addCaptures(
-          inline.query.captures(inlineTree.rootNode),
-          inline.colorByCapture,
-          node.startIndex,
-        );
+        const inlineTree = inline.parser.parse(node.text);
+        if (!inlineTree)
+          throw new Error(
+            "The Markdown inline parser returned no syntax tree.",
+          );
+        try {
+          addCaptures(
+            inline.query.captures(inlineTree.rootNode),
+            inline.colorByCapture,
+            node.startIndex,
+          );
+        } finally {
+          inlineTree.delete();
+        }
       } catch (error) {
         output.appendLine(
           `[Tree-sitter markdownInline] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
         );
-      } finally {
-        inlineTree.delete();
       }
     }
   },
@@ -89,27 +93,29 @@ const inlineParsers = {
         const content = match[1];
         const contentStart =
           startIndex + match.index + match[0].indexOf(content);
-        const {
-          colorByCapture,
-          query,
-          tree: inlineTree,
-        } = await getParseTree(
-          grammar,
-          content,
-          undefined,
-          context,
-          output,
-          parserState,
-          contentStart,
-        );
         try {
-          addCaptures(query.captures(inlineTree.rootNode), colorByCapture, 0);
+          const {
+            colorByCapture,
+            query,
+            tree: inlineTree,
+          } = await getParseTree(
+            grammar,
+            content,
+            undefined,
+            context,
+            output,
+            parserState,
+            contentStart,
+          );
+          try {
+            addCaptures(query.captures(inlineTree.rootNode), colorByCapture, 0);
+          } finally {
+            inlineTree.delete();
+          }
         } catch (error) {
           output.appendLine(
             `[Tree-sitter ${grammar}] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
           );
-        } finally {
-          inlineTree.delete();
         }
       }
     }
@@ -214,51 +220,53 @@ async function decorate(editor, context, output, parserState, decorations) {
     const { source, tag } = match.groups;
     if (skipMatch(tag)) continue;
 
-    const { colorByCapture, editorOffset, query, tree } = await getParseTree(
-      tag,
-      source,
-      match,
-      context,
-      output,
-      parserState,
-      undefined,
-    );
-    const addCaptures = (captures, colors, offset) => {
-      for (const { name, node } of captures) {
-        const color = colors.get(name);
-        if (!color || node.startIndex === node.endIndex) continue;
-        rangesByColor
-          .get(color)
-          .push(
-            new vscode.Range(
-              document.positionAt(editorOffset(offset + node.startIndex)),
-              document.positionAt(editorOffset(offset + node.endIndex)),
-            ),
-          );
-      }
-    };
     try {
-      output.appendLine(
-        `[Tree-sitter ${tag}] ${document.uri.fsPath}\n${tree.rootNode.toString()}`,
+      const { colorByCapture, editorOffset, query, tree } = await getParseTree(
+        tag,
+        source,
+        match,
+        context,
+        output,
+        parserState,
+        undefined,
       );
-      addCaptures(query.captures(tree.rootNode), colorByCapture, 0);
-      if (inlineParsers[tag])
-        await inlineParsers[tag]({
-          addCaptures,
-          context,
-          document,
-          output,
-          parserState,
-          source,
-          startIndex: match.index + match[0].indexOf("`") + 1,
-          tree,
-        });
+      try {
+        const addCaptures = (captures, colors, offset) => {
+          for (const { name, node } of captures) {
+            const color = colors.get(name);
+            if (!color || node.startIndex === node.endIndex) continue;
+            rangesByColor
+              .get(color)
+              .push(
+                new vscode.Range(
+                  document.positionAt(editorOffset(offset + node.startIndex)),
+                  document.positionAt(editorOffset(offset + node.endIndex)),
+                ),
+              );
+          }
+        };
+        output.appendLine(
+          `[Tree-sitter ${tag}] ${document.uri.fsPath}\n${tree.rootNode.toString()}`,
+        );
+        addCaptures(query.captures(tree.rootNode), colorByCapture, 0);
+        if (inlineParsers[tag])
+          await inlineParsers[tag]({
+            addCaptures,
+            context,
+            document,
+            output,
+            parserState,
+            source,
+            startIndex: match.index + match[0].indexOf("`") + 1,
+            tree,
+          });
+      } finally {
+        tree.delete();
+      }
     } catch (error) {
       output.appendLine(
         `[Tree-sitter ${tag}] Failed to process ${document.uri.fsPath}: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
       );
-    } finally {
-      tree.delete();
     }
   }
 

@@ -55,7 +55,8 @@ This is a do-it-yourself bridge: it lets us parse embedded snippets with
 Tree-sitter today, while keeping each parser local to the extension. Grammar
 quality and language coverage depend on the upstream projects, and embedded
 language blocks such as Svelte scripts and styles need additional parsing
-steps.
+steps. If a grammar fails, the extension logs the error in the **Paul's Syntax
+Highlighter** output channel and continues highlighting other snippets.
 
 ### Related VS Code extensions
 

@@ -52,19 +52,19 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
-    "format": "npm run .oxfmt && npm run .oxlint",
+    "format": "pnpm .oxfmt && pnpm .oxlint",
     "typecheck": "tsc --project tsconfig.json"
   },
   "dependencies": {
-    "@vercel/config": "^0.15.3",
+    "@vercel/config": "latest",
     "vscode-jsonrpc": "latest",
-    "web-tree-sitter": "^0.27.2",
-    "workflow": "^5.10.1"
+    "web-tree-sitter": "latest",
+    "workflow": "latest"
   },
   "devDependencies": {
-    "@types/emscripten": "^1.41.6",
-    "@types/node": "^26.6.12",
-    "@types/vscode": "^1.150.0",
+    "@types/emscripten": "latest",
+    "@types/node": "26",
+    "@types/vscode": "latest",
     "typescript": "latest"
   },
   "contributes": {
@@ -146,15 +146,18 @@
     "theme": "dark"
   },
   "devEngines": {
+    "cpu": {
+      "name": "arm64"
+    },
     "os": {
       "name": "darwin",
       "version": "27.x",
       "onFail": "ignore"
     },
     "packageManager": {
-      "name": "npm",
-      "version": "11.x",
-      "onFail": "ignore"
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "warn"
     },
     "runtime": {
       "name": "node",
@@ -167,7 +170,7 @@
     "npm": "11.x",
     "vscode": "^1.150.0"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "pnpm@12.29.0",
   "pricing": "Free",
   "vsce": {
     "githubBranch": "main"

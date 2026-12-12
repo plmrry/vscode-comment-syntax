@@ -10,6 +10,7 @@ export default defineConfig({
     "**/.archive/**",
     "**/assets/vscode-jsonrpc/**",
     "**/packages/extension/assets/**",
+    "/.archive/**",
   ],
   jsPlugins: [
     "eslint-plugin-better-tailwindcss",

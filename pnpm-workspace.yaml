@@ -1,3 +1,19 @@
 packages:
   - apps/*
   - packages/*
+addMissingPeerTypes: true
+allowedDeprecatedVersions:
+  node-domexception: "*"
+dangerouslyAllowAllBuilds: true
+pmOnFail: ignore
+minimumReleaseAge: 0
+minimumReleaseAgeStrict: false
+overrides:
+  "@vercel/*>next": "*"
+  "@typescript-eslint/*>typescript": "*"
+permissions:
+  ai:
+    skills: true
+skills:
+  dirs:
+    - .agents/skills

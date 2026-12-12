@@ -23,7 +23,13 @@
     "useUnknownInCatchVariables": true,
     "verbatimModuleSyntax": false
   },
-  "exclude": ["**/.archive/**", "**/node_modules/**", "**/.next/**"],
+  "exclude": [
+    "**/.archive/**",
+    "**/node_modules/**",
+    "**/.next/**",
+    ".archive",
+    "packages/vscode-comment-syntax/assets/**"
+  ],
   "include": [
     "*.ts",
     "*.mts",
@@ -36,6 +42,8 @@
     "**/*.jsx",
     "**/*.tsx",
     "./**/*.d.ts",
-    "./*.d.ts"
+    "./*.d.ts",
+    "apps/website/**/*",
+    "packages/vscode-comment-syntax/**/*"
   ]
 }

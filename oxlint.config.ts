@@ -7,6 +7,7 @@ export default defineConfig({
     node: true,
   },
   ignorePatterns: [
+    "/packages/vscode-comment-syntax/assets/**",
     "**/.archive/**",
     "**/assets/vscode-jsonrpc/**",
     "**/packages/extension/assets/**",

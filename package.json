@@ -46,6 +46,7 @@
     "oxlint-tailwindcss": "latest",
     "oxlint-tsgolint": "latest",
     "portless": "latest",
+    "tailwindcss": "latest",
     "ts-morph": "latest",
     "turbo": "2.11.14",
     "typescript": "latest"

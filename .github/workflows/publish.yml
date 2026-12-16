@@ -19,6 +19,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7
+        with:
+          ref: main
 
       - name: Set up Node.js
         uses: actions/setup-node@v7
@@ -33,7 +35,13 @@ jobs:
         env:
           npm_config_include_workspace_root: "false"
         run: |
-          npm version ${{ github.event_name == 'push' && 'minor' || 'major' }} --no-git-tag-version --package-lock-only --ignore-scripts
+          npx --yes @vscode/vsce@4.1.1 show paul-murray.vscode-comment-syntax --json > "$RUNNER_TEMP/marketplace.json"
+          version=$(jq -ers '
+            [.[0].version, .[1].versions[].version] | map(split(".") | map(tonumber)) | max
+            | if env.GITHUB_EVENT_NAME == "push" then [.[0], .[1] + 1, 0] else [.[0] + 1, 0, 0] end
+            | join(".")
+          ' package.json "$RUNNER_TEMP/marketplace.json")
+          npm version "$version" --no-git-tag-version --package-lock-only --ignore-scripts
           archive="$(npm pack --silent --pack-destination "$RUNNER_TEMP")"
           tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           cd "$RUNNER_TEMP/package"
@@ -42,7 +50,7 @@ jobs:
 
       - name: Commit and tag release
         run: |
-          version="v$(node -p "require('./packages/vscode-comment-syntax/package.json').version")"
+          version="v$(jq -r .version packages/vscode-comment-syntax/package.json)"
           git add packages/vscode-comment-syntax/package.json package-lock.json
           git commit -m "$version"
           git tag -a "$version" -m "$version"

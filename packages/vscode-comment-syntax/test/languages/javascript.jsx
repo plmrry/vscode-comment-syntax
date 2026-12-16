@@ -1,8 +1,9 @@
 const guests = [
-  { id: "ada", name: "Ada", language: "JavaScript JSX" },
-  { id: "grace", name: "Grace", language: "JavaScript JSX" },
-  { id: "brendan", name: "Brendan", language: "JavaScript JSX" },
+  { id: "ada", language: "JavaScript JSX", name: "Ada" },
+  { id: "grace", language: "JavaScript JSX", name: "Grace" },
+  { id: "brendan", language: "JavaScript JSX", name: "Brendan" },
 ];
+/** INSERT_HERE **/
 
 function GuestList() {
   return (

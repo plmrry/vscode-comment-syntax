@@ -8,15 +8,17 @@
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
   },
   "workspaces": [
-    "apps/*",
-    "packages/*"
+    "apps/**",
+    "packages/**"
   ],
   "type": "module",
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
+    "ext": "npm --workspace packages/vscode-comment-syntax",
     "format": "npm run .oxfmt && npm run .oxlint",
-    "typecheck": "tsc --project tsconfig.json"
+    "typecheck": "tsc --project tsconfig.json",
+    "web": "npm --workspace apps/website"
   },
   "dependencies": {
     "@comark/react": "latest",
@@ -32,6 +34,7 @@
     "d3": "latest",
     "geist": "latest",
     "workflow": "latest",
+    "workspaces-update": "0.0.1-security",
     "zod": "latest"
   },
   "devDependencies": {
@@ -49,7 +52,8 @@
     "tailwindcss": "latest",
     "ts-morph": "latest",
     "turbo": "2.11.14",
-    "typescript": "latest"
+    "typescript": "latest",
+    "vscode": "1.1.37"
   },
   "devEngines": {
     "os": {

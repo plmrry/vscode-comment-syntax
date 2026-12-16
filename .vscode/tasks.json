@@ -1,0 +1,30 @@
+{
+  "version": "2.0.0",
+  "isBackground": true,
+  "runOptions": {
+    "reevaluateOnRerun": true
+  },
+  "problemMatcher": [],
+  "presentation": {
+    "echo": false,
+    "reveal": "never",
+    "focus": false,
+    "panel": "shared",
+    "showReuseMessage": false,
+    "clear": false
+  },
+  "tasks": [
+    {
+      "label": "Move to .planning",
+      "command": "mv -f '${file}' '${cwd}/.planning/${fileBasename}'"
+    },
+    {
+      "label": "Move to .archive",
+      "command": "mv -f '${file}' '${cwd}/.archive/${fileBasename}'"
+    },
+    {
+      "label": "Move to root",
+      "command": "mv -f '${file}' '${cwd}/${fileBasename}'"
+    }
+  ]
+}

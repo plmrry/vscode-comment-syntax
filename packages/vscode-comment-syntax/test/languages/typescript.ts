@@ -9,6 +9,7 @@
     { language: "TypeScript", name: "Grace" },
     { language: "TypeScript", name: "Anders" },
   ];
+  /** INSERT_HERE **/
 
   function greeting(guest: Guest): string {
     return `Hello, ${guest.name}! Welcome to ${guest.language}.`;

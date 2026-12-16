@@ -9,6 +9,7 @@ const guests: Guest[] = [
   { id: "grace", name: "Grace", language: "TypeScript TSX" },
   { id: "anders", name: "Anders", language: "TypeScript TSX" },
 ];
+/** INSERT_HERE **/
 
 function GuestCard(props: { guest: Guest; index: number }) {
   return (

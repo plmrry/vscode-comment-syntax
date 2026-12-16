@@ -7,3 +7,4 @@ node_modules/
 /.ignored
 .next/
 next-env.d.ts
+/.planning

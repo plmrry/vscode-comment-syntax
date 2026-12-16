@@ -2,15 +2,18 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run Extension",
+      "name": "Extension Tests",
       "type": "extensionHost",
       "request": "launch",
       "runtimeExecutable": "${execPath}",
       "args": [
-        "${workspaceFolder}/packages/vscode-comment-syntax/test",
+        "--profile=123455",
         "--extensionDevelopmentPath=${workspaceFolder}/packages/vscode-comment-syntax",
-        "--disable-extensions"
-      ]
+        "--log=off",
+        "--transient",
+        "--sync=off"
+      ],
+      "outFiles": ["${workspaceFolder}/out/test/**/*.js"]
     }
   ]
 }

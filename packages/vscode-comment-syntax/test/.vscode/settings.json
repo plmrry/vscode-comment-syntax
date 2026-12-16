@@ -1,6 +1,9 @@
 {
-  "editor.experimental.preferTreeSitter.typescript": false,
-  "js/ts.experimental.useTsgo": false,
-  "commentSyntax.experimentalInlineSemanticTokens": true,
-  "editor.semanticHighlighting.enabled": false
+  "editor.experimental.preferTreeSitter.typescript": true,
+  "js/ts.experimental.useTsgo": true,
+  "workbench.experimental.modernUI": false,
+  "workbench.colorCustomizations": {
+    "window.activeBorder": "#FF6600",
+    "window.inactiveBorder": "#FF6600"
+  }
 }

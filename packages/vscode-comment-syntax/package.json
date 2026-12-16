@@ -24,6 +24,9 @@
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
   },
   "publisher": "paul-murray",
+  "workspaces": [
+    "vendor/"
+  ],
   "files": [
     "AGENTS.md",
     "assets/*/LICENSE",
@@ -61,7 +64,9 @@
   },
   "dependencies": {
     "@vercel/config": "^0.15.3",
+    "@vscode/tree-sitter-wasm": "^0.3.1",
     "jsonc-parser": "latest",
+    "tree-sitter-vscode": "file:vendor/tree-sitter-vscode",
     "vscode-jsonrpc": "latest",
     "vscode-oniguruma": "latest",
     "vscode-textmate": "latest",
@@ -72,7 +77,8 @@
     "@types/emscripten": "^1.41.6",
     "@types/node": "^26.6.12",
     "@types/vscode": "^1.150.0",
-    "typescript": "latest"
+    "typescript": "latest",
+    "vscode": "^1.1.37"
   },
   "contributes": {
     "configuration": {

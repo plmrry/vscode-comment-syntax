@@ -8,6 +8,7 @@ const guests: Guest[] = [
   { name: "Grace", language: "TypeScript CommonJS" },
   { name: "Anders", language: "TypeScript CommonJS" },
 ];
+/** INSERT_HERE **/
 
 function greeting(guest: Guest): string {
   return `Hello, ${guest.name}! Welcome to ${guest.language}.`;

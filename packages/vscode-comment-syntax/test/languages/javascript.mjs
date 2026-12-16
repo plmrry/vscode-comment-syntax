@@ -5,6 +5,7 @@ const guests = [
   { name: "Grace", language: "JavaScript ESM" },
   { name: "Brendan", language: "JavaScript ESM" },
 ];
+/** INSERT_HERE **/
 
 const greeting = ({ name, language }) =>
   `Hello, ${name}! Welcome to ${language}.`;

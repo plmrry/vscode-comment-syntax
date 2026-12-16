@@ -86,7 +86,7 @@ async function readTokens(document) {
   return result;
 }
 
-export function  registerEmbeddedSemanticTokens(
+export function registerEmbeddedSemanticTokens(
   context,
   connection,
   initialized,

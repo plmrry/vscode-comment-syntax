@@ -2,14 +2,13 @@
 
 Highlight code inside JavaScript and TypeScript template literals in VS Code. Put a language name in a block comment immediately before the opening backtick.
 
-All grammars are bundled. You can install and uninstall Svelte for VS Code or any other language extension independently.
+Install [Comment-Based Syntax Highlighter](https://marketplace.visualstudio.com/items?itemName=paul-murray.vscode-comment-syntax) in VS Code 1.150 or later. All grammars are bundled. You can install and uninstall Svelte for VS Code or any other language extension independently.
 
 ```js
+const accentColor = "goldenrod";
 const css = /* css */ `
 :root {
-  .foo {
-    color: goldenrod;
-  }
+  --accent: ${accentColor};
 }
 `;
 ```
@@ -24,7 +23,7 @@ Colors depend on your theme. If highlighting is missing, check that semantic hig
 
 ## Supported languages
 
-Use the lowercase language name as the marker. For C++, use `cpp`. See the [example files](https://github.com/plmrry/vscode-comment-syntax/tree/main/packages/vscode-comment-syntax/test/fixtures).
+Markers are case-insensitive. Use `cpp` or `c++` for C++ and `tsx` for TypeScript with JSX. See the [example files](https://github.com/plmrry/vscode-comment-syntax/tree/main/packages/vscode-comment-syntax/test/fixtures).
 
 - Bash — [tree-sitter-bash](https://github.com/tree-sitter/tree-sitter-bash)
 - C — [tree-sitter-c](https://github.com/tree-sitter/tree-sitter-c)
@@ -38,8 +37,21 @@ Use the lowercase language name as the marker. For C++, use `cpp`. See the [exam
 - Rust — [tree-sitter-rust](https://github.com/tree-sitter/tree-sitter-rust)
 - SQL — [tree-sitter-sql](https://github.com/DerekStride/tree-sitter-sql)
 - Svelte
-- TypeScript — [tree-sitter-typescript](https://github.com/tree-sitter/tree-sitter-typescript)
+- TypeScript and TSX — [tree-sitter-typescript](https://github.com/tree-sitter/tree-sitter-typescript)
 - YAML — [tree-sitter-yaml](https://github.com/tree-sitter-grammars/tree-sitter-yaml)
+
+### Short markers
+
+- `sh` selects Bash.
+- `js` and `jsx` select JavaScript.
+- `ts` selects TypeScript.
+- `md`, `py`, `rb`, `rs`, and `yml` select Markdown, Python, Ruby, Rust, and YAML respectively.
+
+## Troubleshooting
+
+- If the block stays one color, check that the editor language is JavaScript, JavaScript React, TypeScript, or TypeScript React. Place the marker directly before the template with only whitespace between them.
+- Run **Developer: Inspect Editor Tokens and Scopes** on an embedded keyword to see which semantic token and theme rule VS Code applied.
+- If VS Code says this extension requires Svelte for VS Code, update Comment-Based Syntax Highlighter to version 8.0.0 or later and reload the window.
 
 ## Credits and history
 

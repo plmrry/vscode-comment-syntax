@@ -1,48 +1,32 @@
-# Agent Guide
+# Extension development
 
-## Project overview
+The extension is standalone. Keep `extensionDependencies` and `extensionPack` out of the manifest. Svelte and all other supported languages must work with only this extension installed.
 
-This VS Code extension highlights comment-tagged template literals in
-JavaScript, JSX, TypeScript, and TSX using TextMate. One local language server uses bundled
-Tree-sitter WebAssembly grammars to provide syntax hover for all 14 tags.
+## Highlighting
 
-- `src/index.mjs` activates the extension and connects to the language server.
-- `src/embedded-language-server.mjs` detects tagged templates and serves hover.
-- `src/maps.mjs` lists Tree-sitter grammar paths, including Markdown's inline
-  parser, which is not a standalone tag.
-- `syntaxes/` contains the TextMate injections; `package.json` maps embedded
-  scopes to VS Code language IDs.
-- `assets/<language>/` contains bundled grammar WASM files and their upstream
-  licenses.
-- `test/fixtures/` contains examples for all supported host extensions.
-  Historical fixtures live
-  in `.archive/test/`.
-- `README.md` documents supported tags and current limitations.
+- [src/index.mjs](./src/index.mjs) registers one document semantic token provider for JavaScript, JSX, TypeScript, and TSX. It builds a single token stream for the host and all marked templates.
+- Use Tree-sitter queries to match a language comment followed by a template. Resolve aliases through the supported language list before dynamically importing a grammar.
+- Keep parser and query loading lazy. Release each parse tree in `finally` and dispose cached parsers and queries when the extension deactivates.
+- Preserve UTF-16 offsets and line endings when masking interpolations. Restore the host tokens for each `${…}` range. Emit ordered, non-overlapping tokens that stay within a line.
+- Map query captures to VS Code semantic token types. Leave colors to the active theme. Discard cancelled results and results for stale document versions.
 
-## Working instructions
+## Add a language
 
-- Keep parser loading lazy: load the host parser on demand for hover,
-  and load embedded parsers only for matching blocks.
-- Keep supported tags consistent between the language server and TextMate
-  injections. Do not add custom color mappings.
-- When adding a grammar, verify that its WASM ABI is compatible with the
-  installed `web-tree-sitter`, include its upstream license under
-  `assets/<language>/`, add it to `grammarPathsMap`, and ensure package files
-  include the asset.
-- Preserve host document offsets when mapping embedded hover results. Keep
-  `${…}` interpolations in the host language and outside embedded hover.
-- Log language server failures to the **Embedded Languages** output
-  channel. Dispose parser trees and other Tree-sitter resources in `finally`
-  blocks.
-- Preserve the existing fixtures and user changes. Do not execute fixture
-  contents; parse them as text.
-- Update the README when supported tags, grammar provenance, or workflow change.
+1. Add the corresponding `@lumis-sh/wasm-*` runtime package to [package.json](./package.json) and update the root npm lockfile.
+2. Update the language list and aliases in the provider. Confirm that the installed `web-tree-sitter` runtime can load the grammar and compile its queries. Check for predicates that require handling in JavaScript.
+3. Add a sample to [test/languages](./test/languages) and check the accepted extensions in [scripts/generate-fixtures.mts](./scripts/generate-fixtures.mts). Preserve the insertion marker in each host sample.
+4. From this package, run `node scripts/generate-fixtures.mts` and review the generated changes in [test/fixtures](./test/fixtures). Treat fixture contents as text and never execute them.
+5. Update the marker list in [README.md](./README.md). Check that the packaged VSIX contains the grammar, queries, and license.
 
-## Validation
+## Verify changes
 
-Run the relevant checks from `packages/extension/` after source changes:
+Run these commands from the repository root.
 
-- `npm run typecheck`
-- `npm exec -- oxlint src/index.mjs src/embedded-language-server.mjs src/maps.mjs`
-- `npm exec -- oxfmt --check src/index.mjs src/embedded-language-server.mjs src/maps.mjs`
+- `npm run typecheck --workspace=vscode-comment-syntax --include-workspace-root=false`
+- `npm exec -- oxlint packages/vscode-comment-syntax/src/index.mjs`
+- `npm exec -- oxfmt --check packages/vscode-comment-syntax/src/index.mjs packages/vscode-comment-syntax/package.json`
 - `git diff --check`
+
+For highlighting changes, check marked and unmarked templates, multiple blocks, interpolations, escaped backticks, Unicode, and both LF and CRLF. Use the **Extension Tests** launch configuration to inspect the rendered result. Record which checks used the actual Extension Development Host.
+
+For packaging changes, follow the [release workflow](../../.github/workflows/publish.yml). Inspect the VSIX manifest and test installation in an empty VS Code profile. The workflow owns the version bump and release tag.

@@ -28,25 +28,22 @@ jobs:
       - name: Set up Git user
         uses: fregante/setup-git-user@v2
 
-      - name: Package and publish extension
+      - name: Publish extension
         working-directory: packages/vscode-comment-syntax
-        shell: bash
+        env:
+          npm_config_include_workspace_root: "false"
         run: |
-          release_flags=()
-          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then
-            npm version minor
-            release_flags=(--pre-release)
-          else
-            npm version major
-          fi
-
-          staging="$(mktemp -d "$RUNNER_TEMP/comment-syntax.XXXXXX")"
-          archive="$(npm pack --quiet --pack-destination "$staging")"
-          tar -xzf "$staging/$archive" -C "$staging"
-          cd "$staging/package"
+          npm version ${{ github.event_name == 'push' && 'minor' || 'major' }} --no-git-tag-version --package-lock-only --ignore-scripts
+          archive="$(npm pack --silent --pack-destination "$RUNNER_TEMP")"
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/package"
           npm install --omit=dev --ignore-scripts
-          npx @vscode/vsce package "${release_flags[@]}" --out "$staging/comment-syntax.vsix"
-          npx @vscode/vsce publish --packagePath "$staging/comment-syntax.vsix" --oidc --skip-duplicate
+          npx --yes @vscode/vsce@4.1.1 publish --oidc ${{ github.event_name == 'push' && '--pre-release' || '' }}
 
-      - name: Push
-        run: git push origin HEAD:main --follow-tags || echo "::warning::Failed to push published version commit and tag"
+      - name: Commit and tag release
+        run: |
+          version="v$(node -p "require('./packages/vscode-comment-syntax/package.json').version")"
+          git add packages/vscode-comment-syntax/package.json package-lock.json
+          git commit -m "$version"
+          git tag -a "$version" -m "$version"
+          git push --atomic origin HEAD:main "$version"

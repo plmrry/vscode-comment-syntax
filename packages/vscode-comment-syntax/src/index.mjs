@@ -173,12 +173,16 @@ function matchesPredicate(captures, { operands, operator }) {
   return negative;
 }
 
-function parse(language, source) {
+function parse(language, source, embedded) {
   const tokens = new Uint8Array(source.length);
   const tree = language.parser.parse(source);
   if (!tree) return { blocks: [], tokens };
   try {
     const root = tree.rootNode;
+    const blocks = language.injection
+      ? getBlocks(language.injection, root)
+      : [];
+    if (!embedded) return { blocks, tokens };
     const captures = language.highlights
       .matches(root)
       .filter((match) =>
@@ -198,9 +202,6 @@ function parse(language, source) {
       if (type || name === "none")
         tokens.fill(type, node.startIndex, node.endIndex);
     }
-    const blocks = language.injection
-      ? getBlocks(language.injection, root)
-      : [];
     return { blocks, tokens };
   } finally {
     tree.delete();
@@ -245,7 +246,7 @@ export function activate(context) {
   async function highlight(id, source, cancellation, depth = 0) {
     const language = await getLanguage(id);
     if (cancellation.isCancellationRequested) return;
-    const { blocks, tokens } = parse(language, source);
+    const { blocks, tokens } = parse(language, source, depth > 0);
     if (depth >= 8) return tokens;
     for (const { end, holes, id: embedded, start, template } of blocks) {
       let body = source.slice(start, end);

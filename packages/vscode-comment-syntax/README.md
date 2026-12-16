@@ -17,7 +17,7 @@ The extension supports `.js`, `.jsx`, `.cjs`, `.mjs`, `.ts`, `.tsx`, `.cts`, and
 
 ## How it works
 
-The extension uses Tree-sitter queries to find marked templates and classify tokens in both the host file and the embedded code. The [Lumis](https://lumis.sh) packages bundle the WebAssembly grammars and highlight queries. The extension loads them locally as needed and sends one combined set of semantic tokens to VS Code.
+Tree-sitter finds marked templates in the host file. The extension loads bundled [Lumis](https://lumis.sh) grammars and queries as needed and sends VS Code semantic tokens only for the embedded code. It skips the marker, backticks, and host expressions inside `${…}`.
 
 Colors depend on your theme. If highlighting is missing, check that semantic highlighting is enabled in VS Code. Other semantic token providers for the same language can affect which provider VS Code selects.
 

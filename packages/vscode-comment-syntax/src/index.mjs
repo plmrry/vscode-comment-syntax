@@ -98,7 +98,12 @@ async function loadLanguage(id) {
     : ["markdown", "svelte"].includes(id)
       ? queries.injections
       : null;
-  const highlights = new Query(language, queries.highlights);
+  const highlights = new Query(
+    language,
+    id === "css"
+      ? "(plain_value) @constant\n" + queries.highlights
+      : queries.highlights,
+  );
   const injection = injections ? new Query(language, injections) : null;
   const parser = new Parser().setLanguage(language);
   return {
@@ -260,9 +265,102 @@ export function activate(context) {
     return tokens;
   }
 
+  const provider = {
+    async provideDocumentSemanticTokens(document, cancellation) {
+      const version = document.version;
+      const source = document.getText();
+      const tokens = await highlight(
+        hosts.get(document.languageId),
+        source,
+        cancellation,
+      );
+      if (
+        tokens &&
+        !cancellation.isCancellationRequested &&
+        document.version === version
+      )
+        return buildTokens(source, tokens);
+    },
+  };
+
+  const overrides = new Map();
+  async function checkProvider(document, edited = false) {
+    if (!hosts.has(document.languageId) || document.uri.scheme !== "file")
+      return;
+    const marked = document.getText().matchAll(/\/\*\s*([\w+]+)\s*\*\/\s*`/g);
+    if (
+      !marked.some(
+        ([, name]) =>
+          languages.has(name.toLowerCase()) || aliases.has(name.toLowerCase()),
+      )
+    ) {
+      overrides.get(document)?.dispose();
+      overrides.delete(document);
+      return;
+    }
+    if (edited && overrides.has(document)) return;
+    const version = document.version;
+    const selected = await vscode.commands.executeCommand(
+      "vscode.provideDocumentSemanticTokensLegend",
+      document.uri,
+    );
+    if (
+      document.isClosed ||
+      document.version !== version ||
+      !selected ||
+      typeof selected !== "object" ||
+      !("tokenTypes" in selected) ||
+      !Array.isArray(selected.tokenTypes) ||
+      selected.tokenTypes.join() === legend.tokenTypes.join()
+    )
+      return;
+    overrides.get(document)?.dispose();
+    overrides.set(
+      document,
+      vscode.languages.registerDocumentSemanticTokensProvider(
+        {
+          language: document.languageId,
+          pattern: document.uri.fsPath,
+          scheme: "file",
+        },
+        provider,
+        legend,
+      ),
+    );
+  }
+
   context.subscriptions.push(
+    vscode.languages.registerDocumentSemanticTokensProvider(
+      [...hosts.keys()].map((language) => ({ language })),
+      provider,
+      legend,
+    ),
+    vscode.languages.onDidChangeDiagnostics((event) => {
+      for (const { document } of vscode.window.visibleTextEditors) {
+        if (
+          event.uris.some((uri) => uri.toString() === document.uri.toString())
+        )
+          void checkProvider(document);
+      }
+    }),
+    vscode.window.onDidChangeVisibleTextEditors((editors) => {
+      for (const { document } of editors) void checkProvider(document);
+    }),
+    vscode.workspace.onDidChangeTextDocument(({ contentChanges, document }) => {
+      if (
+        contentChanges.length &&
+        vscode.window.activeTextEditor?.document === document
+      )
+        void checkProvider(document, true);
+    }),
+    vscode.workspace.onDidCloseTextDocument((document) => {
+      overrides.get(document)?.dispose();
+      overrides.delete(document);
+    }),
     {
       dispose() {
+        for (const registration of overrides.values()) registration.dispose();
+        overrides.clear();
         for (const entry of cache.values())
           void entry.then(
             (language) => language.dispose(),
@@ -271,26 +369,7 @@ export function activate(context) {
         cache.clear();
       },
     },
-    vscode.languages.registerDocumentSemanticTokensProvider(
-      [...hosts.keys()].map((language) => ({ language })),
-      {
-        async provideDocumentSemanticTokens(document, cancellation) {
-          const version = document.version;
-          const source = document.getText();
-          const tokens = await highlight(
-            hosts.get(document.languageId),
-            source,
-            cancellation,
-          );
-          if (
-            tokens &&
-            !cancellation.isCancellationRequested &&
-            document.version === version
-          )
-            return buildTokens(source, tokens);
-        },
-      },
-      legend,
-    ),
   );
+  for (const { document } of vscode.window.visibleTextEditors)
+    void checkProvider(document);
 }

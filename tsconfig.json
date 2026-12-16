@@ -27,7 +27,9 @@
     "**/.archive/**",
     "**/node_modules/**",
     "**/.next/**",
-    "packages/vscode-comment-syntax/test/languages"
+    "packages/vscode-comment-syntax/test/languages",
+    ".archive",
+    "packages/vscode-comment-syntax/assets/**"
   ],
   "include": [
     "*.ts",
@@ -41,6 +43,8 @@
     "**/*.jsx",
     "**/*.tsx",
     "./**/*.d.ts",
-    "./*.d.ts"
+    "./*.d.ts",
+    "apps/website/**/*",
+    "packages/vscode-comment-syntax/**/*"
   ]
 }

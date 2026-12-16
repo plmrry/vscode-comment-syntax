@@ -7,8 +7,10 @@ export default defineConfig({
     node: true,
   },
   ignorePatterns: [
+    "/packages/vscode-comment-syntax/assets/**",
     "**/.archive/**",
     "**/packages/extension/assets/**",
+    "/.archive/**",
   ],
   jsPlugins: [
     "eslint-plugin-better-tailwindcss",

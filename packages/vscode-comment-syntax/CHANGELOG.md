@@ -1,49 +1,35 @@
 # Changelog
 
-All notable changes to this project will be documented here.
+Release dates use UTC.
 
-## [Unreleased]
+## [8.1.0] - 2026-12-16
 
-### Highlighting
+### Pre-release
 
-- Added embedded highlighting for `.ts`, `.mts`, and `.cts` with VS Code's
-  Tree-sitter tokenizer enabled. The extension uses the same template
-  boundaries as hover and applies TextMate theme styles inside those ranges.
-- Replaced custom color decorations with theme-aware TextMate highlighting for
-  13 embedded languages in JavaScript, JSX, TypeScript, and TSX, including
-  `.mjs`, `.cjs`, `.mts`, and `.cts` files.
-- Added embedded language IDs for editor token inspection while preserving
-  host-language interpolation and the document's language mode.
-- Bundled the Svelte TextMate grammar so Svelte templates highlight without
-  installing Svelte for VS Code. Svelte hover uses the bundled Tree-sitter
-  parser.
+- Updated the README with language aliases, a CSS interpolation example, and
+  steps for checking semantic highlighting in VS Code.
+- Added instructions for users whose older installation prevents them from
+  uninstalling Svelte for VS Code.
+- Highlighting behavior and bundled grammars are unchanged from 8.0.0.
 
-### Syntax hover
+## [8.0.0] - 2026-12-16
 
-- Added one local Tree-sitter language server for syntax hover across all 13
-  tags, without Docker or external language servers.
-- Added Markdown inline parsing to syntax hover.
-- Bundled the TSX parser to detect embedded blocks in typed JSX.
+- Removed the stable release's dependency on Svelte for VS Code. You can now
+  uninstall it independently and still highlight Svelte templates.
+- Added a publishing check that rejects dependencies on other VS Code
+  extensions and extension packs.
 
-### Maintenance
+## [7.1.0] - 2026-12-16
 
-- Moved the extension into an npm monorepo workspace.
-- Archived superseded experiments, fixtures, and preview assets.
-- Standardized runnable test filenames on `.test.mjs` and updated CI.
-  Packaging checks cover the TextMate injections, bundled grammars, and licenses.
+### Pre-release
 
-### Publishing
-
-- Package from a standalone staging directory so the VSIX can include the npm
-  `vscode-jsonrpc` dependency without relying on monorepo hoisting or a vendored
-  copy.
-- Limited Marketplace publishing to `main` and queued runs so they cannot
-  publish concurrently. Pushes still publish patch pre-releases. Manual runs
-  let you choose a major or patch bump and a stable release or pre-release.
-- Enabled `--skip-duplicate` for both publish paths and removed the workflow's
-  explicit version-commit and tag push.
-
-Release dates below are the UTC dates of the tagged commits.
+- Switched to a single Tree-sitter semantic token provider for JavaScript,
+  JSX, TypeScript, and TSX. Expressions inside `${…}` keep their host language
+  highlighting.
+- Bundled WebAssembly grammars and highlight queries, including Python,
+  Svelte, and Markdown inline support. Grammars load locally on demand.
+- Removed the previous TextMate injections, syntax hover server, snippet
+  preview command, and experimental highlighting settings.
 
 ## [2.1.7] - 2026-12-11
 

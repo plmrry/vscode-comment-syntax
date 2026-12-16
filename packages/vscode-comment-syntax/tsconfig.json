@@ -4,8 +4,10 @@
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "lib": ["esnext"],
+    "moduleDetection": "force",
     "target": "esnext",
-    "types": ["node", "emscripten", "vscode"]
+    "tsBuildInfoFile": "node_modules/.tsbuildinfo",
+    "types": ["node", "vscode"]
   },
   "include": [
     "*.ts",

@@ -2,12 +2,9 @@
   "name": "vscode-comment-syntax",
   "displayName": "Comment-Based Syntax Highlighter",
   "version": "6.0.4",
-  "description": "Embedded-language highlighting and syntax hover for tagged templates in JavaScript, JSX, TypeScript, and TSX.",
+  "description": "Tree-sitter semantic highlighting for comment-marked template literals in JavaScript, JSX, TypeScript, and TSX.",
   "categories": [
-    "Formatters",
-    "Other",
-    "Programming Languages",
-    "Visualization"
+    "Programming Languages"
   ],
   "keywords": [
     "comment-based",
@@ -24,38 +21,18 @@
     "url": "https://github.com/plmrry/vscode-comment-syntax.git"
   },
   "publisher": "paul-murray",
-  "workspaces": [
-    "vendor/"
-  ],
   "files": [
-    "AGENTS.md",
-    "assets/*/LICENSE",
-    "assets/*/*.wasm",
-    "assets/svelte-textmate/svelte.tmLanguage.json",
-    "assets/web-tree-sitter/web-tree-sitter.js",
     "CHANGELOG.md",
     "icon.png",
     "LICENSE.md",
-    "node_modules/jsonc-parser/**",
-    "node_modules/vscode-jsonrpc/**",
-    "node_modules/vscode-oniguruma/**",
-    "node_modules/vscode-textmate/**",
     "package.json",
-    "preview-assets/*",
     "README.md",
-    "src/**/*.mjs",
-    "syntaxes/*.json"
+    "src/index.mjs",
+    "node_modules/@lumis-sh/**",
+    "node_modules/web-tree-sitter/**"
   ],
   "type": "module",
   "main": "src/index.mjs",
-  "imports": {
-    "#/*": "./src/*"
-  },
-  "exports": {
-    ".": "./src/index.mjs",
-    "./preview-assets/*": "./preview-assets/*",
-    "./*": "./*"
-  },
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
@@ -63,109 +40,28 @@
     "typecheck": "tsc --project tsconfig.json"
   },
   "dependencies": {
-    "@vercel/config": "^0.15.3",
-    "@vscode/tree-sitter-wasm": "^0.3.1",
-    "jsonc-parser": "latest",
-    "tree-sitter-vscode": "file:vendor/tree-sitter-vscode",
-    "vscode-jsonrpc": "latest",
-    "vscode-oniguruma": "latest",
-    "vscode-textmate": "latest",
-    "web-tree-sitter": "^0.27.2",
-    "workflow": "^5.10.1"
+    "@lumis-sh/wasm-bash": "latest",
+    "@lumis-sh/wasm-c": "latest",
+    "@lumis-sh/wasm-cpp": "latest",
+    "@lumis-sh/wasm-css": "latest",
+    "@lumis-sh/wasm-go": "latest",
+    "@lumis-sh/wasm-javascript": "latest",
+    "@lumis-sh/wasm-markdown": "latest",
+    "@lumis-sh/wasm-markdown_inline": "latest",
+    "@lumis-sh/wasm-python": "latest",
+    "@lumis-sh/wasm-ruby": "latest",
+    "@lumis-sh/wasm-rust": "latest",
+    "@lumis-sh/wasm-sql": "latest",
+    "@lumis-sh/wasm-svelte": "latest",
+    "@lumis-sh/wasm-tsx": "latest",
+    "@lumis-sh/wasm-typescript": "latest",
+    "@lumis-sh/wasm-yaml": "latest",
+    "web-tree-sitter": "^0.27.2"
   },
   "devDependencies": {
-    "@types/emscripten": "^1.41.6",
     "@types/node": "^26.6.12",
     "@types/vscode": "^1.150.0",
-    "typescript": "latest",
-    "vscode": "^1.1.37"
-  },
-  "contributes": {
-    "configuration": {
-      "title": "Comment Syntax",
-      "properties": {
-        "commentSyntax.experimentalInlineSemanticTokens": {
-          "type": "boolean",
-          "default": false,
-          "scope": "window",
-          "description": "Experimentally combine native JavaScript/TypeScript host tokens with semantic tokens from JavaScript and TypeScript template snippets in file editors."
-        },
-        "commentSyntax.syntaxHover": {
-          "type": "boolean",
-          "default": false,
-          "scope": "resource",
-          "description": "Show a floating syntax preview when hovering over code inside a comment-tagged template."
-        }
-      }
-    },
-    "commands": [
-      {
-        "command": "commentSyntax.openSnippetPreview",
-        "title": "Open Snippet Preview",
-        "category": "Comment Syntax"
-      }
-    ],
-    "languages": [
-      {
-        "id": "svelte"
-      }
-    ],
-    "grammars": [
-      {
-        "scopeName": "source.svelte.comment-syntax",
-        "path": "./assets/svelte-textmate/svelte.tmLanguage.json"
-      },
-      {
-        "scopeName": "comment-syntax.templates.injection",
-        "path": "./syntaxes/templates.tmLanguage.json",
-        "injectTo": [
-          "source.js",
-          "source.js.jsx",
-          "source.ts",
-          "source.tsx"
-        ],
-        "embeddedLanguages": {
-          "meta.embedded.block.bash": "shellscript",
-          "meta.embedded.block.c": "c",
-          "meta.embedded.block.cpp": "cpp",
-          "meta.embedded.block.css": "css",
-          "meta.embedded.block.go": "go",
-          "meta.embedded.block.javascript": "javascript",
-          "meta.embedded.block.markdown": "markdown",
-          "meta.embedded.block.ruby": "ruby",
-          "meta.embedded.block.rust": "rust",
-          "meta.embedded.block.sql": "sql",
-          "meta.embedded.block.svelte": "svelte",
-          "meta.embedded.block.typescript": "typescript",
-          "meta.embedded.block.yaml": "yaml",
-          "meta.embedded.expression.javascript": "javascript",
-          "meta.embedded.expression.typescript": "typescript",
-          "meta.embedded.expression.typescriptreact": "typescriptreact"
-        }
-      },
-      {
-        "scopeName": "comment-syntax.substitutions.injection",
-        "path": "./syntaxes/substitutions.tmLanguage.json",
-        "injectTo": [
-          "source.js",
-          "source.js.jsx"
-        ]
-      },
-      {
-        "scopeName": "comment-syntax.substitutions.ts.injection",
-        "path": "./syntaxes/typescript-substitutions.tmLanguage.json",
-        "injectTo": [
-          "source.ts"
-        ]
-      },
-      {
-        "scopeName": "comment-syntax.substitutions.tsx.injection",
-        "path": "./syntaxes/tsx-substitutions.tmLanguage.json",
-        "injectTo": [
-          "source.tsx"
-        ]
-      }
-    ]
+    "typescript": "latest"
   },
   "activationEvents": [
     "onLanguage:javascript",

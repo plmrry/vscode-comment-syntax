@@ -46,6 +46,7 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP"
           cd "$RUNNER_TEMP/package"
           npm install --omit=dev --ignore-scripts
+          jq -e '([.extensionDependencies[]?, .extensionPack[]?] | length) == 0 or error("Comment Syntax must be standalone")' package.json
           npx --yes @vscode/vsce@4.1.1 publish --oidc ${{ github.event_name == 'push' && '--pre-release' || '' }}
 
       - name: Commit and tag release

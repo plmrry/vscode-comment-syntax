@@ -2,6 +2,8 @@
 
 Highlight code inside JavaScript and TypeScript template literals in VS Code. Put a language name in a block comment immediately before the opening backtick.
 
+All grammars are bundled. You can install and uninstall Svelte for VS Code or any other language extension independently.
+
 ```js
 const css = /* css */ `
 :root {

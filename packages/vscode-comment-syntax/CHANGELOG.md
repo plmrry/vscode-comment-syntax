@@ -2,6 +2,27 @@
 
 Release dates use UTC.
 
+## [9.1.0] - 2026-12-16
+
+### Pre-release
+
+- Limited semantic tokens to embedded code. The extension still parses the
+  host file to locate templates, but skips highlighting the surrounding
+  JavaScript or TypeScript, including template substitutions.
+
+## [9.0.0] - 2026-12-16
+
+- Released the TypeScript Native Preview compatibility fix and CSS value
+  highlighting from 8.2.0 on the stable channel.
+
+## [8.2.0] - 2026-12-16
+
+### Pre-release
+
+- Restored highlighting in marked files when TypeScript Native Preview
+  takes precedence by registering a provider for the affected file.
+- Added semantic highlighting for plain CSS values such as `goldenrod`.
+
 ## [8.1.0] - 2026-12-16
 
 ### Pre-release

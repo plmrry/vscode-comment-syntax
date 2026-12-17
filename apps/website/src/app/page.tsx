@@ -28,13 +28,12 @@ export default function Home() {
               A VS Code extension
             </p>
             <h1 className="mbs-6 max-w-xl text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
-              Your strings deserve{" "}
-              <span className="text-lime-300">better syntax.</span>
+              Highlight SQL{" "}
+              <span className="text-lime-300">inside TypeScript.</span>
             </h1>
             <p className="mbs-6 max-w-lg text-lg/8 text-zinc-400">
-              Bring syntax highlighting and hover details to the code inside
-              your JavaScript and TypeScript template literals. Just add a
-              comment.
+              Put <code>/* sql */</code> before the opening backtick. VS Code
+              highlights the query right in your JavaScript or TypeScript file.
             </p>
             <div className="mbs-9 flex flex-wrap items-center gap-x-6 gap-y-4">
               <a
@@ -98,19 +97,20 @@ export default function Home() {
           <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:px-10 lg:grid-cols-2 lg:gap-20">
             <div>
               <p className="font-mono text-xs font-medium tracking-widest text-lime-300 uppercase">
-                Simple by design
+                How it works
               </p>
               <h2 className="mbs-5 max-w-md text-3xl/tight font-semibold tracking-tight sm:text-4xl">
-                A small comment goes a long way.
+                One marker per template.
               </h2>
               <p className="mbs-5 max-w-lg leading-7 text-zinc-400">
-                Place a lowercase language comment immediately before the
-                opening backtick, on the same line. Your template stays
-                JavaScript or TypeScript; the code inside gets its own syntax.
+                Use a block comment with the language name. Both{" "}
+                <code>/* SQL */</code> and <code>/* sql */</code> work. Only
+                whitespace can separate the comment from the backtick.
               </p>
               <p className="mbs-4 max-w-lg text-sm/6 text-zinc-500">
-                Highlighting uses VS Code&apos;s TextMate tokenizer. Hover shows
-                syntax details, not completions or diagnostics.
+                Try <code>/* css */</code> for styles or <code>/* md */</code>{" "}
+                for Markdown. You can mix languages in the same file, including
+                JSX and TSX files.
               </p>
             </div>
             <div className="divide-y divide-white/10 border-y border-white/10">
@@ -119,22 +119,23 @@ export default function Home() {
                   Highlighting that fits your theme
                 </h3>
                 <p className="mbs-2 text-sm/6 text-zinc-400">
-                  Uses VS Code language grammars and your active theme. Template
-                  expressions keep their host-language syntax.
+                  Tree-sitter parses the query. VS Code uses your theme to color
+                  SQL keywords like <code>SELECT</code> and <code>FROM</code>.
                 </p>
               </div>
               <div className="py-6">
-                <h3 className="font-medium">A closer look on hover</h3>
+                <h3 className="font-medium">What happens to expressions?</h3>
                 <p className="mbs-2 text-sm/6 text-zinc-400">
-                  Inspect syntax nodes and nearby code with bundled Tree-sitter
-                  grammars. No external language server required.
+                  The extension skips <code>{"${userId}"}</code> when
+                  highlighting SQL. VS Code handles the TypeScript expression
+                  inside the braces.
                 </p>
               </div>
               <div className="py-6" id="languages">
-                <h3 className="font-medium">13 supported languages</h3>
+                <h3 className="font-medium">Bundled languages</h3>
                 <p className="mbs-2 text-sm/6 text-zinc-400">
-                  Bash, C, C++, CSS, Go, JavaScript, Markdown, Ruby, Rust, SQL,
-                  Svelte, TypeScript, and YAML.
+                  Bash, C, C++, CSS, Go, JavaScript, Markdown, Python, Ruby,
+                  Rust, SQL, Svelte, inline Markdown, TSX, TypeScript, and YAML.
                 </p>
                 <a
                   className="mbs-3 inline-block text-sm text-lime-300 transition-colors hover:text-lime-200"
@@ -151,10 +152,11 @@ export default function Home() {
           <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-16 sm:flex-row sm:items-center sm:px-10">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight">
-                Make the code inside count.
+                Try it in your editor.
               </h2>
               <p className="mbs-2 text-sm text-zinc-400">
-                Add the extension to VS Code and start with a comment.
+                Use VS Code 1.150 or later. All grammars come with the
+                extension.
               </p>
             </div>
             <a

@@ -4,11 +4,12 @@ The extension is standalone. Keep `extensionDependencies` and `extensionPack` ou
 
 ## Highlighting
 
-- [src/index.mjs](./src/index.mjs) registers one document semantic token provider for JavaScript, JSX, TypeScript, and TSX. It builds a single token stream for the host and all marked templates.
+- [src/index.mjs](./src/index.mjs) registers a shared semantic token provider for JavaScript, JSX, TypeScript, and TSX. At depth zero, discover blocks and leave the token buffer empty. Run highlight queries only at embedded depths.
 - Use Tree-sitter queries to match a language comment followed by a template. Resolve aliases through the supported language list before dynamically importing a grammar.
 - Keep parser and query loading lazy. Release each parse tree in `finally` and dispose cached parsers and queries when the extension deactivates.
-- Preserve UTF-16 offsets and line endings when masking interpolations. Restore the host tokens for each `${…}` range. Emit ordered, non-overlapping tokens that stay within a line.
+- Preserve UTF-16 offsets and line endings when masking interpolations. Copy the parent buffer back over each `${…}` range so the embedded grammar cannot color substitutions. Emit ordered, non-overlapping tokens that stay within a line.
 - Map query captures to VS Code semantic token types. Leave colors to the active theme. Discard cancelled results and results for stale document versions.
+- Keep provider overrides scoped to marked local files with a competing token legend. Check removal of the last marker and document close with TypeScript Native Preview enabled.
 
 ## Add a language
 
@@ -16,7 +17,7 @@ The extension is standalone. Keep `extensionDependencies` and `extensionPack` ou
 2. Update the language list and aliases in the provider. Confirm that the installed `web-tree-sitter` runtime can load the grammar and compile its queries. Check for predicates that require handling in JavaScript.
 3. Add a sample to [test/languages](./test/languages) and check the accepted extensions in [scripts/generate-fixtures.mts](./scripts/generate-fixtures.mts). Preserve the insertion marker in each host sample.
 4. From this package, run `node scripts/generate-fixtures.mts` and review the generated changes in [test/fixtures](./test/fixtures). Treat fixture contents as text and never execute them.
-5. Update the marker list in [README.md](./README.md). Check that the packaged VSIX contains the grammar, queries, and license.
+5. Update the [extension README](./README.md), [root marker list](../../README.md#supported-languages), and [website](../../apps/website/src/app/page.tsx). Check that the packaged VSIX contains the grammar, queries, and license.
 
 ## Verify changes
 

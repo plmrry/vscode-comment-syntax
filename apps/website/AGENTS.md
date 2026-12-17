@@ -18,8 +18,10 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 ## Website workspace
 
-This Next.js App Router app is the public landing page for Comment-Based Syntax Highlighter. Keep feature descriptions and examples aligned with the [extension README](../../packages/vscode-comment-syntax/README.md) and [semantic token provider](../../packages/vscode-comment-syntax/src/index.mjs). The extension bundles its grammars and provides semantic highlighting. The old language server and hover preview have been removed.
+This Next.js App Router app is the public landing page for Comment-Based Syntax Highlighter. Keep feature descriptions and examples aligned with the [extension README](../../packages/vscode-comment-syntax/README.md) and [semantic token provider](../../packages/vscode-comment-syntax/src/index.mjs). The extension bundles Tree-sitter grammars and emits semantic tokens only for embedded code. Keep hover previews and language server features out of the copy.
 
+- Check markers against `languages` and `aliases` in the provider. Accept mixed case and whitespace before the backtick. Keep the example’s substitutions visually distinct from embedded keywords.
+- Check the minimum VS Code version in the [extension manifest](../../packages/vscode-comment-syntax/package.json) and distinguish stable releases from pre-releases in the [changelog](../../packages/vscode-comment-syntax/CHANGELOG.md).
 - Edit the landing page in [src/app/page.tsx](./src/app/page.tsx) and metadata in [src/app/layout.tsx](./src/app/layout.tsx).
 - Keep the Tailwind entry in [src/app/globals.css](./src/app/globals.css) and the PostCSS plugin in [postcss.config.mjs](./postcss.config.mjs).
 - Check [next.config.mjs](./next.config.mjs) for rendering options and [vercel.ts](./vercel.ts) for deployment settings.

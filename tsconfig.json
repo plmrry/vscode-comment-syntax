@@ -29,7 +29,8 @@
     "**/.next/**",
     "packages/vscode-comment-syntax/test/languages",
     ".archive",
-    "packages/vscode-comment-syntax/assets/**"
+    "packages/vscode-comment-syntax/assets/**",
+    "$archive-*"
   ],
   "include": [
     "*.ts",

@@ -33,10 +33,14 @@
   ],
   "type": "module",
   "main": "src/index.mjs",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
-    "format": "npm run .oxfmt && npm run .oxlint",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "typecheck": "tsc --project tsconfig.json"
   },
   "dependencies": {
@@ -56,11 +60,11 @@
     "@lumis-sh/wasm-tsx": "latest",
     "@lumis-sh/wasm-typescript": "latest",
     "@lumis-sh/wasm-yaml": "latest",
-    "web-tree-sitter": "^0.27.2"
+    "web-tree-sitter": "latest"
   },
   "devDependencies": {
-    "@types/node": "^26.6.12",
-    "@types/vscode": "^1.150.0",
+    "@types/node": "26",
+    "@types/vscode": "latest",
     "typescript": "latest"
   },
   "activationEvents": [
@@ -85,14 +89,18 @@
     "theme": "dark"
   },
   "devEngines": {
+    "cpu": {
+      "name": "arm64",
+      "onFail": "ignore"
+    },
     "os": {
       "name": "darwin",
       "version": "27.x",
       "onFail": "ignore"
     },
     "packageManager": {
-      "name": "npm",
-      "version": "11.x",
+      "name": "pnpm",
+      "version": "12.x",
       "onFail": "ignore"
     },
     "runtime": {
@@ -106,7 +114,7 @@
     "npm": "11.x",
     "vscode": "^1.150.0"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "pnpm@12.29.0",
   "pricing": "Free",
   "vsce": {
     "githubBranch": "main"

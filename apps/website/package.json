@@ -14,22 +14,23 @@
   "scripts": {
     ".oxfmt": "oxfmt --write",
     ".oxlint": "oxlint --fix --fix-dangerously",
+    ".sort-workspace-yaml": "pnpx yaml-sort --input pnpm-workspace.yaml",
     "build": "next build",
     "dev": "vercel env run -- portless run next dev",
-    "format": "npm run .oxfmt && npm run .oxlint",
+    "format": "pnpm .oxfmt && pnpm .oxlint && pnpm .sort-workspace-yaml",
     "start": "next start",
     "typecheck": "next typegen && tsc --project tsconfig.json"
   },
   "dependencies": {
-    "@base-ui/react": "^1.9.0",
-    "@types/d3": "^7.4.3",
+    "@base-ui/react": "latest",
+    "@types/d3": "latest",
     "@vercel/analytics": "latest",
-    "@vercel/blob": "^2.4.0",
-    "@vercel/config": "^0.15.3",
+    "@vercel/blob": "latest",
+    "@vercel/config": "latest",
     "@vercel/connect": "latest",
     "@vercel/functions": "latest",
     "@vercel/oidc": "latest",
-    "@vercel/sandbox": "^3.6.1",
+    "@vercel/sandbox": "latest",
     "@vercel/speed-insights": "latest",
     "d3": "latest",
     "next": "canary",
@@ -46,27 +47,31 @@
     "postcss": "latest",
     "tailwindcss": "latest",
     "typescript": "latest",
-    "vercel": "^65.2.0"
+    "vercel": "latest"
   },
   "devEngines": {
+    "cpu": {
+      "name": "arm64",
+      "onFail": "ignore"
+    },
     "os": {
       "name": "darwin",
       "version": "27.x",
       "onFail": "ignore"
     },
     "packageManager": {
-      "name": "npm",
-      "version": "11.x",
-      "onFail": "warn"
+      "name": "pnpm",
+      "version": "12.x",
+      "onFail": "ignore"
     },
     "runtime": {
       "name": "node",
       "version": "26.x",
-      "onFail": "warn"
+      "onFail": "ignore"
     }
   },
   "engines": {
     "node": "26.x"
   },
-  "packageManager": "npm@11.21.3"
+  "packageManager": "pnpm@12.29.0"
 }

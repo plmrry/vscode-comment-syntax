@@ -1,7 +1,7 @@
 {
   "name": "vscode-comment-syntax",
   "displayName": "Comment-Based Syntax Highlighter",
-  "version": "9.1.0",
+  "version": "9.2.0",
   "description": "Tree-sitter semantic highlighting for comment-marked template literals in JavaScript, JSX, TypeScript, and TSX.",
   "categories": [
     "Programming Languages"
